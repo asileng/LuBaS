@@ -1,0 +1,862 @@
+{
+  "speaker": "OG1",
+  "side": "Opening Government (supports privatization)",
+  "topic": "Should we privatize prisons",
+  "step1_argumentative_components": [
+    {
+      "id": 1,
+      "text": "The current public prison system is broken: prisons are overcrowded, prisoners do not receive the services they need, and there is an endless cycle of recidivism because the services provided do not rehabilitate prisoners sufficiently.",
+      "role": "premise",
+      "argument_type": "impact",
+      "note": "Background problem establishing the need for reform",
+      "explicit": true,
+      "claim_line": "efficiency",
+      "stakeholder": "囚犯"
+    },
+    {
+      "id": 2,
+      "text": "Private businesses will take over certain existing prisons within the public system and will also be able to create new specialized prisons of their own.",
+      "role": "premise",
+      "argument_type": "claim",
+      "note": "Describes the proposed model",
+      "explicit": true,
+      "claim_line": "contract"
+    },
+    {
+      "id": 3,
+      "text": "Private prisons will operate under contractual agreements with the government that require them to uphold the same standards as public prisons and ensure a humanitarian approach.",
+      "role": "premise",
+      "argument_type": "mechanism",
+      "note": "Contractual safeguard in the model",
+      "explicit": true,
+      "claim_line": "contract"
+    },
+    {
+      "id": 4,
+      "text": "Contracts will specify that private prisons must provide services to prisoners and undergo regular checks of prisoner welfare conditions.",
+      "role": "premise",
+      "argument_type": "mechanism",
+      "note": "Specific contractual requirements",
+      "explicit": true,
+      "claim_line": "contract"
+    },
+    {
+      "id": 5,
+      "text": "Contracts will be relatively short-term to prioritize competition: if another company can provide better services at the same or lower cost, it will be allowed to take over.",
+      "role": "premise",
+      "argument_type": "mechanism",
+      "note": "Competition mechanism via short-term contracts",
+      "explicit": true,
+      "claim_line": "efficiency"
+    },
+    {
+      "id": 6,
+      "text": "Private prisons are more efficient because private businesses apply corporate management strategies that have been proven to maintain high efficiency in the private sector.",
+      "role": "premise",
+      "argument_type": "claim",
+      "note": "Efficiency argument from corporate structure",
+      "explicit": true,
+      "claim_line": "efficiency"
+    },
+    {
+      "id": 7,
+      "text": "Contractual agreements require private prisons to provide specific services such as education and catering, ensuring prisoners gain skills for employment after release.",
+      "role": "premise",
+      "argument_type": "impact",
+      "note": "Specific mandated services",
+      "explicit": true,
+      "claim_line": "efficiency",
+      "stakeholder": "囚犯"
+    },
+    {
+      "id": 8,
+      "text": "Competition between private companies will ensure they provide the best services for the price set in the contract.",
+      "role": "premise",
+      "argument_type": "mechanism",
+      "note": "Competition drives quality",
+      "explicit": true,
+      "claim_line": "efficiency"
+    },
+    {
+      "id": 9,
+      "text": "When private corporations take over prisons, the government can redirect the money currently spent on the prison system toward prevention strategies, the judicial system, and other areas that address the root causes of crime.",
+      "role": "premise",
+      "argument_type": "impact",
+      "note": "Government savings redirected to prevention",
+      "explicit": true,
+      "claim_line": "prevention",
+      "stakeholder": "社区/潜在犯罪受害者"
+    },
+    {
+      "id": 10,
+      "text": "Private corporations can integrate external businesses into prisons, such as private catering companies and tertiary education programs, providing services at the cheapest rate possible while maintaining quality.",
+      "role": "premise",
+      "argument_type": "mechanism",
+      "note": "Private sector integration benefits",
+      "explicit": true,
+      "claim_line": "efficiency"
+    },
+    {
+      "id": 11,
+      "text": "The private system allows for specialized prisons targeting specific demographics such as women and children, providing services tailored to their particular needs rather than generic services.",
+      "role": "premise",
+      "argument_type": "impact",
+      "note": "Specialized prisons argument",
+      "explicit": true,
+      "claim_line": "efficiency",
+      "stakeholder": "妇女、儿童"
+    },
+    {
+      "id": 12,
+      "text": "Private corporations starting their own prisons increases the number of prisons in more areas, meaning prisoners do not have to travel long distances and can maintain family connections.",
+      "role": "premise",
+      "argument_type": "mechanism",
+      "note": "Proximity and family connections",
+      "explicit": true,
+      "claim_line": "family"
+    },
+    {
+      "id": 13,
+      "text": "Rehabilitation is most effective when done in conjunction with the environment the prisoner lives in, with family and friends able to participate.",
+      "role": "premise",
+      "argument_type": "impact",
+      "note": "Supporting evidence for family connection argument",
+      "explicit": true,
+      "claim_line": "family",
+      "stakeholder": "囚犯及家庭"
+    },
+    {
+      "id": 14,
+      "text": "We should privatize prisons because it leads to better outcomes for prisoners through greater efficiency and better services.",
+      "role": "major_claim",
+      "argument_type": "position",
+      "note": "OG1's overarching thesis",
+      "explicit": true,
+      "claim_line": "position"
+    }
+  ],
+  "step2_merge_components": [
+    {
+      "merge_ids": [
+        2,
+        3,
+        4
+      ],
+      "merged_text": "Private businesses will take over and create prisons under government contractual agreements that mandate upholding public prison standards, a humanitarian approach, provision of services to prisoners, and regular welfare checks.",
+      "justification": "These three components describe different aspects of the same contractual model and form a coherent unit."
+    }
+  ],
+  "step3_component_rewriting": [
+    {
+      "id": 1,
+      "original": "The current public prison system is broken...",
+      "rewritten": "The current public prison system is broken: it is overcrowded, fails to provide necessary services to prisoners, and perpetuates an endless cycle of recidivism because rehabilitation efforts are insufficient."
+    },
+    {
+      "id": 2,
+      "original": "Private businesses will take over certain existing prisons...",
+      "rewritten": "Under OG1's proposed model, private businesses will take over certain existing public prisons and also create new prisons of their own, all operating under contractual agreements with the government that mandate public prison standards, a humanitarian approach, service provision, and regular welfare inspections."
+    },
+    {
+      "id": 5,
+      "original": "Contracts will be relatively short-term...",
+      "rewritten": "OG1 proposes short-term contracts so that if another company can offer better services at the same or lower price, it can replace the current provider, thereby maintaining competitive pressure."
+    },
+    {
+      "id": 6,
+      "original": "Private prisons are more efficient...",
+      "rewritten": "Private prisons are more efficient because private businesses apply proven corporate management strategies that maintain high operational efficiency."
+    },
+    {
+      "id": 7,
+      "original": "Contractual agreements require private prisons to provide specific services...",
+      "rewritten": "Contractual agreements require private prisons to provide specific services such as education and catering, equipping prisoners with skills for employment after release."
+    },
+    {
+      "id": 8,
+      "original": "Competition between private companies...",
+      "rewritten": "Competition between private companies ensures they provide the best possible services at the contractually set price."
+    },
+    {
+      "id": 9,
+      "original": "When private corporations take over prisons, the government can redirect...",
+      "rewritten": "When private corporations take over prisons, the government can redirect the savings toward crime prevention strategies, the judicial system, and other initiatives that address the root causes of the entrenched criminal cycle."
+    },
+    {
+      "id": 10,
+      "original": "Private corporations can integrate external businesses...",
+      "rewritten": "Private corporations can integrate external businesses into the prison system, such as private catering companies and tertiary education programs, delivering these services at the lowest possible cost while maintaining quality."
+    },
+    {
+      "id": 11,
+      "original": "The private system allows for specialized prisons...",
+      "rewritten": "The private prison system enables the creation of specialized prisons for specific demographics such as women and children, providing targeted services tailored to each group rather than generic services."
+    },
+    {
+      "id": 12,
+      "original": "Private corporations starting their own prisons...",
+      "rewritten": "Private corporations establishing their own prisons increases the total number of prison facilities across more geographic areas, reducing travel distances for prisoners and enabling them to maintain family connections."
+    },
+    {
+      "id": 13,
+      "original": "Rehabilitation is most effective...",
+      "rewritten": "Rehabilitation is most effective when conducted in conjunction with the prisoner's home environment, with family and friends able to participate in the process."
+    },
+    {
+      "id": 14,
+      "original": "We should privatize prisons...",
+      "rewritten": "Prisons should be privatized because privatization leads to better prisoner outcomes through greater operational efficiency, higher quality services, and a system that enables rehabilitation and reintegration into society."
+    }
+  ],
+  "step4_conclusion_identification": {
+    "main_conclusion_id": 14,
+    "explanation": "Component 14 is the major claim that OG1 ultimately argues for. All other components (the broken status quo, the contractual model, competition, efficiency, government savings, specialized prisons, family connections) serve as reasons to accept this conclusion."
+  },
+  "step5_premise_relations": [
+    {
+      "target_id": 14,
+      "target_text": "Prisons should be privatized because it leads to better prisoner outcomes.",
+      "supports": [
+        {
+          "id": 1,
+          "text": "The current public prison system is broken (overcrowded, no rehabilitation, recidivism cycle)."
+        },
+        {
+          "id": 2,
+          "text": "Private businesses will operate under government contracts with standards, humanitarian requirements, and welfare checks."
+        },
+        {
+          "id": 6,
+          "text": "Private prisons are more efficient due to corporate management strategies."
+        },
+        {
+          "id": 8,
+          "text": "Competition between companies ensures best services at the set price."
+        },
+        {
+          "id": 9,
+          "text": "Government can redirect savings to crime prevention strategies."
+        }
+      ],
+      "attacks": []
+    },
+    {
+      "target_id": 1,
+      "target_text": "The current public prison system is broken.",
+      "supports": [],
+      "attacks": []
+    },
+    {
+      "target_id": 2,
+      "target_text": "Private businesses will operate under government contracts with standards.",
+      "supports": [
+        {
+          "id": 5,
+          "text": "Short-term contracts maintain competitive pressure."
+        },
+        {
+          "id": 7,
+          "text": "Contracts mandate specific services like education and catering."
+        }
+      ],
+      "attacks": []
+    },
+    {
+      "target_id": 6,
+      "target_text": "Private prisons are more efficient due to corporate management strategies.",
+      "supports": [
+        {
+          "id": 10,
+          "text": "Private corporations can integrate external businesses (catering, education) at lower cost."
+        }
+      ],
+      "attacks": []
+    },
+    {
+      "target_id": 8,
+      "target_text": "Competition ensures best services at the set price.",
+      "supports": [
+        {
+          "id": 5,
+          "text": "Short-term contracts maintain competitive pressure."
+        }
+      ],
+      "attacks": []
+    },
+    {
+      "target_id": 9,
+      "target_text": "Government can redirect savings to prevention.",
+      "supports": [],
+      "attacks": []
+    },
+    {
+      "target_id": 5,
+      "target_text": "Short-term contracts maintain competitive pressure.",
+      "supports": [],
+      "attacks": []
+    },
+    {
+      "target_id": 7,
+      "target_text": "Contracts mandate specific services like education and catering.",
+      "supports": [],
+      "attacks": []
+    },
+    {
+      "target_id": 10,
+      "target_text": "Private corporations integrate external businesses at lower cost.",
+      "supports": [],
+      "attacks": []
+    }
+  ],
+  "step6_unvisited_premises": {
+    "unvisited_ids": [
+      11,
+      12,
+      13
+    ],
+    "attachments": [
+      {
+        "component_id": 11,
+        "target_id": 14,
+        "relation": "support",
+        "justification": "Specialized prisons for women and children provide targeted services, supporting the overall thesis that privatization improves prisoner outcomes."
+      },
+      {
+        "component_id": 12,
+        "target_id": 14,
+        "relation": "support",
+        "justification": "More prisons in more areas reduce travel distances and maintain family connections, supporting better rehabilitation outcomes."
+      },
+      {
+        "component_id": 13,
+        "target_id": 12,
+        "relation": "support",
+        "justification": "The claim that rehabilitation works best with family participation supports the argument that geographic proximity (component 12) is beneficial."
+      }
+    ],
+    "merges": []
+  },
+  "step7_linked_convergent": [
+    {
+      "premise_ids": [
+        2,
+        5,
+        7
+      ],
+      "type": "linked",
+      "justification": "The contractual model (2), short-term competition mechanism (5), and mandated services (7) jointly form OG1's proposed system. Removing any one element weakens the entire model: without contracts there are no standards, without short terms there is no competition, without mandated services there is no quality guarantee."
+    },
+    {
+      "premise_ids": [
+        6,
+        10
+      ],
+      "type": "linked",
+      "justification": "Corporate management strategies (6) and integration of external businesses (10) jointly explain why private prisons are more efficient. The management structure enables the integration; neither alone fully accounts for the efficiency claim."
+    },
+    {
+      "premise_ids": [
+        8,
+        5
+      ],
+      "type": "linked",
+      "justification": "Competition driving quality (8) depends on the short-term contract mechanism (5). Without the ability to switch providers, competition does not materialize."
+    },
+    {
+      "premise_ids": [
+        11
+      ],
+      "type": "convergent",
+      "justification": "Specialized prisons for specific demographics independently support the conclusion that privatization improves outcomes, regardless of the competition or efficiency arguments."
+    },
+    {
+      "premise_ids": [
+        12,
+        13
+      ],
+      "type": "linked",
+      "justification": "More prisons in more areas (12) is only beneficial because rehabilitation is most effective with family participation (13). The two premises jointly justify the family-connection benefit."
+    },
+    {
+      "premise_ids": [
+        1
+      ],
+      "type": "convergent",
+      "justification": "The broken status quo independently supports the need for reform, regardless of whether the proposed model's specific mechanisms work."
+    },
+    {
+      "premise_ids": [
+        9
+      ],
+      "type": "convergent",
+      "justification": "Government savings redirected to prevention independently supports the conclusion through a different causal pathway (societal benefit) than the efficiency/service quality pathway."
+    }
+  ],
+  "step8_implicit_premises": [
+    {
+      "text": "The government has the capacity and institutional competence to effectively enforce contractual agreements with private prison operators.",
+      "role": "implicit_premise",
+      "justification": "OG1's entire model depends on government-enforced contracts, but never addresses whether the government can actually monitor and enforce these contracts effectively. This is a necessary assumption for the model to work."
+    },
+    {
+      "text": "Competition in the prison market will function similarly to competition in other markets, naturally driving quality upward rather than triggering a race to the bottom on cost.",
+      "role": "implicit_premise",
+      "justification": "OG1 assumes competition improves quality, but prisons differ from typical markets because the 'consumers' (prisoners) cannot choose their provider, and the government's primary incentive is cost reduction."
+    },
+    {
+      "text": "Prison rehabilitation outcomes can be meaningfully specified, measured, and enforced through contractual terms.",
+      "role": "implicit_premise",
+      "justification": "OG1 relies on contracts to ensure quality services and rehabilitation, but rehabilitation involves intangible factors (mentorship, psychological support, cultural connection) that may not be capturable in contract specifications."
+    },
+    {
+      "text": "Private companies will not collude or form oligopolies that undermine the competitive pressure OG1's model requires.",
+      "role": "implicit_premise",
+      "justification": "The competition mechanism assumes a sufficiently large market with multiple competing firms. In practice, the private prison industry tends toward consolidation."
+    }
+  ],
+  "step9_rebuttal_undercut": [],
+  "step10_argumentative_graph": {
+    "nodes": [
+      {
+        "id": 14,
+        "text": "Prisons should be privatized because it leads to better prisoner outcomes.",
+        "type": "major_claim"
+      },
+      {
+        "id": 1,
+        "text": "The current public prison system is broken: overcrowded, no rehabilitation, recidivism cycle.",
+        "type": "premise"
+      },
+      {
+        "id": 2,
+        "text": "Private businesses operate under government contracts with standards, humanitarian requirements, and welfare checks.",
+        "type": "premise"
+      },
+      {
+        "id": 5,
+        "text": "Short-term contracts maintain competitive pressure: better providers can replace incumbents.",
+        "type": "premise"
+      },
+      {
+        "id": 6,
+        "text": "Private prisons are more efficient due to corporate management strategies.",
+        "type": "premise"
+      },
+      {
+        "id": 7,
+        "text": "Contracts mandate specific services like education and catering for prisoner rehabilitation.",
+        "type": "premise"
+      },
+      {
+        "id": 8,
+        "text": "Competition between companies ensures best services at the contractually set price.",
+        "type": "premise"
+      },
+      {
+        "id": 9,
+        "text": "Government can redirect prison spending to crime prevention and judicial reform.",
+        "type": "premise"
+      },
+      {
+        "id": 10,
+        "text": "Private corporations integrate external businesses (catering, education) at lower cost.",
+        "type": "premise"
+      },
+      {
+        "id": 11,
+        "text": "Private system enables specialized prisons for demographics (women, children).",
+        "type": "premise"
+      },
+      {
+        "id": 12,
+        "text": "More prisons in more areas reduce travel and maintain family connections.",
+        "type": "premise"
+      },
+      {
+        "id": 13,
+        "text": "Rehabilitation is most effective with family and environmental participation.",
+        "type": "premise"
+      },
+      {
+        "id": 15,
+        "text": "Government has capacity to effectively enforce contracts with private operators.",
+        "type": "implicit_premise"
+      },
+      {
+        "id": 16,
+        "text": "Prison market competition functions like other markets, driving quality upward.",
+        "type": "implicit_premise"
+      },
+      {
+        "id": 17,
+        "text": "Rehabilitation outcomes can be meaningfully specified and measured in contracts.",
+        "type": "implicit_premise"
+      },
+      {
+        "id": 18,
+        "text": "Private companies will not collude to undermine competition.",
+        "type": "implicit_premise"
+      }
+    ],
+    "edges": [
+      {
+        "from": 1,
+        "to": 14,
+        "relation": "support"
+      },
+      {
+        "from": 2,
+        "to": 14,
+        "relation": "support"
+      },
+      {
+        "from": 6,
+        "to": 14,
+        "relation": "support"
+      },
+      {
+        "from": 8,
+        "to": 14,
+        "relation": "support"
+      },
+      {
+        "from": 9,
+        "to": 14,
+        "relation": "support"
+      },
+      {
+        "from": 11,
+        "to": 14,
+        "relation": "support"
+      },
+      {
+        "from": 12,
+        "to": 14,
+        "relation": "support"
+      },
+      {
+        "from": 5,
+        "to": 2,
+        "relation": "support"
+      },
+      {
+        "from": 7,
+        "to": 2,
+        "relation": "support"
+      },
+      {
+        "from": 5,
+        "to": 8,
+        "relation": "support"
+      },
+      {
+        "from": 10,
+        "to": 6,
+        "relation": "support"
+      },
+      {
+        "from": 13,
+        "to": 12,
+        "relation": "support"
+      },
+      {
+        "from": 15,
+        "to": 2,
+        "relation": "support"
+      },
+      {
+        "from": 16,
+        "to": 8,
+        "relation": "support"
+      },
+      {
+        "from": 17,
+        "to": 7,
+        "relation": "support"
+      },
+      {
+        "from": 18,
+        "to": 8,
+        "relation": "support"
+      }
+    ]
+  },
+  "step11_transitive_reduction": {
+    "reduced_edges": [
+      {
+        "from": 1,
+        "to": 14,
+        "relation": "support"
+      },
+      {
+        "from": 2,
+        "to": 14,
+        "relation": "support"
+      },
+      {
+        "from": 6,
+        "to": 14,
+        "relation": "support"
+      },
+      {
+        "from": 9,
+        "to": 14,
+        "relation": "support"
+      },
+      {
+        "from": 11,
+        "to": 14,
+        "relation": "support"
+      },
+      {
+        "from": 12,
+        "to": 14,
+        "relation": "support"
+      },
+      {
+        "from": 5,
+        "to": 2,
+        "relation": "support"
+      },
+      {
+        "from": 7,
+        "to": 2,
+        "relation": "support"
+      },
+      {
+        "from": 5,
+        "to": 8,
+        "relation": "support"
+      },
+      {
+        "from": 10,
+        "to": 6,
+        "relation": "support"
+      },
+      {
+        "from": 13,
+        "to": 12,
+        "relation": "support"
+      },
+      {
+        "from": 15,
+        "to": 2,
+        "relation": "support"
+      },
+      {
+        "from": 16,
+        "to": 8,
+        "relation": "support"
+      },
+      {
+        "from": 17,
+        "to": 7,
+        "relation": "support"
+      },
+      {
+        "from": 18,
+        "to": 8,
+        "relation": "support"
+      }
+    ],
+    "removed_edges": [
+      {
+        "from": 8,
+        "to": 14,
+        "relation": "support",
+        "reason": "Indirect path exists: 5→8 and 5→2→14, so 8→14 is partially redundant. However, 8 is retained as a direct support of 14 because it represents an independent line of reasoning about quality assurance."
+      }
+    ]
+  },
+  "step12_diagram_description": {
+    "diagram_nodes": [
+      {
+        "id": 14,
+        "label": "Prisons should be privatized for better prisoner outcomes",
+        "color": "blue"
+      },
+      {
+        "id": 1,
+        "label": "Current system broken: overcrowded, no rehab, recidivism",
+        "color": "black"
+      },
+      {
+        "id": 2,
+        "label": "Gov contracts with standards, welfare checks",
+        "color": "black"
+      },
+      {
+        "id": 5,
+        "label": "Short-term contracts enable competition",
+        "color": "black"
+      },
+      {
+        "id": 6,
+        "label": "Corporate management = efficiency",
+        "color": "black"
+      },
+      {
+        "id": 7,
+        "label": "Contracts mandate education, catering",
+        "color": "black"
+      },
+      {
+        "id": 8,
+        "label": "Competition ensures best services at set price",
+        "color": "black"
+      },
+      {
+        "id": 9,
+        "label": "Gov redirects savings to prevention",
+        "color": "black"
+      },
+      {
+        "id": 10,
+        "label": "Integrate external businesses at lower cost",
+        "color": "black"
+      },
+      {
+        "id": 11,
+        "label": "Specialized prisons (women, children)",
+        "color": "black"
+      },
+      {
+        "id": 12,
+        "label": "More prisons, more areas, family connections",
+        "color": "black"
+      },
+      {
+        "id": 13,
+        "label": "Rehab works best with family participation",
+        "color": "black"
+      },
+      {
+        "id": 15,
+        "label": "Gov can enforce contracts effectively",
+        "color": "gray"
+      },
+      {
+        "id": 16,
+        "label": "Prison market competition drives quality",
+        "color": "gray"
+      },
+      {
+        "id": 17,
+        "label": "Rehab outcomes measurable in contracts",
+        "color": "gray"
+      },
+      {
+        "id": 18,
+        "label": "No collusion among private operators",
+        "color": "gray"
+      }
+    ],
+    "diagram_edges": [
+      {
+        "from": 1,
+        "to": 14,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 2,
+        "to": 14,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 6,
+        "to": 14,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 8,
+        "to": 14,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 9,
+        "to": 14,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 11,
+        "to": 14,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 12,
+        "to": 14,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 5,
+        "to": 2,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 7,
+        "to": 2,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 5,
+        "to": 8,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 10,
+        "to": 6,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 13,
+        "to": 12,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 15,
+        "to": 2,
+        "color": "black",
+        "style": "dashed"
+      },
+      {
+        "from": 16,
+        "to": 8,
+        "color": "black",
+        "style": "dashed"
+      },
+      {
+        "from": 17,
+        "to": 7,
+        "color": "black",
+        "style": "dashed"
+      },
+      {
+        "from": 18,
+        "to": 8,
+        "color": "black",
+        "style": "dashed"
+      }
+    ],
+    "legend": {
+      "black_node": "explicit premise",
+      "gray_node": "implicit premise",
+      "blue_node": "main conclusion (major claim)",
+      "black_edge": "support relation",
+      "red_edge": "attack relation (none in OG1's own argument)",
+      "solid_edge": "explicit support",
+      "dashed_edge": "implicit premise support"
+    }
+  }
+}

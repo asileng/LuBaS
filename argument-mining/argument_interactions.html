@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Argument Interactions - Prison Privatization Debate</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; background: #1a1a2e; color: #eee; overflow: hidden; height: 100vh; }
+#top-bar { display: flex; align-items: center; background: #16213e; border-bottom: 2px solid #333; padding: 0 20px; height: 44px; }
+#top-bar h2 { color: #e94560; font-size: 15px; white-space: nowrap; }
+.nav-btn { padding: 6px 16px; cursor: pointer; font-size: 13px; color: #aaa; border: none; background: none; margin-left: 10px; border-radius: 4px; }
+.nav-btn:hover { color: #eee; background: #0f3460; }
+.nav-btn.active { color: #fff; background: #0f3460; border: 1px solid #e94560; }
+#main { display: flex; height: calc(100vh - 44px); }
+#canvas-wrap { flex: 1; position: relative; overflow: hidden; }
+#canvas-wrap svg { position: absolute; top: 0; left: 0; }
+.tooltip { position: fixed; background: #0f3460; border: 1px solid #e94560; padding: 10px; border-radius: 6px; font-size: 12px; max-width: 380px; display: none; pointer-events: none; z-index: 200; color: #eee; line-height: 1.5; }
+#legend { width: 240px; background: #16213e; border-left: 1px solid #333; padding: 10px; overflow-y: auto; font-size: 11px; flex-shrink: 0; }
+#legend h3 { color: #e94560; margin: 8px 0 4px; font-size: 12px; }
+#legend h3:first-child { margin-top: 0; }
+.legend-item { display: flex; align-items: center; margin: 4px 0; }
+.legend-line { width: 24px; height: 3px; margin-right: 6px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+
+<div id="top-bar">
+  <h2>Argument Interactions</h2>
+  <button class="nav-btn active" onclick="setMode('clash')">Clash</button>
+  <button class="nav-btn" onclick="setMode('rebuttal')">Rebuttal</button>
+  <button class="nav-btn" onclick="setMode('extension')">Extension</button>
+  <button class="nav-btn" onclick="setMode('all')">All</button>
+</div>
+
+<div id="main">
+  <div id="canvas-wrap">
+    <svg id="svg"></svg>
+    <div class="tooltip" id="tooltip"></div>
+  </div>
+  <div id="legend">
+    <h3>Shapes</h3>
+    <div class="legend-item"><svg width="18" height="18"><polygon points="9,1 17,9 9,17 1,9" fill="#4a90d9"/></svg> Claim (diamond)</div>
+    <div class="legend-item"><svg width="18" height="18"><polygon points="9,1 15,4.5 15,13.5 9,17 3,13.5 3,4.5" fill="#2ecc71"/></svg> Impact (hexagon)</div>
+    <div class="legend-item"><svg width="18" height="18"><rect x="1" y="4" width="16" height="10" rx="3" fill="#555"/></svg> Mechanisms (merged)</div>
+    <h3>Link Types</h3>
+    <div class="legend-item"><div class="legend-line" style="background:#f1c40f"></div> Clash (矛盾)</div>
+    <div class="legend-item"><div class="legend-line" style="background:#e74c3c"></div> Rebuttal (反驳)</div>
+    <div class="legend-item"><div class="legend-line" style="background:#3498db"></div> Extension (延伸)</div>
+    <h3>Quadrants</h3>
+    <div style="color:#aaa;line-height:1.7;margin-top:4px;">
+      <b style="color:#2ecc71">OG</b> = Opening Gov (OG1)<br>
+      <b style="color:#9b59b6">CG</b> = Closing Gov (OG2)<br>
+      <b style="color:#e67e22">OO</b> = Opening Opp (OO1)<br>
+      <b style="color:#e74c3c">CO</b> = Closing Opp (待标注)
+    </div>
+    <h3>Nodes</h3>
+    <div id="node-list"></div>
+  </div>
+</div>
+
+<script>
+// ===== QUADRANT LAYOUT =====
+// | OG (OG1)  | OO (OO1) |
+// | CG (OG2)  | CO (空)  |
+
+const LEGEND_W = 240;
+let W, H, halfW, halfH, pad;
+
+function calcLayout() {
+  W = window.innerWidth - LEGEND_W;
+  H = window.innerHeight - 44;
+  halfW = W / 2;
+  halfH = H / 2;
+  pad = 28; // top padding for quadrant label
+}
+
+// ===== NODE DATA (mechanisms merged per chain) =====
+const quadrants = {
+  og: { label:'OG — Opening Government (OG1)', color:'#2ecc71', stance:'Pro-privatization',
+    chains: [
+      { name:'Efficiency', color:'#2ecc71',
+        claims: [
+          {id:'og1c6', label:'Corporate mgmt\n= efficiency', full:'Private prisons are more efficient because private businesses apply corporate management strategies that maintain high operational efficiency.'}
+        ],
+        mech: {id:'og1m', label:'Competition + services\n+ ext. business integration', full:'Short-term contracts enable competition; competition ensures best services; external businesses integrated at lower cost. (OG1 ids 5,8,10 merged)'},
+        impacts: [
+          {id:'og1i11', label:'Specialized prisons\n(women, children)', full:'The private system allows for specialized prisons targeting specific demographics such as women and children.', sh:'妇女、儿童'},
+          {id:'og1i1', label:'System broken:\novercrowded, no rehab', full:'The current public prison system is broken: prisons are overcrowded, prisoners do not receive the services they need.', sh:'囚犯'}
+        ]
+      },
+      { name:'Contract', color:'#9b59b6',
+        claims: [
+          {id:'og1c2', label:'Gov contracts with\nstandards + welfare', full:'Private businesses will take over prisons under government contractual agreements that mandate standards, humanitarian approach, and welfare inspections.'}
+        ],
+        mech: {id:'og1mc', label:'Contracts mandate\nhumanitarian standards', full:'Contracts mandate humanitarian standards and services + welfare checks. (OG1 ids 3,4 merged)'},
+        impacts: [
+          {id:'og1i7', label:'Contracts mandate\neducation, catering', full:'Contractual agreements require private prisons to provide education and catering, equipping prisoners with skills for employment.', sh:'囚犯'}
+        ]
+      },
+      { name:'Prevention', color:'#e67e22',
+        claims: [],
+        mech: null,
+        impacts: [
+          {id:'og1i9', label:'Gov redirects savings\nto crime prevention', full:'When private corporations take over prisons, the government can redirect savings toward crime prevention strategies.', sh:'社区'}
+        ]
+      },
+      { name:'Family', color:'#2ecc71',
+        claims: [],
+        mech: {id:'og1mf', label:'More prisons →\nfamily connections', full:'Private corporations starting their own prisons increases the number of prisons in more areas, reducing travel distances. (OG1 id 12)'},
+        impacts: [
+          {id:'og1i13', label:'Rehab best with\nfamily participation', full:'Rehabilitation is most effective when done in conjunction with the environment the prisoner lives in, with family participating.', sh:'囚犯及家庭'}
+        ]
+      }
+    ]
+  },
+
+  cg: { label:'CG — Closing Government (OG2)', color:'#9b59b6', stance:'Pro-privatization',
+    chains: [
+      { name:'Efficiency', color:'#2ecc71',
+        claims: [
+          {id:'og2c1', label:'30-year privatization\ntrack record', full:'Over the last 30 years, privatization of government services has consistently led to better services at lower costs.'},
+          {id:'og2c4', label:'Profit incentive\ndrives bidding', full:'The profit incentive means companies bid contractually to provide better services at lower prices.'},
+          {id:'og2c11', label:'Corporate mgmt\nstructures gov cannot', full:'Private companies can apply management structures to prisons that the government never can.'}
+        ],
+        mech: {id:'og2me', label:'Ambulance analogy +\ncontract renewal + gov\nalready profits', full:'Ambulance privatization succeeded; contract renewal creates competition; government already profits from prison labor. (OG2 ids 2,3,5,6,7,12 merged)'},
+        impacts: [
+          {id:'og2i8', label:'Private enterprise\nwork programs', full:'Private prisons integrate prisoners into private enterprise through work programs, preparing them for employment.', sh:'囚犯'},
+          {id:'og2i14', label:'US: private prison\ngrads get jobs faster', full:'In the US, prisoners released from private prisons find employment more quickly and better jobs.', sh:'囚犯'}
+        ]
+      },
+      { name:'Accountability', color:'#e67e22',
+        claims: [
+          {id:'og2c9', label:'Gov bureaucracy covers\nup problems', full:'The current government-run prison system has very little accountability because government bureaucracy actively covers up prison problems.'}
+        ],
+        mech: {id:'og2ma', label:'Gov fails to act\ndespite public outrage', full:'Despite public outrage over prison conditions, the government has not taken effective action. (OG2 id 10 merged)'},
+        impacts: []
+      }
+    ]
+  },
+
+  oo: { label:'OO — Opening Opposition (OO1)', color:'#e67e22', stance:'Anti-privatization',
+    chains: [
+      { name:'Profit', color:'#e67e22',
+        claims: [
+          {id:'oo1c1', label:'Profit incentives\n→ corner-cutting', full:'When you privatize aspects of society and allow profit incentives to drive operations, operators will inevitably cut corners on fundamental services.'}
+        ],
+        mech: {id:'oo1mp', label:'Intangible quality cut →\nrehab decline →\ncommunity danger', full:'Intangible rehab quality gets cut; rehab quality declines endangering community; unrehabilitated prisoners endanger public. (OO1 ids 2,11,12 merged)'},
+        impacts: [
+          {id:'oo1i13', label:'Cost-per-prisoner\nincentivizes recidivism', full:'Companies paid per prisoner have an incentive to ensure people re-enter the prison system, meaning recidivism is profitable.', sh:'囚犯, 社区'}
+        ]
+      },
+      { name:'Accountability', color:'#2ecc71',
+        claims: [
+          {id:'oo1c6', label:'Accountability eroded\nunder privatization', full:'Accountability is lost when prisons are privatized, making it harder to ensure services are provided and conditions are maintained.'},
+          {id:'oo1c4', label:'Gov responsibility to\nprisoners + community', full:'The government has a responsibility to individuals inside prisons to ensure they are protected, and to the community.'}
+        ],
+        mech: {id:'oo1ma', label:'Overcrowding → regulatory\nfailure → public pressure\nineffective', full:'Profit leads to overcrowding; intangible rehab can't be regulated; public concern translates to political but not market pressure. (OO1 ids 7,10,14 merged)'},
+        impacts: []
+      },
+      { name:'Competition', color:'#9b59b6',
+        claims: [],
+        mech: {id:'oo1mc', label:'Gov contracts cheapest →\ncost-based competition', full:'The government\'s incentive to privatize is to save money, so contracts go to the cheapest bidder. (OO1 id 9)'},
+        impacts: [
+          {id:'oo1i8', label:'Competition is cost-based,\nnot quality-based', full:'The competition OG describes will always be driven by cost reduction, not service quality.', sh:'囚犯'}
+        ]
+      },
+      { name:'Principle', color:'#1abc9c',
+        claims: [
+          {id:'oo1c3', label:'Prisons are justice\nsystem extensions', full:'Prisons are extensions of the justice system; it is ridiculous for judges to impose sentences carried out by profit-motivated organizations.'}
+        ],
+        mech: null,
+        impacts: []
+      }
+    ]
+  },
+
+  co: { label:'CO — Closing Opposition', color:'#e74c3c', stance:'Anti-privatization',
+    chains: []
+  }
+};
+
+// ===== CROSS-QUADRANT RELATIONSHIPS =====
+const interactions = {
+  clash: [
+    {from:'og1c6', to:'oo1c1', desc:'OG1: corporate mgmt = efficiency vs OO1: profit → corner-cutting. Direct contradiction on whether privatization improves or degrades quality.'},
+    {from:'og1c2', to:'oo1c6', desc:'OG1: gov contracts ensure standards vs OO1: accountability eroded. Clash on whether contracts maintain accountability.'},
+    {from:'og2c4', to:'oo1c1', desc:'OG2: profit incentive drives better services vs OO1: profit → corner-cutting. Fundamental clash on profit motive.'},
+    {from:'og2c1', to:'oo1c1', desc:'OG2: 30-year track record vs OO1: profit inherently degrades quality. Evidence vs theory.'},
+    {from:'og2c11', to:'oo1c6', desc:'OG2: corporate mgmt superior vs OO1: accountability lost. Clash on private management oversight.'}
+  ],
+  rebuttal: [
+    {from:'oo1c1', target:'og1c6', desc:'OO1\'s profit chain argues intangible rehab quality can\'t be regulated, rebutting OG1\'s claim that competition ensures best services.'},
+    {from:'oo1c6', target:'og1c2', desc:'OO1 argues intangible rehab can\'t be specified in contracts, rebutting OG1\'s claim that gov contracts with standards solve the problem.'},
+    {from:'oo1c4', target:'og2c9', desc:'OO1 argues gov has direct responsibility to prisoners, rebutting OG2\'s claim that gov bureaucracy covers up problems.'},
+    {from:'oo1c1', target:'og2c4', desc:'OO1 argues profit → cheapest bidder → low quality, rebutting OG2\'s claim that profit drives better services.'}
+  ],
+  extension: [
+    {from:'og2c1', target:'og1c6', desc:'OG2 extends OG1\'s efficiency claim by adding 30 years of privatization track record as evidence.'},
+    {from:'og2c4', target:'og1c6', desc:'OG2 extends OG1\'s efficiency claim by adding profit incentive as the driving mechanism.'},
+    {from:'og2c11', target:'og1c6', desc:'OG2 extends OG1\'s efficiency claim by arguing private companies have management structures gov cannot replicate.'},
+    {from:'og2c9', target:'og1c6', desc:'OG2 extends efficiency argument by arguing current gov system lacks accountability.'}
+  ]
+};
+
+// Node position cache: id -> {x, y} (absolute page coords)
+const nodePos = {};
+let currentMode = 'clash';
+
+// ===== SVG HELPERS =====
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k,v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  return e;
+}
+
+// ===== RENDER =====
+function render() {
+  calcLayout();
+  const svg = document.getElementById('svg');
+  svg.setAttribute('width', W);
+  svg.setAttribute('height', H);
+  svg.innerHTML = '';
+
+  // Defs
+  const defs = el('defs');
+  // Quadrant internal arrows
+  ['og','cg','oo','co'].forEach(q => {
+    const m = el('marker', {id:`arr-${q}`, markerWidth:'7', markerHeight:'5', refX:'6', refY:'2.5', orient:'auto'});
+    m.appendChild(el('polygon', {points:'0 0, 7 2.5, 0 5', fill:'#555'}));
+    defs.appendChild(m);
+  });
+  // Cross-link arrows
+  [{id:'arr-clash',c:'#f1c40f'},{id:'arr-rebuttal',c:'#e74c3c'},{id:'arr-extension',c:'#3498db'}].forEach(m => {
+    const mk = el('marker', {id:m.id, markerWidth:'8', markerHeight:'6', refX:'7', refY:'3', orient:'auto'});
+    mk.appendChild(el('polygon', {points:'0 0, 8 3, 0 6', fill:m.c}));
+    defs.appendChild(mk);
+  });
+  svg.appendChild(defs);
+
+  // Quadrant dividers
+  svg.appendChild(el('line', {x1:halfW, y1:0, x2:halfW, y2:H, stroke:'#333', 'stroke-width':'2'}));
+  svg.appendChild(el('line', {x1:0, y1:halfH, x2:W, y2:halfH, stroke:'#333', 'stroke-width':'2'}));
+
+  // Quadrant labels
+  const labels = [
+    {text:quadrants.og.label, x:halfW/2, y:16, c:quadrants.og.color},
+    {text:quadrants.cg.label, x:halfW/2, y:halfH+16, c:quadrants.cg.color},
+    {text:quadrants.oo.label, x:halfW+halfW/2, y:16, c:quadrants.oo.color},
+    {text:quadrants.co.label, x:halfW+halfW/2, y:halfH+16, c:quadrants.co.color}
+  ];
+  labels.forEach(l => {
+    const t = el('text', {x:l.x, y:l.y, 'text-anchor':'middle', fill:l.c, 'font-size':'12px', 'font-weight':'bold', 'pointer-events':'none'});
+    t.textContent = l.text;
+    svg.appendChild(t);
+  });
+
+  // Render each quadrant
+  renderQuadrant(svg, 'og', 0, 0, halfW, halfH);
+  renderQuadrant(svg, 'cg', 0, halfH, halfW, halfH);
+  renderQuadrant(svg, 'oo', halfW, 0, halfW, halfH);
+  // CO is empty
+  const coText = el('text', {x:halfW+halfW/2, y:halfH+halfH/2, 'text-anchor':'middle', fill:'#555', 'font-size':'14px', 'pointer-events':'none'});
+  coText.textContent = 'CO — 待标注';
+  svg.appendChild(coText);
+
+  // Cross-quadrant links
+  drawCrossLinks(svg);
+
+  // Node list
+  buildNodeList();
+}
+
+function renderQuadrant(svg, qid, qx, qy, qw, qh) {
+  const data = quadrants[qid];
+  const chains = data.chains;
+  if (!chains.length) return;
+
+  const innerPad = 10;
+  const chainW = (qw - innerPad * 2) / chains.length;
+  const claimRowY = qy + pad;
+  const mechRowY = qy + qh * 0.45;
+  const impactRowY = qy + qh - 45;
+
+  chains.forEach((chain, ci) => {
+    const cx = qx + innerPad + chainW * (ci + 0.5);
+
+    // Chain name
+    const t = el('text', {x:cx, y:qy+pad-10, 'text-anchor':'middle', fill:chain.color, 'font-size':'9px', 'pointer-events':'none'});
+    t.textContent = chain.name;
+    svg.appendChild(t);
+
+    const hasClaims = chain.claims.length > 0;
+    const hasMech = chain.mech !== null;
+    const hasImpacts = chain.impacts.length > 0;
+
+    // Position claims
+    const cSpacing = Math.min(100, chainW * 0.8 / Math.max(chain.claims.length, 1));
+    const cStart = cx - (chain.claims.length - 1) * cSpacing / 2;
+
+    chain.claims.forEach((c, i) => {
+      const x = cStart + i * cSpacing;
+      drawClaimNode(svg, x, claimRowY, chain.color, c, qid);
+      // Edge to mech or impact
+      if (hasMech) {
+        drawInternalEdge(svg, x, claimRowY + 20, cx, mechRowY - 22, qid);
+      } else if (hasImpacts) {
+        const iSpacing = Math.min(100, chainW * 0.8 / Math.max(chain.impacts.length, 1));
+        const iStart = cx - (chain.impacts.length - 1) * iSpacing / 2;
+        chain.impacts.forEach((imp, j) => {
+          drawInternalEdge(svg, x, claimRowY + 20, iStart + j * iSpacing, impactRowY - 24, qid);
+        });
+      }
+    });
+
+    // Mechanism (merged)
+    if (hasMech) {
+      drawMechNode(svg, cx, mechRowY, chain.mech, qid);
+      // Edge to impacts
+      const iSpacing = Math.min(100, chainW * 0.8 / Math.max(chain.impacts.length, 1));
+      const iStart = cx - (chain.impacts.length - 1) * iSpacing / 2;
+      chain.impacts.forEach((imp, j) => {
+        drawInternalEdge(svg, cx, mechRowY + 22, iStart + j * iSpacing, impactRowY - 24, qid);
+      });
+    }
+
+    // Impacts
+    const iSpacing = Math.min(100, chainW * 0.8 / Math.max(chain.impacts.length, 1));
+    const iStart = cx - (chain.impacts.length - 1) * iSpacing / 2;
+    chain.impacts.forEach((imp, j) => {
+      const x = hasMech ? iStart + j * iSpacing : (hasClaims ? cStart + j * cSpacing : cx);
+      drawImpactNode(svg, x, impactRowY, chain.color, imp, qid);
+    });
+  });
+}
+
+function drawClaimNode(svg, x, y, color, data, qid) {
+  const sz = 20;
+  const shape = el('polygon', {
+    points: `${x},${y-sz} ${x+sz},${y} ${x},${y+sz} ${x-sz},${y}`,
+    fill: color, stroke: '#fff', 'stroke-width': '2'
+  });
+  shape.style.cursor = 'pointer';
+  addTooltip(shape, 'CLAIM', data);
+  svg.appendChild(shape);
+  drawLabel(svg, x, y + 26, data.label);
+  nodePos[data.id] = {x, y};
+}
+
+function drawMechNode(svg, x, y, data, qid) {
+  const w = 120, h = 40;
+  const shape = el('rect', {
+    x: x-w/2, y: y-h/2, width: w, height: h, rx: 7,
+    fill: '#444', stroke: '#888', 'stroke-width': '1.5'
+  });
+  shape.style.cursor = 'pointer';
+  addTooltip(shape, 'MECHANISMS', data);
+  svg.appendChild(shape);
+  drawLabel(svg, x, y + 26, data.label);
+  nodePos[data.id] = {x, y};
+}
+
+function drawImpactNode(svg, x, y, color, data, qid) {
+  const r = 22;
+  const pts = [];
+  for (let i = 0; i < 6; i++) {
+    const a = (Math.PI/3)*i - Math.PI/2;
+    pts.push(`${x+r*Math.cos(a)},${y+r*Math.sin(a)}`);
+  }
+  const shape = el('polygon', {points: pts.join(' '), fill: color, stroke: '#fff', 'stroke-width': '2'});
+  shape.style.cursor = 'pointer';
+  addTooltip(shape, 'IMPACT', data);
+  svg.appendChild(shape);
+  drawLabel(svg, x, y + 28, data.label);
+  if (data.sh) {
+    const st = el('text', {x, y: y + 28 + 26, 'text-anchor':'middle', fill:'#ff6b6b', 'font-size':'9px', 'font-weight':'bold', 'pointer-events':'none'});
+    st.textContent = `SH: ${data.sh}`;
+    svg.appendChild(st);
+  }
+  nodePos[data.id] = {x, y};
+}
+
+function drawLabel(svg, x, y, text) {
+  text.split('\n').forEach((line, i) => {
+    const t = el('text', {x, y: y + i * 12, 'text-anchor':'middle', fill:'#ccc', 'font-size':'9px', 'pointer-events':'none'});
+    t.textContent = line;
+    svg.appendChild(t);
+  });
+}
+
+function drawInternalEdge(svg, x1, y1, x2, y2, qid) {
+  svg.appendChild(el('line', {x1, y1, x2, y2, stroke:'#555', 'stroke-width':'1.5', 'marker-end':`url(#arr-${qid})`}));
+}
+
+function addTooltip(shape, typeLabel, data) {
+  const tip = document.getElementById('tooltip');
+  shape.addEventListener('mouseenter', ev => {
+    let html = `<b>[${typeLabel}]</b> ${data.id || ''}<br>${data.full}`;
+    if (data.sh) html += `<br><span style="color:#ff6b6b;font-weight:bold">Stakeholder: ${data.sh}</span>`;
+    tip.innerHTML = html; tip.style.display = 'block';
+    tip.style.left = (ev.clientX + 15) + 'px'; tip.style.top = (ev.clientY - 10) + 'px';
+  });
+  shape.addEventListener('mousemove', ev => {
+    tip.style.left = (ev.clientX + 15) + 'px'; tip.style.top = (ev.clientY - 10) + 'px';
+  });
+  shape.addEventListener('mouseleave', () => tip.style.display = 'none');
+}
+
+// ===== CROSS-QUADRANT LINKS =====
+function drawCrossLinks(svg) {
+  const tip = document.getElementById('tooltip');
+  const links = [];
+
+  if (currentMode === 'clash' || currentMode === 'all') {
+    interactions.clash.forEach(c => {
+      const from = nodePos[c.from], to = nodePos[c.to];
+      if (from && to) links.push({from, to, color:'#f1c40f', marker:'arr-clash', type:'CLASH', desc:c.desc});
+    });
+  }
+  if (currentMode === 'rebuttal' || currentMode === 'all') {
+    interactions.rebuttal.forEach(r => {
+      const from = nodePos[r.from], to = nodePos[r.target];
+      if (from && to) links.push({from, to, color:'#e74c3c', marker:'arr-rebuttal', type:'REBUTTAL', desc:r.desc});
+    });
+  }
+  if (currentMode === 'extension' || currentMode === 'all') {
+    interactions.extension.forEach(e => {
+      const from = nodePos[e.from], to = nodePos[e.target];
+      if (from && to) links.push({from, to, color:'#3498db', marker:'arr-extension', type:'EXTENSION', desc:e.desc});
+    });
+  }
+
+  links.forEach(link => {
+    const line = el('line', {
+      x1:link.from.x, y1:link.from.y, x2:link.to.x, y2:link.to.y,
+      stroke:link.color, 'stroke-width':'2.5', 'marker-end':`url(#${link.marker})`, opacity:'0.7'
+    });
+    line.style.cursor = 'pointer';
+    line.style.pointerEvents = 'auto';
+
+    line.addEventListener('mouseenter', ev => {
+      line.setAttribute('stroke-width', '4');
+      line.setAttribute('opacity', '1');
+      let html = `<b style="color:${link.color}">[${link.type}]</b><br>${link.desc}`;
+      tip.innerHTML = html; tip.style.display = 'block';
+      tip.style.left = (ev.clientX+15)+'px'; tip.style.top = (ev.clientY-10)+'px';
+    });
+    line.addEventListener('mousemove', ev => {
+      tip.style.left = (ev.clientX+15)+'px'; tip.style.top = (ev.clientY-10)+'px';
+    });
+    line.addEventListener('mouseleave', () => {
+      line.setAttribute('stroke-width', '2.5');
+      line.setAttribute('opacity', '0.7');
+      tip.style.display = 'none';
+    });
+    svg.appendChild(line);
+
+    // Label at midpoint
+    const mx = (link.from.x + link.to.x) / 2;
+    const my = (link.from.y + link.to.y) / 2;
+    const lbl = el('text', {x:mx, y:my-6, 'text-anchor':'middle', fill:link.color, 'font-size':'10px', 'font-weight':'bold', 'pointer-events':'none'});
+    lbl.textContent = link.type;
+    svg.appendChild(lbl);
+  });
+}
+
+// ===== MODE =====
+function setMode(mode) {
+  currentMode = mode;
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.nav-btn[onclick="setMode('${mode}')"]`).classList.add('active');
+  render();
+}
+
+// ===== NODE LIST =====
+function buildNodeList() {
+  const div = document.getElementById('node-list');
+  div.innerHTML = '';
+  ['og','cg','oo'].forEach(qid => {
+    const q = quadrants[qid];
+    q.chains.forEach(ch => {
+      ch.claims.forEach(c => addListItem(div, c, 'claim', ch.color));
+      if (ch.mech) addListItem(div, ch.mech, 'mechanism', '#888');
+      ch.impacts.forEach(i => addListItem(div, i, 'impact', ch.color));
+    });
+  });
+}
+
+function addListItem(div, data, type, color) {
+  const d = document.createElement('div');
+  d.style.cssText = 'margin:2px 0;font-size:10px;padding:2px 4px;background:#0f3460;border-radius:3px;';
+  const icon = type==='claim' ? '◆' : type==='impact' ? '⬡' : '▬';
+  d.innerHTML = `<span style="color:${color}">${icon}</span> <b>${data.id||''}</b> ${(data.label||'').replace(/\n/g,' ')} <span style="color:#555;font-size:9px;">[${type}]</span>`;
+  div.appendChild(d);
+}
+
+// ===== INIT =====
+window.addEventListener('load', render);
+window.addEventListener('resize', render);
+</script>
+</body>
+</html>

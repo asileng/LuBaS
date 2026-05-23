@@ -1,0 +1,991 @@
+{
+  "speaker": "OG2",
+  "side": "Opening Government 2nd speaker (supports privatization)",
+  "topic": "Should we privatize prisons",
+  "step1_argumentative_components": [
+    {
+      "id": 1,
+      "text": "Over the last 30 years, privatization of government services has consistently led to better services that are cheaper and better for people across Australia.",
+      "role": "premise",
+      "argument_type": "claim",
+      "note": "Historical track record of privatization",
+      "explicit": true,
+      "claim_line": "efficiency"
+    },
+    {
+      "id": 2,
+      "text": "The opposition's case has an unresolved conflict: they say people care about ambulance services (explaining privatization success) but also say people have incentive to hold government accountable for prisons.",
+      "role": "premise",
+      "argument_type": "mechanism",
+      "note": "Identifies contradiction in opposition case",
+      "explicit": true,
+      "claim_line": "efficiency"
+    },
+    {
+      "id": 3,
+      "text": "It is the government's responsibility to take care of prisoners, but this care does not require government control of prisons — it requires providing the best services, regardless of who operates them.",
+      "role": "premise",
+      "argument_type": "mechanism",
+      "note": "Reframes government responsibility",
+      "explicit": true,
+      "claim_line": "efficiency"
+    },
+    {
+      "id": 4,
+      "text": "The profit incentive under the model means companies bid contractually to provide better services when they think they can run prisons at lower prices, creating a competitive market.",
+      "role": "premise",
+      "argument_type": "claim",
+      "note": "Profit incentive mechanism",
+      "explicit": true,
+      "claim_line": "efficiency"
+    },
+    {
+      "id": 5,
+      "text": "When a private prison company's contract expires, another company can bid to provide better services at the same or lower price, creating accountability through competition.",
+      "role": "premise",
+      "argument_type": "mechanism",
+      "note": "Contract renewal as accountability mechanism",
+      "explicit": true,
+      "claim_line": "efficiency"
+    },
+    {
+      "id": 6,
+      "text": "Privatization of ambulance services in certain states resulted in quicker response times, better ambulances, and more lives saved — demonstrating that profit incentive improves essential services.",
+      "role": "premise",
+      "argument_type": "mechanism",
+      "note": "Ambulance privatization as empirical evidence",
+      "explicit": true,
+      "claim_line": "efficiency"
+    },
+    {
+      "id": 7,
+      "text": "The government currently makes profit from prison labor (unpaid labor is a net benefit), and private companies making profit from prisoners is not inherently bad.",
+      "role": "premise",
+      "argument_type": "mechanism",
+      "note": "Profit from prisons is not inherently problematic",
+      "explicit": true,
+      "claim_line": "efficiency"
+    },
+    {
+      "id": 8,
+      "text": "Private prisons integrate prisoners into private enterprise through work programs, preparing them for employment upon release — benefiting both the company and the prisoner.",
+      "role": "premise",
+      "argument_type": "impact",
+      "note": "Workforce integration through private enterprise",
+      "explicit": true,
+      "claim_line": "workforce",
+      "stakeholder": "囚犯"
+    },
+    {
+      "id": 9,
+      "text": "The current government-run prison system has very little accountability because government bureaucracy actively covers up prison problems.",
+      "role": "premise",
+      "argument_type": "claim",
+      "note": "Government bureaucracy hides problems",
+      "explicit": true,
+      "claim_line": "accountability"
+    },
+    {
+      "id": 10,
+      "text": "Despite public outrage over prison conditions, the government and bureaucratic system have not taken effective action to address these problems.",
+      "role": "premise",
+      "argument_type": "mechanism",
+      "note": "Government inaction despite accountability",
+      "explicit": true,
+      "claim_line": "accountability"
+    },
+    {
+      "id": 11,
+      "text": "Private companies can apply management structures to prisons that the government never can, and these management structures are why private enterprises are profitable and efficient.",
+      "role": "premise",
+      "argument_type": "claim",
+      "note": "Corporate management as efficiency driver",
+      "explicit": true,
+      "claim_line": "efficiency"
+    },
+    {
+      "id": 12,
+      "text": "Running prisons like a business provides better and cheaper services, which is why people consume private goods — they are better and cheaper.",
+      "role": "premise",
+      "argument_type": "mechanism",
+      "note": "Business logic applies to prisons",
+      "explicit": true,
+      "claim_line": "efficiency"
+    },
+    {
+      "id": 13,
+      "text": "Private companies have direct relationships with employers outside prison, knowing what skills prisoners need to find jobs — better than the government does.",
+      "role": "premise",
+      "argument_type": "mechanism",
+      "note": "Private sector has employer connections",
+      "explicit": true,
+      "claim_line": "workforce"
+    },
+    {
+      "id": 14,
+      "text": "In America, prisoners released from private prisons find employment more quickly and better employment than those from public prisons.",
+      "role": "premise",
+      "argument_type": "impact",
+      "note": "Empirical evidence from US private prisons",
+      "explicit": true,
+      "claim_line": "workforce",
+      "stakeholder": "囚犯"
+    },
+    {
+      "id": 15,
+      "text": "We should privatize prisons because the profit incentive drives better services, private companies are more accountable through competition, and they are better at reintegrating prisoners into the workforce.",
+      "role": "major_claim",
+      "argument_type": "position",
+      "note": "OG2's overarching thesis",
+      "explicit": true,
+      "claim_line": "position"
+    }
+  ],
+  "step2_merge_components": [
+    {
+      "merge_ids": [
+        4,
+        5
+      ],
+      "merged_text": "The profit incentive drives companies to bid for contracts by offering better services at lower prices, and when contracts expire, competing companies can replace incumbents — creating accountability through market competition.",
+      "justification": "These two components describe the same competitive accountability mechanism from different angles: the incentive (4) and the contract renewal process (5)."
+    },
+    {
+      "merge_ids": [
+        9,
+        10
+      ],
+      "merged_text": "The current government-run prison system lacks accountability because bureaucratic structures actively conceal problems, and despite public outrage over incidents, the government has failed to take effective corrective action.",
+      "justification": "These form a linked pair: bureaucracy hides problems (9) and government fails to act even when exposed (10). Together they establish that the status quo is unaccountable."
+    }
+  ],
+  "step3_component_rewriting": [
+    {
+      "id": 1,
+      "original": "Over the last 30 years, privatization...",
+      "rewritten": "Over the past 30 years, privatization of government services in Australia has consistently delivered better services at lower costs, demonstrating a proven track record for the privatization model."
+    },
+    {
+      "id": 2,
+      "original": "The opposition's case has an unresolved conflict...",
+      "rewritten": "The opposition's case contains an unresolved contradiction: they claim people care about ambulance services (explaining why privatization works there) yet also claim people hold government accountable for prisons (explaining why privatization would fail)."
+    },
+    {
+      "id": 3,
+      "original": "It is the government's responsibility...",
+      "rewritten": "The government is responsible for prisoner welfare, but this responsibility is about ensuring the best services are provided — not about the government directly operating prisons. The provider (public or private) is irrelevant if services improve."
+    },
+    {
+      "id": 6,
+      "original": "Privatization of ambulance services...",
+      "rewritten": "Privatization of ambulance services in certain Australian states resulted in faster response times, better-equipped ambulances, and more lives saved — demonstrating that profit incentive can improve even life-critical essential services."
+    },
+    {
+      "id": 7,
+      "original": "The government currently makes profit...",
+      "rewritten": "The government already profits from prison labor (unpaid labor generates net benefits), so the principle of making money from prisoners is not inherently problematic — it exists in the current system."
+    },
+    {
+      "id": 8,
+      "original": "Private prisons integrate prisoners...",
+      "rewritten": "Private prisons integrate prisoners into private enterprise through work programs, providing practical job skills and preparing them for employment upon release, benefiting both the company and the prisoner's rehabilitation."
+    },
+    {
+      "id": 11,
+      "original": "Private companies can apply management structures...",
+      "rewritten": "Private companies can implement professional management structures in prisons — something the government cannot do — and these management structures are precisely why private enterprises deliver better and more efficient services."
+    },
+    {
+      "id": 12,
+      "original": "Running prisons like a business...",
+      "rewritten": "Running prisons using business principles produces better and cheaper services, which is why consumers choose private goods across the economy: private providers are demonstrably better and more cost-effective."
+    },
+    {
+      "id": 13,
+      "original": "Private companies have direct relationships...",
+      "rewritten": "Private prison companies have direct relationships with external employers and understand exactly what skills and training prisoners need to find jobs — knowledge the government lacks."
+    },
+    {
+      "id": 14,
+      "original": "In America, prisoners released from private prisons...",
+      "rewritten": "In the United States, prisoners released from private prisons find employment more quickly and secure better-quality jobs than those released from the few remaining public prisons."
+    },
+    {
+      "id": 15,
+      "original": "We should privatize prisons...",
+      "rewritten": "Prisons should be privatized because the profit incentive drives better services, market competition creates genuine accountability (unlike bureaucratic government oversight), and private companies are demonstrably better at reintegrating prisoners into the workforce."
+    }
+  ],
+  "step4_conclusion_identification": {
+    "main_conclusion_id": 15,
+    "explanation": "Component 15 is OG2's major claim. All other components serve as reasons to accept it: historical track record (1), reframed government responsibility (3), competitive profit incentive (4-5), empirical evidence from ambulances (6) and US prisons (14), workforce integration (8, 13), corporate efficiency (11-12), and the status quo's failure (9-10)."
+  },
+  "step5_premise_relations": [
+    {
+      "target_id": 15,
+      "target_text": "Prisons should be privatized: profit drives better services, competition creates accountability, and private companies better reintegrate prisoners.",
+      "supports": [
+        {
+          "id": 1,
+          "text": "30-year track record: privatization delivers better, cheaper services."
+        },
+        {
+          "id": 3,
+          "text": "Government responsibility is about best services, not government control."
+        },
+        {
+          "id": 4,
+          "text": "Profit incentive drives competitive bidding for better services at lower prices."
+        },
+        {
+          "id": 9,
+          "text": "Current government system lacks accountability due to bureaucratic cover-ups."
+        },
+        {
+          "id": 11,
+          "text": "Private companies apply management structures government cannot."
+        },
+        {
+          "id": 13,
+          "text": "Private companies have employer connections for prisoner job training."
+        },
+        {
+          "id": 14,
+          "text": "US evidence: private prison graduates find jobs faster."
+        }
+      ],
+      "attacks": []
+    },
+    {
+      "target_id": 1,
+      "target_text": "30-year track record of privatization success.",
+      "supports": [
+        {
+          "id": 6,
+          "text": "Ambulance privatization in Australian states improved speed and saved lives."
+        }
+      ],
+      "attacks": []
+    },
+    {
+      "target_id": 3,
+      "target_text": "Government responsibility doesn't require government control.",
+      "supports": [
+        {
+          "id": 2,
+          "text": "Opposition's contradiction: people care about ambulances AND prisons, yet only ambulances succeeded."
+        }
+      ],
+      "attacks": []
+    },
+    {
+      "target_id": 4,
+      "target_text": "Profit incentive drives competitive bidding.",
+      "supports": [
+        {
+          "id": 5,
+          "text": "Contract renewal creates accountability: competitors can replace incumbents."
+        },
+        {
+          "id": 7,
+          "text": "Profit from prisoners is not inherently bad — government already does it."
+        }
+      ],
+      "attacks": []
+    },
+    {
+      "target_id": 9,
+      "target_text": "Government system lacks accountability.",
+      "supports": [
+        {
+          "id": 10,
+          "text": "Despite public outrage, government has not acted on prison problems."
+        }
+      ],
+      "attacks": []
+    },
+    {
+      "target_id": 11,
+      "target_text": "Private companies apply superior management structures.",
+      "supports": [
+        {
+          "id": 12,
+          "text": "Business principles produce better, cheaper services — why consumers choose private goods."
+        }
+      ],
+      "attacks": []
+    },
+    {
+      "target_id": 13,
+      "target_text": "Private companies have employer connections.",
+      "supports": [
+        {
+          "id": 14,
+          "text": "US evidence: private prison graduates find jobs faster and better."
+        }
+      ],
+      "attacks": []
+    }
+  ],
+  "step6_unvisited_premises": {
+    "unvisited_ids": [
+      2,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12,
+      14
+    ],
+    "attachments": [
+      {
+        "component_id": 2,
+        "target_id": 3,
+        "relation": "support",
+        "justification": "The contradiction in the opposition's case supports OG2's reframe of government responsibility."
+      },
+      {
+        "component_id": 5,
+        "target_id": 4,
+        "relation": "support",
+        "justification": "Contract renewal mechanism concretizes the competitive accountability claim."
+      },
+      {
+        "component_id": 6,
+        "target_id": 1,
+        "relation": "support",
+        "justification": "Ambulance example is specific evidence for the general privatization track record."
+      },
+      {
+        "component_id": 7,
+        "target_id": 4,
+        "relation": "support",
+        "justification": "Government already profits from prisoners, so profit motive is not uniquely problematic for private operators."
+      },
+      {
+        "component_id": 8,
+        "target_id": 13,
+        "relation": "support",
+        "justification": "Workforce integration through private enterprise is a mechanism for the employer-connection advantage."
+      },
+      {
+        "component_id": 10,
+        "target_id": 9,
+        "relation": "support",
+        "justification": "Government inaction despite outrage proves the accountability deficit."
+      },
+      {
+        "component_id": 12,
+        "target_id": 11,
+        "relation": "support",
+        "justification": "Consumer preference for private goods supports the claim that business management is superior."
+      },
+      {
+        "component_id": 14,
+        "target_id": 13,
+        "relation": "support",
+        "justification": "US employment data provides empirical backing for the employer-connection claim."
+      }
+    ],
+    "merges": []
+  },
+  "step7_linked_convergent": [
+    {
+      "premise_ids": [
+        4,
+        5,
+        7
+      ],
+      "type": "linked",
+      "justification": "The profit incentive mechanism (4), contract renewal accountability (5), and the normalization of profit from prisoners (7) jointly form the competitive accountability argument. Removing any one weakens the case: without profit motive there's no competition, without contract renewal there's no accountability, without normalization the profit motive seems exploitative."
+    },
+    {
+      "premise_ids": [
+        9,
+        10
+      ],
+      "type": "linked",
+      "justification": "Government bureaucracy hiding problems (9) and government inaction despite exposure (10) jointly establish the status quo accountability failure. Either alone could be dismissed; together they show systemic dysfunction."
+    },
+    {
+      "premise_ids": [
+        11,
+        12
+      ],
+      "type": "linked",
+      "justification": "Corporate management structures (11) and the business-principles argument (12) jointly explain why private operation is more efficient. The management structure enables efficiency; the consumer-choice evidence validates it."
+    },
+    {
+      "premise_ids": [
+        13,
+        14
+      ],
+      "type": "linked",
+      "justification": "Private companies' employer connections (13) and US employment data (14) jointly support the workforce integration claim. The mechanism (13) explains why; the evidence (14) proves it works."
+    },
+    {
+      "premise_ids": [
+        1
+      ],
+      "type": "convergent",
+      "justification": "The 30-year privatization track record independently supports the conclusion through historical precedent, regardless of the specific mechanisms."
+    },
+    {
+      "premise_ids": [
+        3
+      ],
+      "type": "convergent",
+      "justification": "The reframe of government responsibility independently neutralizes the opposition's principle argument, regardless of empirical evidence."
+    },
+    {
+      "premise_ids": [
+        6
+      ],
+      "type": "convergent",
+      "justification": "The ambulance example independently provides a specific, compelling analogy for privatization success."
+    }
+  ],
+  "step8_implicit_premises": [
+    {
+      "text": "The prison market will have enough competing firms to maintain genuine competition and prevent oligopoly or collusion.",
+      "role": "implicit_premise",
+      "justification": "OG2's competition argument assumes multiple viable competitors exist. In practice, the private prison industry is highly concentrated (e.g., CoreCivic and GEO Group dominate the US market)."
+    },
+    {
+      "text": "Prison services are sufficiently similar to ambulance services that the success of ambulance privatization predicts prison privatization success.",
+      "role": "implicit_premise",
+      "justification": "OG2 uses ambulance privatization as evidence but never establishes that the two services share relevant structural features. The opposition later challenges this analogy."
+    },
+    {
+      "text": "The contractual framework will be designed and enforced effectively enough to prevent the quality degradation the opposition predicts.",
+      "role": "implicit_premise",
+      "justification": "OG2 assumes contracts will work but never specifies who drafts, monitors, or enforces them, or what penalties exist for non-compliance."
+    },
+    {
+      "text": "Prisoner employment outcomes from US private prisons are attributable to privatization rather than to confounding factors (selection bias, different prisoner demographics, etc.).",
+      "role": "implicit_premise",
+      "justification": "OG2 cites US employment data as evidence but assumes the correlation implies causation, ignoring potential selection effects."
+    }
+  ],
+  "step9_rebuttal_undercut": [],
+  "step10_argumentative_graph": {
+    "nodes": [
+      {
+        "id": 15,
+        "text": "Prisons should be privatized: profit drives better services, competition creates accountability, private cos reintegrate prisoners better.",
+        "type": "major_claim"
+      },
+      {
+        "id": 1,
+        "text": "30-year track record: privatization delivers better, cheaper services.",
+        "type": "premise"
+      },
+      {
+        "id": 2,
+        "text": "Opposition contradiction on ambulance vs prison accountability.",
+        "type": "premise"
+      },
+      {
+        "id": 3,
+        "text": "Gov responsibility = best services, not gov control.",
+        "type": "premise"
+      },
+      {
+        "id": 4,
+        "text": "Profit incentive drives competitive bidding for better services.",
+        "type": "premise"
+      },
+      {
+        "id": 5,
+        "text": "Contract renewal: competitors replace incumbents.",
+        "type": "premise"
+      },
+      {
+        "id": 6,
+        "text": "Ambulance privatization: faster, better, more lives saved.",
+        "type": "premise"
+      },
+      {
+        "id": 7,
+        "text": "Gov already profits from prisoners; profit not inherently bad.",
+        "type": "premise"
+      },
+      {
+        "id": 8,
+        "text": "Private prisons integrate prisoners into private enterprise.",
+        "type": "premise"
+      },
+      {
+        "id": 9,
+        "text": "Gov bureaucracy covers up prison problems; no accountability.",
+        "type": "premise"
+      },
+      {
+        "id": 10,
+        "text": "Gov fails to act despite public outrage.",
+        "type": "premise"
+      },
+      {
+        "id": 11,
+        "text": "Private cos apply management structures gov cannot.",
+        "type": "premise"
+      },
+      {
+        "id": 12,
+        "text": "Business principles = better, cheaper services.",
+        "type": "premise"
+      },
+      {
+        "id": 13,
+        "text": "Private cos have employer connections for job training.",
+        "type": "premise"
+      },
+      {
+        "id": 14,
+        "text": "US: private prison graduates find jobs faster.",
+        "type": "premise"
+      },
+      {
+        "id": 16,
+        "text": "Enough competing firms exist to maintain genuine competition.",
+        "type": "implicit_premise"
+      },
+      {
+        "id": 17,
+        "text": "Ambulance and prison services share relevant structural features.",
+        "type": "implicit_premise"
+      },
+      {
+        "id": 18,
+        "text": "Contracts will be designed and enforced effectively.",
+        "type": "implicit_premise"
+      },
+      {
+        "id": 19,
+        "text": "US employment outcomes attributable to privatization, not confounders.",
+        "type": "implicit_premise"
+      }
+    ],
+    "edges": [
+      {
+        "from": 1,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 3,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 4,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 9,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 11,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 13,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 14,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 6,
+        "to": 1,
+        "relation": "support"
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "relation": "support"
+      },
+      {
+        "from": 5,
+        "to": 4,
+        "relation": "support"
+      },
+      {
+        "from": 7,
+        "to": 4,
+        "relation": "support"
+      },
+      {
+        "from": 10,
+        "to": 9,
+        "relation": "support"
+      },
+      {
+        "from": 12,
+        "to": 11,
+        "relation": "support"
+      },
+      {
+        "from": 8,
+        "to": 13,
+        "relation": "support"
+      },
+      {
+        "from": 14,
+        "to": 13,
+        "relation": "support"
+      },
+      {
+        "from": 16,
+        "to": 4,
+        "relation": "support"
+      },
+      {
+        "from": 17,
+        "to": 6,
+        "relation": "support"
+      },
+      {
+        "from": 18,
+        "to": 4,
+        "relation": "support"
+      },
+      {
+        "from": 19,
+        "to": 14,
+        "relation": "support"
+      }
+    ]
+  },
+  "step11_transitive_reduction": {
+    "reduced_edges": [
+      {
+        "from": 1,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 3,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 4,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 9,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 11,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 13,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 14,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 6,
+        "to": 1,
+        "relation": "support"
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "relation": "support"
+      },
+      {
+        "from": 5,
+        "to": 4,
+        "relation": "support"
+      },
+      {
+        "from": 7,
+        "to": 4,
+        "relation": "support"
+      },
+      {
+        "from": 10,
+        "to": 9,
+        "relation": "support"
+      },
+      {
+        "from": 12,
+        "to": 11,
+        "relation": "support"
+      },
+      {
+        "from": 8,
+        "to": 13,
+        "relation": "support"
+      },
+      {
+        "from": 14,
+        "to": 13,
+        "relation": "support"
+      },
+      {
+        "from": 16,
+        "to": 4,
+        "relation": "support"
+      },
+      {
+        "from": 17,
+        "to": 6,
+        "relation": "support"
+      },
+      {
+        "from": 18,
+        "to": 4,
+        "relation": "support"
+      },
+      {
+        "from": 19,
+        "to": 14,
+        "relation": "support"
+      }
+    ],
+    "removed_edges": []
+  },
+  "step12_diagram_description": {
+    "diagram_nodes": [
+      {
+        "id": 15,
+        "label": "Privatize prisons: profit + accountability + workforce reintegration",
+        "color": "blue"
+      },
+      {
+        "id": 1,
+        "label": "30-year privatization track record",
+        "color": "black"
+      },
+      {
+        "id": 2,
+        "label": "Opposition contradiction on accountability",
+        "color": "black"
+      },
+      {
+        "id": 3,
+        "label": "Gov responsibility = services, not control",
+        "color": "black"
+      },
+      {
+        "id": 4,
+        "label": "Profit incentive → competitive bidding",
+        "color": "black"
+      },
+      {
+        "id": 5,
+        "label": "Contract renewal replaces incumbents",
+        "color": "black"
+      },
+      {
+        "id": 6,
+        "label": "Ambulance privatization success",
+        "color": "black"
+      },
+      {
+        "id": 7,
+        "label": "Gov already profits from prisoners",
+        "color": "black"
+      },
+      {
+        "id": 8,
+        "label": "Private enterprise work programs",
+        "color": "black"
+      },
+      {
+        "id": 9,
+        "label": "Gov bureaucracy covers up problems",
+        "color": "black"
+      },
+      {
+        "id": 10,
+        "label": "Gov inaction despite outrage",
+        "color": "black"
+      },
+      {
+        "id": 11,
+        "label": "Corporate management structures",
+        "color": "black"
+      },
+      {
+        "id": 12,
+        "label": "Business = better, cheaper services",
+        "color": "black"
+      },
+      {
+        "id": 13,
+        "label": "Employer connections for job training",
+        "color": "black"
+      },
+      {
+        "id": 14,
+        "label": "US: private prison grads get jobs faster",
+        "color": "black"
+      },
+      {
+        "id": 16,
+        "label": "Sufficient market competition exists",
+        "color": "gray"
+      },
+      {
+        "id": 17,
+        "label": "Ambulance ≈ prison (structural analogy)",
+        "color": "gray"
+      },
+      {
+        "id": 18,
+        "label": "Contracts enforceable effectively",
+        "color": "gray"
+      },
+      {
+        "id": 19,
+        "label": "US data: causation, not just correlation",
+        "color": "gray"
+      }
+    ],
+    "diagram_edges": [
+      {
+        "from": 1,
+        "to": 15,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 3,
+        "to": 15,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 4,
+        "to": 15,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 9,
+        "to": 15,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 11,
+        "to": 15,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 13,
+        "to": 15,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 14,
+        "to": 15,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 6,
+        "to": 1,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 5,
+        "to": 4,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 7,
+        "to": 4,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 10,
+        "to": 9,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 12,
+        "to": 11,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 8,
+        "to": 13,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 14,
+        "to": 13,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 16,
+        "to": 4,
+        "color": "black",
+        "style": "dashed"
+      },
+      {
+        "from": 17,
+        "to": 6,
+        "color": "black",
+        "style": "dashed"
+      },
+      {
+        "from": 18,
+        "to": 4,
+        "color": "black",
+        "style": "dashed"
+      },
+      {
+        "from": 19,
+        "to": 14,
+        "color": "black",
+        "style": "dashed"
+      }
+    ],
+    "legend": {
+      "black_node": "explicit premise",
+      "gray_node": "implicit premise",
+      "blue_node": "main conclusion (major claim)",
+      "black_edge": "support relation",
+      "solid_edge": "explicit support",
+      "dashed_edge": "implicit premise support"
+    }
+  }
+}

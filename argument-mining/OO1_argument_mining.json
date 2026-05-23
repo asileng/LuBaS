@@ -1,0 +1,960 @@
+{
+  "speaker": "OO1",
+  "side": "Opening Opposition (opposes privatization)",
+  "topic": "Should we privatize prisons",
+  "step1_argumentative_components": [
+    {
+      "id": 1,
+      "text": "When you privatize aspects of society and allow profit incentives to deteriorate fundamental functions, corners will always be cut no matter what restrictions the government imposes.",
+      "role": "premise",
+      "argument_type": "claim",
+      "note": "General principle about privatization",
+      "explicit": true,
+      "claim_line": "profit"
+    },
+    {
+      "id": 2,
+      "text": "The corners that will always be cut are intangible things not obvious to the eye: the quality of rehabilitation facilities and programs.",
+      "role": "premise",
+      "argument_type": "mechanism",
+      "note": "Specifies what gets cut",
+      "explicit": true,
+      "claim_line": "profit"
+    },
+    {
+      "id": 3,
+      "text": "Prisons are extensions of the justice system; it is ridiculous for judges to determine sanctions and then hand implementation over to private organizations.",
+      "role": "premise",
+      "argument_type": "claim",
+      "note": "Principle: justice system should not be privatized",
+      "explicit": true,
+      "claim_line": "principle"
+    },
+    {
+      "id": 4,
+      "text": "The government has a responsibility to individuals inside prisons to ensure they are protected and receive proper services.",
+      "role": "premise",
+      "argument_type": "claim",
+      "note": "Government duty to prisoners",
+      "explicit": true,
+      "claim_line": "accountability"
+    },
+    {
+      "id": 6,
+      "text": "Accountability is lost when prisons are privatized, making it harder to ensure services are provided.",
+      "role": "premise",
+      "argument_type": "claim",
+      "note": "Accountability erosion argument",
+      "explicit": true,
+      "claim_line": "accountability"
+    },
+    {
+      "id": 7,
+      "text": "Privatization leads to overcrowding as companies push in more people to make more money, resulting in decreased security inside prisons.",
+      "role": "premise",
+      "argument_type": "mechanism",
+      "note": "Overcrowding from profit motive",
+      "explicit": true,
+      "claim_line": "accountability"
+    },
+    {
+      "id": 8,
+      "text": "The competition OG describes will always be driven by cost reduction, not by the quality of facilities — it is about who can provide the least amount of dollars per prisoner.",
+      "role": "premise",
+      "argument_type": "impact",
+      "note": "Competition is cost-based, not quality-based",
+      "explicit": true,
+      "claim_line": "competition",
+      "stakeholder": "囚犯"
+    },
+    {
+      "id": 9,
+      "text": "The government's incentive to privatize is to save money, which means contracts will always be awarded to the cheapest provider, not the best one.",
+      "role": "premise",
+      "argument_type": "mechanism",
+      "note": "Government cost-saving motive",
+      "explicit": true,
+      "claim_line": "competition"
+    },
+    {
+      "id": 10,
+      "text": "Even if tangible facilities (food, beds) can be regulated, intangible things like programs and security cannot be regulated and are where quality really matters.",
+      "role": "premise",
+      "argument_type": "mechanism",
+      "note": "Regulation gap for intangibles",
+      "explicit": true,
+      "claim_line": "accountability"
+    },
+    {
+      "id": 11,
+      "text": "Rehabilitation services will decrease in quality under privatization, leading to worse outcomes for prisoners re-entering society.",
+      "role": "premise",
+      "argument_type": "mechanism",
+      "note": "Rehab quality decline",
+      "explicit": true,
+      "claim_line": "profit"
+    },
+    {
+      "id": 12,
+      "text": "Compromised rehabilitation endangers the community because people introduced back into society may be inherently dangerous without proper rehab.",
+      "role": "premise",
+      "argument_type": "mechanism",
+      "note": "Public safety consequence",
+      "explicit": true,
+      "claim_line": "profit"
+    },
+    {
+      "id": 13,
+      "text": "Companies paid per prisoner have an incentive to ensure people re-enter the prison system, meaning rehabilitation will always be deprioritized.",
+      "role": "premise",
+      "argument_type": "impact",
+      "note": "Perverse incentive: cost per prisoner",
+      "explicit": true,
+      "claim_line": "profit",
+      "stakeholder": "囚犯, 社区"
+    },
+    {
+      "id": 14,
+      "text": "Voters and the public do care about how prisoners are treated, as shown by public outrage over incidents like those in the Northern Territory.",
+      "role": "premise",
+      "argument_type": "mechanism",
+      "note": "Public accountability works in status quo",
+      "explicit": true,
+      "claim_line": "accountability"
+    },
+    {
+      "id": 15,
+      "text": "We should not privatize prisons because profit incentives inevitably reduce accountability and the quality of rehabilitation services, endangering both prisoners and the community.",
+      "role": "major_claim",
+      "argument_type": "position",
+      "note": "OO1's overarching thesis",
+      "explicit": true,
+      "claim_line": "position"
+    }
+  ],
+  "step2_merge_components": [
+    {
+      "merge_ids": [
+        4,
+        5
+      ],
+      "merged_text": "The government has a dual responsibility: to individuals inside prisons (protection and services) and to the community (ensuring returning prisoners are not dangerous through effective rehabilitation).",
+      "justification": "These two components form a linked pair establishing the government's responsibility framework — together they define why the government, not private companies, should run prisons."
+    },
+    {
+      "merge_ids": [
+        11,
+        12
+      ],
+      "merged_text": "Rehabilitation services will decrease in quality under privatization, endangering the community because people released without proper rehab may be dangerous and are more likely to reoffend.",
+      "justification": "These form a cause-effect chain: declining rehab quality (11) leads to public safety risk (12). They are jointly necessary for the argument."
+    }
+  ],
+  "step3_component_rewriting": [
+    {
+      "id": 1,
+      "original": "When you privatize aspects of society...",
+      "rewritten": "When aspects of society are privatized and profit incentives are allowed to drive operations, the operators will inevitably cut corners on fundamental services regardless of government restrictions."
+    },
+    {
+      "id": 2,
+      "original": "The corners that will always be cut...",
+      "rewritten": "The corners cut under privatization are intangible elements not visible on inspection: the quality of rehabilitation programs, depth of support services, and adequacy of security measures."
+    },
+    {
+      "id": 3,
+      "original": "Prisons are extensions of the justice system...",
+      "rewritten": "Prisons are extensions of the justice system, and it is inappropriate for judges to impose sentences that are then carried out by profit-motivated private organizations rather than the state."
+    },
+    {
+      "id": 4,
+      "original": "Government responsibility to individuals...",
+      "rewritten": "The government has a dual responsibility: to prisoners (ensuring protection and adequate services) and to the community (ensuring returning prisoners are rehabilitated and not dangerous)."
+    },
+    {
+      "id": 6,
+      "original": "Accountability is lost...",
+      "rewritten": "Accountability is eroded under privatization because the chain of public responsibility is broken, making it harder to monitor and enforce service quality."
+    },
+    {
+      "id": 7,
+      "original": "Privatization leads to overcrowding...",
+      "rewritten": "Profit-driven private prisons have an incentive to overcrowd facilities to maximize revenue, which directly decreases security and the quality of conditions for prisoners."
+    },
+    {
+      "id": 8,
+      "original": "Competition will always be driven by cost...",
+      "rewritten": "The competition described by the government side will always be driven by cost minimization, not service quality — it is fundamentally about who can spend the least per prisoner."
+    },
+    {
+      "id": 9,
+      "original": "Government's incentive to privatize...",
+      "rewritten": "The government's primary incentive to privatize prisons is cost savings, which means contracts will consistently be awarded to the cheapest bidder rather than the provider offering the best rehabilitation outcomes."
+    },
+    {
+      "id": 10,
+      "original": "Intangible things cannot be regulated...",
+      "rewritten": "While tangible facilities like food and beds can be specified in contracts and inspected, the intangible elements — quality of rehabilitation programs, staff-prisoner relationships, security culture — cannot be effectively regulated or measured."
+    },
+    {
+      "id": 11,
+      "original": "Rehab services will decrease...",
+      "rewritten": "Rehabilitation services will decline in quality under privatization, and compromised rehabilitation endangers the community because inadequately rehabilitated prisoners are more likely to reoffend and pose dangers upon release."
+    },
+    {
+      "id": 13,
+      "original": "Companies paid per prisoner...",
+      "rewritten": "Under a cost-per-prisoner model, private companies have a perverse financial incentive to ensure prisoners return to the system, as each returning prisoner generates additional revenue."
+    },
+    {
+      "id": 14,
+      "original": "Voters and the public do care...",
+      "rewritten": "The public does care about prisoner treatment, as evidenced by public outrage over incidents of abuse (e.g., Northern Territory cases), which provides accountability pressure on government-run prisons that would be absent under privatization."
+    },
+    {
+      "id": 15,
+      "original": "We should not privatize prisons...",
+      "rewritten": "Prisons should not be privatized because profit incentives inevitably reduce accountability and degrade the quality of rehabilitation services, endangering both individual prisoners and the broader community."
+    }
+  ],
+  "step4_conclusion_identification": {
+    "main_conclusion_id": 15,
+    "explanation": "Component 15 is OO1's major claim. All other components serve as reasons to reject prison privatization: the principle that profit corrupts public services (1-2), government responsibility (3-4), accountability loss (6-7), cost-based competition (8-9), regulation gaps (10), and perverse incentives (13)."
+  },
+  "step5_premise_relations": [
+    {
+      "target_id": 15,
+      "target_text": "Prisons should not be privatized because profit incentives reduce accountability and rehabilitation quality.",
+      "supports": [
+        {
+          "id": 1,
+          "text": "Profit incentives inevitably lead to corner-cutting on fundamental services."
+        },
+        {
+          "id": 3,
+          "text": "Prisons are extensions of the justice system and should not be handed to private organizations."
+        },
+        {
+          "id": 4,
+          "text": "Government has dual responsibility to prisoners and community."
+        },
+        {
+          "id": 6,
+          "text": "Accountability is eroded under privatization."
+        },
+        {
+          "id": 8,
+          "text": "Competition is cost-based, not quality-based."
+        },
+        {
+          "id": 11,
+          "text": "Rehab quality declines, endangering community."
+        },
+        {
+          "id": 13,
+          "text": "Cost-per-prisoner model creates perverse incentive for recidivism."
+        }
+      ],
+      "attacks": []
+    },
+    {
+      "target_id": 1,
+      "target_text": "Profit incentives lead to corner-cutting.",
+      "supports": [
+        {
+          "id": 2,
+          "text": "The corners cut are intangible: rehab quality, programs, security."
+        }
+      ],
+      "attacks": []
+    },
+    {
+      "target_id": 6,
+      "target_text": "Accountability is eroded under privatization.",
+      "supports": [
+        {
+          "id": 7,
+          "text": "Profit motive leads to overcrowding and decreased security."
+        },
+        {
+          "id": 10,
+          "text": "Intangible elements cannot be effectively regulated."
+        }
+      ],
+      "attacks": []
+    },
+    {
+      "target_id": 8,
+      "target_text": "Competition is cost-based, not quality-based.",
+      "supports": [
+        {
+          "id": 9,
+          "text": "Government's incentive to privatize is cost savings, so contracts go to cheapest bidder."
+        }
+      ],
+      "attacks": []
+    },
+    {
+      "target_id": 11,
+      "target_text": "Rehab quality declines, endangering community.",
+      "supports": [
+        {
+          "id": 10,
+          "text": "Intangible rehab elements cannot be regulated."
+        },
+        {
+          "id": 12,
+          "text": "Without proper rehab, released prisoners endanger the community."
+        }
+      ],
+      "attacks": []
+    },
+    {
+      "target_id": 4,
+      "target_text": "Government has dual responsibility to prisoners and community.",
+      "supports": [
+        {
+          "id": 14,
+          "text": "The public cares about prisoner treatment, providing accountability in the status quo."
+        }
+      ],
+      "attacks": []
+    }
+  ],
+  "step6_unvisited_premises": {
+    "unvisited_ids": [
+      2,
+      7,
+      9,
+      10,
+      12,
+      13,
+      14
+    ],
+    "attachments": [
+      {
+        "component_id": 2,
+        "target_id": 1,
+        "relation": "support",
+        "justification": "Specifies what gets cut under profit incentives: intangible rehab quality and programs."
+      },
+      {
+        "component_id": 7,
+        "target_id": 6,
+        "relation": "support",
+        "justification": "Overcrowding from profit motive is a mechanism of accountability erosion."
+      },
+      {
+        "component_id": 9,
+        "target_id": 8,
+        "relation": "support",
+        "justification": "Government cost-saving motive explains why competition is cost-based."
+      },
+      {
+        "component_id": 10,
+        "target_id": 6,
+        "relation": "support",
+        "justification": "Regulation gap for intangibles is a mechanism of accountability erosion."
+      },
+      {
+        "component_id": 10,
+        "target_id": 11,
+        "relation": "support",
+        "justification": "Intangible rehab elements cannot be regulated, so rehab quality declines."
+      },
+      {
+        "component_id": 12,
+        "target_id": 11,
+        "relation": "support",
+        "justification": "The consequence of declining rehab: community endangerment."
+      },
+      {
+        "component_id": 13,
+        "target_id": 15,
+        "relation": "support",
+        "justification": "Perverse cost-per-prisoner incentive is a direct argument against privatization."
+      },
+      {
+        "component_id": 14,
+        "target_id": 4,
+        "relation": "support",
+        "justification": "Public outrage evidence shows government accountability works in status quo."
+      }
+    ],
+    "merges": []
+  },
+  "step7_linked_convergent": [
+    {
+      "premise_ids": [
+        1,
+        2
+      ],
+      "type": "linked",
+      "justification": "The general principle (profit leads to corner-cutting) and the specific claim about what gets cut (intangible rehab quality) jointly form the foundational argument. The principle alone is abstract; the specification makes it concrete."
+    },
+    {
+      "premise_ids": [
+        4,
+        5
+      ],
+      "type": "linked",
+      "justification": "Government responsibility to prisoners AND community jointly justify why the government should run prisons. Removing either weakens the argument: without individual duty, there's no prisoner protection case; without community duty, there's no public safety case."
+    },
+    {
+      "premise_ids": [
+        6,
+        7,
+        10
+      ],
+      "type": "linked",
+      "justification": "Accountability erosion (6) is explained through two mechanisms: overcrowding from profit motive (7) and inability to regulate intangibles (10). All three jointly establish why accountability fails under privatization."
+    },
+    {
+      "premise_ids": [
+        8,
+        9
+      ],
+      "type": "linked",
+      "justification": "Cost-based competition (8) and government cost-saving motive (9) jointly explain why competition won't improve quality. The motive (9) causes the cost-based nature (8)."
+    },
+    {
+      "premise_ids": [
+        11,
+        12
+      ],
+      "type": "linked",
+      "justification": "Rehab quality decline (11) and community endangerment (12) form a cause-effect pair. The decline matters because of its consequence."
+    },
+    {
+      "premise_ids": [
+        13
+      ],
+      "type": "convergent",
+      "justification": "The perverse cost-per-prisoner incentive independently supports the conclusion through a different causal pathway (financial incentive for recidivism) than the quality-decline pathway."
+    },
+    {
+      "premise_ids": [
+        3
+      ],
+      "type": "convergent",
+      "justification": "The justice system principle independently supports the conclusion on normative grounds, regardless of practical consequences."
+    }
+  ],
+  "step8_implicit_premises": [
+    {
+      "text": "Private companies will prioritize profit over rehabilitation outcomes even when contractual obligations exist, because profit maximization is their primary fiduciary duty.",
+      "role": "implicit_premise",
+      "justification": "OO1 assumes contracts won't prevent corner-cutting, but never explicitly states why companies would breach or minimally comply with contracts. The implicit assumption is that profit motive overrides contractual compliance."
+    },
+    {
+      "text": "Government-run prisons, despite their current failures, are more accountable than private prisons would be because democratic processes allow public oversight.",
+      "role": "implicit_premise",
+      "justification": "OO1 argues accountability is lost under privatization but implicitly assumes the status quo government system has superior accountability, despite acknowledging its current problems."
+    },
+    {
+      "text": "Rehabilitation quality is primarily determined by factors that cannot be specified in contracts (staff relationships, institutional culture, program depth) rather than by measurable metrics.",
+      "role": "implicit_premise",
+      "justification": "OO1's regulation-gap argument assumes rehab quality depends on intangibles. If quality were fully measurable, contracts could capture it."
+    },
+    {
+      "text": "The public's concern for prisoner welfare translates into effective political pressure on government, but would not translate into effective market pressure on private companies.",
+      "role": "implicit_premise",
+      "justification": "OO1 argues public accountability works for government but implicitly assumes it wouldn't work for private companies — a necessary distinction for the argument."
+    }
+  ],
+  "step9_rebuttal_undercut": [],
+  "step10_argumentative_graph": {
+    "nodes": [
+      {
+        "id": 15,
+        "text": "Prisons should not be privatized: profit reduces accountability and rehab quality.",
+        "type": "major_claim"
+      },
+      {
+        "id": 1,
+        "text": "Profit incentives inevitably lead to corner-cutting on services.",
+        "type": "premise"
+      },
+      {
+        "id": 2,
+        "text": "Corners cut are intangible: rehab quality, programs, security.",
+        "type": "premise"
+      },
+      {
+        "id": 3,
+        "text": "Prisons are extensions of justice system; should not be privatized.",
+        "type": "premise"
+      },
+      {
+        "id": 4,
+        "text": "Government has dual responsibility to prisoners and community.",
+        "type": "premise"
+      },
+      {
+        "id": 6,
+        "text": "Accountability is eroded under privatization.",
+        "type": "premise"
+      },
+      {
+        "id": 7,
+        "text": "Profit motive leads to overcrowding and decreased security.",
+        "type": "premise"
+      },
+      {
+        "id": 8,
+        "text": "Competition is cost-based, not quality-based.",
+        "type": "premise"
+      },
+      {
+        "id": 9,
+        "text": "Government incentive is cost savings; contracts go to cheapest bidder.",
+        "type": "premise"
+      },
+      {
+        "id": 10,
+        "text": "Intangible rehab elements cannot be effectively regulated.",
+        "type": "premise"
+      },
+      {
+        "id": 11,
+        "text": "Rehab quality declines, endangering community.",
+        "type": "premise"
+      },
+      {
+        "id": 12,
+        "text": "Without proper rehab, released prisoners endanger community.",
+        "type": "premise"
+      },
+      {
+        "id": 13,
+        "text": "Cost-per-prisoner model incentivizes recidivism.",
+        "type": "premise"
+      },
+      {
+        "id": 14,
+        "text": "Public cares about prisoner treatment (Northern Territory evidence).",
+        "type": "premise"
+      },
+      {
+        "id": 16,
+        "text": "Private companies prioritize profit over contractual compliance.",
+        "type": "implicit_premise"
+      },
+      {
+        "id": 17,
+        "text": "Government accountability via democracy is superior to market accountability.",
+        "type": "implicit_premise"
+      },
+      {
+        "id": 18,
+        "text": "Rehab quality depends on intangibles not capturable in contracts.",
+        "type": "implicit_premise"
+      },
+      {
+        "id": 19,
+        "text": "Public concern translates to political pressure on gov but not market pressure on private firms.",
+        "type": "implicit_premise"
+      }
+    ],
+    "edges": [
+      {
+        "from": 1,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 3,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 4,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 6,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 8,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 11,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 13,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 2,
+        "to": 1,
+        "relation": "support"
+      },
+      {
+        "from": 7,
+        "to": 6,
+        "relation": "support"
+      },
+      {
+        "from": 10,
+        "to": 6,
+        "relation": "support"
+      },
+      {
+        "from": 9,
+        "to": 8,
+        "relation": "support"
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "relation": "support"
+      },
+      {
+        "from": 12,
+        "to": 11,
+        "relation": "support"
+      },
+      {
+        "from": 14,
+        "to": 4,
+        "relation": "support"
+      },
+      {
+        "from": 16,
+        "to": 1,
+        "relation": "support"
+      },
+      {
+        "from": 17,
+        "to": 6,
+        "relation": "support"
+      },
+      {
+        "from": 18,
+        "to": 10,
+        "relation": "support"
+      },
+      {
+        "from": 19,
+        "to": 14,
+        "relation": "support"
+      }
+    ]
+  },
+  "step11_transitive_reduction": {
+    "reduced_edges": [
+      {
+        "from": 1,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 3,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 4,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 6,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 8,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 11,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 13,
+        "to": 15,
+        "relation": "support"
+      },
+      {
+        "from": 2,
+        "to": 1,
+        "relation": "support"
+      },
+      {
+        "from": 7,
+        "to": 6,
+        "relation": "support"
+      },
+      {
+        "from": 10,
+        "to": 6,
+        "relation": "support"
+      },
+      {
+        "from": 9,
+        "to": 8,
+        "relation": "support"
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "relation": "support"
+      },
+      {
+        "from": 12,
+        "to": 11,
+        "relation": "support"
+      },
+      {
+        "from": 14,
+        "to": 4,
+        "relation": "support"
+      },
+      {
+        "from": 16,
+        "to": 1,
+        "relation": "support"
+      },
+      {
+        "from": 17,
+        "to": 6,
+        "relation": "support"
+      },
+      {
+        "from": 18,
+        "to": 10,
+        "relation": "support"
+      },
+      {
+        "from": 19,
+        "to": 14,
+        "relation": "support"
+      }
+    ],
+    "removed_edges": []
+  },
+  "step12_diagram_description": {
+    "diagram_nodes": [
+      {
+        "id": 15,
+        "label": "Do NOT privatize prisons: profit reduces accountability and rehab",
+        "color": "blue"
+      },
+      {
+        "id": 1,
+        "label": "Profit incentives lead to corner-cutting",
+        "color": "black"
+      },
+      {
+        "id": 2,
+        "label": "Intangible rehab quality gets cut",
+        "color": "black"
+      },
+      {
+        "id": 3,
+        "label": "Prisons are justice system extensions",
+        "color": "black"
+      },
+      {
+        "id": 4,
+        "label": "Gov responsibility to prisoners + community",
+        "color": "black"
+      },
+      {
+        "id": 6,
+        "label": "Accountability eroded under privatization",
+        "color": "black"
+      },
+      {
+        "id": 7,
+        "label": "Profit → overcrowding → less security",
+        "color": "black"
+      },
+      {
+        "id": 8,
+        "label": "Competition is cost-based, not quality-based",
+        "color": "black"
+      },
+      {
+        "id": 9,
+        "label": "Gov saves money; contracts to cheapest",
+        "color": "black"
+      },
+      {
+        "id": 10,
+        "label": "Intangible rehab can't be regulated",
+        "color": "black"
+      },
+      {
+        "id": 11,
+        "label": "Rehab quality declines → community danger",
+        "color": "black"
+      },
+      {
+        "id": 12,
+        "label": "Unrehabilitated prisoners endanger public",
+        "color": "black"
+      },
+      {
+        "id": 13,
+        "label": "Cost-per-prisoner incentivizes recidivism",
+        "color": "black"
+      },
+      {
+        "id": 14,
+        "label": "Public cares about prisoner treatment",
+        "color": "black"
+      },
+      {
+        "id": 16,
+        "label": "Private cos prioritize profit over contracts",
+        "color": "gray"
+      },
+      {
+        "id": 17,
+        "label": "Gov accountability via democracy > market",
+        "color": "gray"
+      },
+      {
+        "id": 18,
+        "label": "Rehab quality = intangibles, not metrics",
+        "color": "gray"
+      },
+      {
+        "id": 19,
+        "label": "Public concern → political but not market pressure",
+        "color": "gray"
+      }
+    ],
+    "diagram_edges": [
+      {
+        "from": 1,
+        "to": 15,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 3,
+        "to": 15,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 4,
+        "to": 15,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 6,
+        "to": 15,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 8,
+        "to": 15,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 11,
+        "to": 15,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 13,
+        "to": 15,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 2,
+        "to": 1,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 7,
+        "to": 6,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 10,
+        "to": 6,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 9,
+        "to": 8,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 12,
+        "to": 11,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 14,
+        "to": 4,
+        "color": "black",
+        "style": "solid"
+      },
+      {
+        "from": 16,
+        "to": 1,
+        "color": "black",
+        "style": "dashed"
+      },
+      {
+        "from": 17,
+        "to": 6,
+        "color": "black",
+        "style": "dashed"
+      },
+      {
+        "from": 18,
+        "to": 10,
+        "color": "black",
+        "style": "dashed"
+      },
+      {
+        "from": 19,
+        "to": 14,
+        "color": "black",
+        "style": "dashed"
+      }
+    ],
+    "legend": {
+      "black_node": "explicit premise",
+      "gray_node": "implicit premise",
+      "blue_node": "main conclusion (major claim)",
+      "black_edge": "support relation",
+      "red_edge": "attack relation (none in OO1's own argument)",
+      "solid_edge": "explicit support",
+      "dashed_edge": "implicit premise support"
+    }
+  }
+}

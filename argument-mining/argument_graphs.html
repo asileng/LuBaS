@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Argument Mining - Prison Privatization Debate</title>
+<style>
+  body { margin: 0; font-family: Arial, sans-serif; background: #1a1a2e; color: #eee; }
+  #top-bar { display: flex; align-items: center; background: #16213e; border-bottom: 2px solid #333; }
+  #top-bar h2 { margin: 0; padding: 12px 20px; color: #e94560; font-size: 18px; white-space: nowrap; }
+  .tab { padding: 12px 24px; cursor: pointer; font-size: 15px; color: #aaa; border: none; background: none; transition: all 0.2s; }
+  .tab:hover { color: #eee; background: #0f3460; }
+  .tab.active { color: #fff; background: #0f3460; border-bottom: 3px solid #e94560; }
+  .page { display: none; height: calc(100vh - 50px); }
+  .page.active { display: flex; }
+  .graph-area { flex: 1; position: relative; overflow: auto; }
+  .graph-area svg { width: 100%; height: 100%; }
+  .tooltip { position: absolute; background: #0f3460; border: 1px solid #e94560; padding: 10px; border-radius: 6px; font-size: 12px; max-width: 350px; display: none; pointer-events: none; z-index: 10; color: #eee; line-height: 1.5; }
+  #legend { width: 280px; background: #16213e; padding: 16px; overflow-y: auto; border-left: 1px solid #333; font-size: 13px; }
+  #legend h3 { color: #e94560; margin-top: 0; }
+  .legend-item { display: flex; align-items: center; margin: 8px 0; }
+  .legend-line { width: 30px; height: 3px; margin-right: 10px; flex-shrink: 0; }
+  .legend-line.dashed { background: repeating-linear-gradient(90deg, #aaa 0, #aaa 5px, transparent 5px, transparent 10px); }
+  .node-label { font-size: 11px; fill: #ddd; pointer-events: none; }
+  .chain-info { margin: 12px 0; padding: 8px; background: #0f3460; border-radius: 4px; font-size: 12px; line-height: 1.6; }
+  .chain-info b { color: #e94560; }
+  .chain-gap { color: #ff6b6b; }
+  .chain-ok { color: #2ecc71; }
+</style>
+</head>
+<body>
+
+<div id="top-bar">
+  <h2>Argument Mining</h2>
+  <button class="tab active" onclick="showPage('og1')">OG1 (支持)</button>
+  <button class="tab" onclick="showPage('og2')">OG2 (支持)</button>
+  <button class="tab" onclick="showPage('oo1')">OO1 (反对)</button>
+</div>
+
+<div id="page-og1" class="page active">
+  <div class="graph-area" id="og1-graph"><div class="tooltip" id="og1-tip"></div></div>
+  <div id="legend">
+    <h3>Shapes</h3>
+    <div class="legend-item"><svg width="24" height="24"><polygon points="12,2 22,12 12,22 2,12" fill="#4a90d9"/></svg> Diamond = Position / Claim</div>
+    <div class="legend-item"><svg width="24" height="24"><rect x="2" y="4" width="20" height="16" rx="4" fill="#2ecc71"/></svg> Rounded rect = Mechanism</div>
+    <div class="legend-item"><svg width="24" height="24"><polygon points="12,2 21,7 21,17 12,22 3,17 3,7" fill="#2ecc71"/></svg> Hexagon = Impact</div>
+    <h3>Colors (Claim Lines)</h3>
+    <div id="legend-colors"></div>
+    <h3>Opacity</h3>
+    <div class="legend-item"><svg width="24" height="24"><rect x="2" y="4" width="20" height="16" rx="4" fill="#2ecc71"/></svg> Full = Explicit</div>
+    <div class="legend-item"><svg width="24" height="24"><rect x="2" y="4" width="20" height="16" rx="4" fill="rgba(46,204,113,0.45)"/></svg> Faded = Implicit</div>
+    <h3>Edges</h3>
+    <div class="legend-item"><div class="legend-line" style="background:#aaa"></div> Explicit support</div>
+    <div class="legend-item"><div class="legend-line dashed"></div> Implicit support</div>
+    <h3>Impact</h3>
+    <div class="legend-item" style="color:#ff6b6b">Red text = Stakeholder</div>
+    <hr style="border-color:#333">
+    <h3>Nodes</h3>
+    <div id="node-list"></div>
+    <h3>Chain Analysis</h3>
+    <div id="chain-info"></div>
+  </div>
+</div>
+
+<div id="page-og2" class="page">
+  <div class="graph-area" id="og2-graph"><div class="tooltip" id="og2-tip"></div></div>
+</div>
+
+<div id="page-oo1" class="page">
+  <div class="graph-area" id="oo1-graph"><div class="tooltip" id="oo1-tip"></div></div>
+</div>
+
+<script>
+// ===== DATA =====
+const graphs = {
+  og1: {
+    title: "OG1 — Opening Government 1st Speaker (支持私有化)",
+    lineColors: { position:'#4a90d9', efficiency:'#2ecc71', contract:'#9b59b6', prevention:'#e67e22', family:'#2ecc71' },
+    lineNames: { position:'Position', efficiency:'Green = Efficiency', contract:'Purple = Contract', prevention:'Orange = Prevention', family:'Green = Family' },
+    nodes: [
+      {id:14, label:"Prisons should be privatized\nfor better prisoner outcomes", type:"position", line:"position", explicit:true, full:"Prisons should be privatized because privatization leads to better prisoner outcomes through greater operational efficiency, higher quality services, and a system that enables rehabilitation and reintegration into society."},
+      {id:6, label:"Corporate management\n= efficiency", type:"claim", line:"efficiency", explicit:true, full:"Private prisons are more efficient because private businesses apply proven corporate management strategies that maintain high operational efficiency."},
+      {id:2, label:"Gov contracts with standards,\nhumanitarian approach,\nwelfare checks", type:"claim", line:"contract", explicit:true, full:"Private businesses will take over and create prisons under government contractual agreements that mandate upholding public prison standards, a humanitarian approach, service provision, and regular welfare inspections."},
+      {id:9, label:"Gov redirects savings\nto crime prevention", type:"impact", line:"prevention", explicit:true, full:"When private corporations take over prisons, the government can redirect savings toward crime prevention strategies, the judicial system, and other initiatives addressing root causes of crime.", stakeholder:"社区/潜在犯罪受害者"},
+      {id:13, label:"Rehab works best with\nfamily participation", type:"impact", line:"family", explicit:true, full:"Rehabilitation is most effective when conducted in conjunction with the prisoner's home environment, with family and friends able to participate.", stakeholder:"囚犯及家庭"},
+      {id:1, label:"Current system broken:\novercrowded, no rehab,\nrecidivism cycle", type:"impact", line:"efficiency", explicit:true, full:"The current public prison system is broken: prisons are overcrowded, prisoners do not receive the services they need, and there is an endless cycle of recidivism because the services provided do not rehabilitate prisoners sufficiently.", stakeholder:"囚犯"},
+      {id:5, label:"Short-term contracts\nenable competition", type:"mechanism", line:"efficiency", explicit:true, full:"Short-term contracts so that if another company can offer better services at the same or lower price, it can replace the current provider, maintaining competitive pressure."},
+      {id:8, label:"Competition ensures\nbest services at set price", type:"mechanism", line:"efficiency", explicit:true, full:"Competition between private companies ensures they provide the best possible services at the contractually set price."},
+      {id:10, label:"Integrate external\nbusinesses at lower cost", type:"mechanism", line:"efficiency", explicit:true, full:"Private corporations can integrate external businesses into the prison system, such as private catering companies and tertiary education programs, delivering services at the lowest possible cost while maintaining quality."},
+      {id:11, label:"Specialized prisons\n(women, children)", type:"impact", line:"efficiency", explicit:true, full:"The private prison system enables the creation of specialized prisons for specific demographics such as women and children, providing targeted services tailored to each group.", stakeholder:"妇女、儿童"},
+      {id:3, label:"Contracts mandate\nhumanitarian standards", type:"mechanism", line:"contract", explicit:true, full:"Private prisons will operate under contractual agreements with the government that require them to uphold the same standards as public prisons and ensure a humanitarian approach."},
+      {id:4, label:"Contracts mandate\nservices + welfare checks", type:"mechanism", line:"contract", explicit:true, full:"Contracts will specify that private prisons must provide services to prisoners and undergo regular checks of prisoner welfare conditions."},
+      {id:7, label:"Contracts mandate\neducation, catering", type:"impact", line:"contract", explicit:true, full:"Contractual agreements require private prisons to provide specific services such as education and catering, equipping prisoners with skills for employment after release.", stakeholder:"囚犯"},
+      {id:12, label:"More prisons, more areas,\nfamily connections", type:"mechanism", line:"family", explicit:true, full:"Private corporations establishing their own prisons increases the total number of facilities across more areas, reducing travel distances and enabling prisoners to maintain family connections."},
+      {id:15, label:"Gov can enforce\ncontracts effectively", type:"mechanism", line:"contract", explicit:false, full:"The government has the capacity and institutional competence to effectively enforce contractual agreements with private prison operators."},
+      {id:16, label:"Prison market competition\ndrives quality upward", type:"mechanism", line:"efficiency", explicit:false, full:"Competition in the prison market will function similarly to competition in other markets, naturally driving quality upward rather than triggering a race to the bottom."},
+      {id:17, label:"Rehab outcomes\nmeasurable in contracts", type:"mechanism", line:"contract", explicit:false, full:"Prison rehabilitation outcomes can be meaningfully specified, measured, and enforced through contractual terms."},
+      {id:18, label:"No collusion among\nprivate operators", type:"mechanism", line:"efficiency", explicit:false, full:"Private companies will not collude or form oligopolies that undermine the competitive pressure the model requires."}
+    ],
+    edges: [
+      {from:6,to:14},{from:2,to:14},{from:9,to:14},{from:13,to:14},
+      {from:1,to:6},{from:5,to:6},{from:8,to:6},{from:10,to:6},{from:11,to:6},
+      {from:3,to:2},{from:4,to:2},{from:5,to:8},{from:7,to:2},{from:12,to:13},
+      {from:15,to:2,dash:true},{from:16,to:8,dash:true},{from:17,to:7,dash:true},{from:18,to:8,dash:true}
+    ],
+    positions: {14:{x:0,y:50}, 6:{x:-360,y:160}, 2:{x:-100,y:160}, 9:{x:140,y:160}, 13:{x:380,y:160}, 1:{x:-450,y:280}, 5:{x:-300,y:280}, 8:{x:-150,y:280}, 10:{x:-360,y:390}, 11:{x:-200,y:390}, 3:{x:10,y:280}, 4:{x:150,y:280}, 7:{x:80,y:390}, 12:{x:380,y:280}, 15:{x:-60,y:490}, 16:{x:-280,y:490}, 17:{x:120,y:490}, 18:{x:-150,y:490}},
+    chains: [
+      {name:"效率链", path:"6→5,8,10→11(impact) + 1(impact)", ok:true},
+      {name:"合同链", path:"2→3,4→7(impact)", ok:true},
+      {name:"预防", path:"9(impact, 含stakeholder)", ok:true},
+      {name:"家庭链", path:"12→13(impact)", ok:true}
+    ]
+  },
+  og2: {
+    title: "OG2 — Opening Government 2nd Speaker (支持私有化)",
+    lineColors: { position:'#4a90d9', efficiency:'#2ecc71', accountability:'#e67e22', workforce:'#9b59b6' },
+    lineNames: { position:'Position', efficiency:'Green = Efficiency', accountability:'Orange = Accountability', workforce:'Purple = Workforce' },
+    nodes: [
+      {id:15, label:"Privatize prisons:\nprofit + accountability +\nworkforce reintegration", type:"position", line:"position", explicit:true, full:"Prisons should be privatized because the profit incentive drives better services, market competition creates genuine accountability, and private companies are better at reintegrating prisoners into the workforce."},
+      {id:1, label:"30-year privatization\ntrack record", type:"claim", line:"efficiency", explicit:true, full:"Over the past 30 years, privatization of government services in Australia has consistently delivered better services at lower costs."},
+      {id:4, label:"Profit incentive drives\ncompetitive bidding", type:"claim", line:"efficiency", explicit:true, full:"The profit incentive means companies bid contractually to provide better services at lower prices, creating a competitive market."},
+      {id:9, label:"Gov bureaucracy covers\nup problems; no\naccountability", type:"claim", line:"accountability", explicit:true, full:"The current government-run prison system has very little accountability because government bureaucracy actively covers up prison problems."},
+      {id:11, label:"Corporate management\nstructures gov cannot", type:"claim", line:"efficiency", explicit:true, full:"Private companies can implement professional management structures in prisons — something the government cannot do."},
+      {id:2, label:"Opposition contradiction\non accountability", type:"mechanism", line:"efficiency", explicit:true, full:"The opposition's case contains an unresolved contradiction about ambulance vs prison accountability."},
+      {id:3, label:"Gov responsibility =\nservices, not control", type:"mechanism", line:"efficiency", explicit:true, full:"The government is responsible for prisoner welfare, but this is about ensuring the best services — not government operation."},
+      {id:5, label:"Contract renewal:\ncompetitors replace\nincumbents", type:"mechanism", line:"efficiency", explicit:true, full:"When a contract expires, another company can bid to provide better services at the same or lower price."},
+      {id:6, label:"Ambulance privatization:\nfaster, better, more\nlives saved", type:"mechanism", line:"efficiency", explicit:true, full:"Privatization of ambulance services in Australian states resulted in faster response times and more lives saved."},
+      {id:7, label:"Gov already profits\nfrom prisoners", type:"mechanism", line:"efficiency", explicit:true, full:"The government already profits from prison labor, so profit from prisoners is not inherently problematic."},
+      {id:12, label:"Business = better,\ncheaper services", type:"mechanism", line:"efficiency", explicit:true, full:"Running prisons using business principles produces better and cheaper services."},
+      {id:10, label:"Gov fails to act\ndespite public outrage", type:"mechanism", line:"accountability", explicit:true, full:"Despite public outrage over prison conditions, the government has not taken effective action."},
+      {id:13, label:"Employer connections\nfor job training", type:"mechanism", line:"workforce", explicit:true, full:"Private prison companies have direct relationships with external employers and understand what skills prisoners need."},
+      {id:8, label:"Private enterprise\nwork programs", type:"impact", line:"workforce", explicit:true, full:"Private prisons integrate prisoners into private enterprise through work programs, preparing them for employment upon release.", stakeholder:"囚犯"},
+      {id:14, label:"US: private prison\ngrads get jobs faster", type:"impact", line:"workforce", explicit:true, full:"In the US, prisoners released from private prisons find employment more quickly and secure better-quality jobs.", stakeholder:"囚犯"},
+      {id:16, label:"Sufficient market\ncompetition exists", type:"mechanism", line:"efficiency", explicit:false, full:"The prison market will have enough competing firms to maintain genuine competition."},
+      {id:17, label:"Ambulance ≈ prison\n(structural analogy)", type:"mechanism", line:"efficiency", explicit:false, full:"Prison services are sufficiently similar to ambulance services that ambulance privatization success predicts prison privatization success."},
+      {id:18, label:"Contracts enforceable\neffectively", type:"mechanism", line:"efficiency", explicit:false, full:"The contractual framework will be designed and enforced effectively enough to prevent quality degradation."},
+      {id:19, label:"US data: causation,\nnot just correlation", type:"mechanism", line:"accountability", explicit:false, full:"US employment outcomes are attributable to privatization rather than confounding factors."}
+    ],
+    edges: [
+      {from:1,to:15},{from:3,to:15},{from:4,to:15},{from:9,to:15},{from:11,to:15},{from:8,to:15},{from:14,to:15},
+      {from:6,to:1},{from:2,to:3},{from:5,to:4},{from:7,to:4},{from:10,to:9},{from:12,to:11},
+      {from:13,to:8},{from:14,to:13},
+      {from:16,to:4,dash:true},{from:17,to:6,dash:true},{from:18,to:4,dash:true},{from:19,to:14,dash:true}
+    ],
+    positions: {15:{x:0,y:50}, 1:{x:-400,y:160}, 4:{x:-130,y:160}, 9:{x:130,y:160}, 11:{x:400,y:160}, 8:{x:-260,y:160}, 14:{x:260,y:160}, 6:{x:-470,y:280}, 2:{x:-330,y:280}, 5:{x:-130,y:280}, 7:{x:10,y:280}, 10:{x:170,y:280}, 12:{x:400,y:280}, 13:{x:-330,y:390}, 16:{x:-100,y:390}, 17:{x:100,y:390}, 18:{x:-200,y:490}, 19:{x:0,y:490}},
+    chains: [
+      {name:"效率链", path:"1,4,11→...→15", ok:false, gap:"无 impact 终点"},
+      {name:"问责链", path:"9→10→15", ok:false, gap:"无 impact 终点"},
+      {name:"劳动力链", path:"13→8(impact), 14(impact)", ok:true}
+    ]
+  },
+  oo1: {
+    title: "OO1 — Opening Opposition 1st Speaker (反对私有化)",
+    lineColors: { position:'#4a90d9', profit:'#e67e22', accountability:'#2ecc71', competition:'#9b59b6', principle:'#1abc9c' },
+    lineNames: { position:'Position', profit:'Orange = Profit', accountability:'Green = Accountability', competition:'Purple = Competition', principle:'Teal = Principle' },
+    nodes: [
+      {id:15, label:"Do NOT privatize prisons:\nprofit reduces accountability\nand rehab quality", type:"position", line:"position", explicit:true, full:"Prisons should not be privatized because profit incentives inevitably reduce accountability and degrade rehabilitation services, endangering prisoners and the community."},
+      {id:1, label:"Profit incentives lead\nto corner-cutting", type:"claim", line:"profit", explicit:true, full:"When aspects of society are privatized and profit incentives drive operations, operators will inevitably cut corners on fundamental services."},
+      {id:6, label:"Accountability eroded\nunder privatization", type:"claim", line:"accountability", explicit:true, full:"Accountability is eroded under privatization because the chain of public responsibility is broken."},
+      {id:3, label:"Prisons are justice\nsystem extensions", type:"claim", line:"principle", explicit:true, full:"Prisons are extensions of the justice system, and it is inappropriate for judges to impose sentences carried out by profit-motivated organizations."},
+      {id:4, label:"Gov responsibility to\nprisoners + community", type:"claim", line:"accountability", explicit:true, full:"The government has a dual responsibility: to prisoners (protection and services) and to the community (ensuring returning prisoners are rehabilitated)."},
+      {id:2, label:"Intangible rehab\nquality gets cut", type:"mechanism", line:"profit", explicit:true, full:"The corners cut are intangible: quality of rehabilitation programs, depth of support services, adequacy of security."},
+      {id:7, label:"Profit → overcrowding\n→ less security", type:"mechanism", line:"accountability", explicit:true, full:"Profit-driven private prisons have an incentive to overcrowd facilities, decreasing security and conditions."},
+      {id:9, label:"Gov saves money;\ncontracts to cheapest", type:"mechanism", line:"competition", explicit:true, full:"The government's primary incentive is cost savings, so contracts go to the cheapest bidder, not the best rehabilitation provider."},
+      {id:10, label:"Intangible rehab\ncan't be regulated", type:"mechanism", line:"accountability", explicit:true, full:"Intangible elements — program quality, staff-prisoner relationships, security culture — cannot be effectively regulated."},
+      {id:11, label:"Rehab quality declines\n→ community danger", type:"mechanism", line:"profit", explicit:true, full:"Rehabilitation services will decline, endangering the community because inadequately rehabilitated prisoners are more likely to reoffend."},
+      {id:12, label:"Unrehabilitated prisoners\nendanger public", type:"mechanism", line:"profit", explicit:true, full:"Without proper rehabilitation, released prisoners may be dangerous and are more likely to reoffend."},
+      {id:14, label:"Public cares about\nprisoner treatment", type:"mechanism", line:"accountability", explicit:true, full:"The public cares about prisoner treatment (e.g., Northern Territory outrage), providing accountability pressure on government prisons."},
+      {id:8, label:"Competition is cost-based,\nnot quality-based", type:"impact", line:"competition", explicit:true, full:"Competition will always be driven by cost minimization — who can spend the least per prisoner — not service quality.", stakeholder:"囚犯"},
+      {id:13, label:"Cost-per-prisoner\nincentivizes recidivism", type:"impact", line:"profit", explicit:true, full:"Under a cost-per-prisoner model, companies have a perverse incentive to ensure prisoners return to the system, as each returning prisoner generates revenue.", stakeholder:"囚犯, 社区"},
+      {id:16, label:"Private cos prioritize\nprofit over contracts", type:"mechanism", line:"profit", explicit:false, full:"Private companies will prioritize profit over rehabilitation outcomes even with contractual obligations."},
+      {id:17, label:"Gov accountability via\ndemocracy > market", type:"mechanism", line:"accountability", explicit:false, full:"Government prisons are more accountable than private ones because democratic processes allow public oversight."},
+      {id:18, label:"Rehab quality =\nintangibles, not metrics", type:"mechanism", line:"accountability", explicit:false, full:"Rehabilitation quality depends on intangible factors not capturable in contracts."},
+      {id:19, label:"Public concern → political\nbut not market pressure", type:"mechanism", line:"accountability", explicit:false, full:"Public concern translates to political pressure on government but not market pressure on private companies."}
+    ],
+    edges: [
+      {from:1,to:15},{from:6,to:15},{from:3,to:15},{from:4,to:15},{from:8,to:15},{from:13,to:15},
+      {from:2,to:1},{from:11,to:1},{from:7,to:6},{from:10,to:6},{from:9,to:8},{from:10,to:11},{from:12,to:11},{from:14,to:4},
+      {from:16,to:1,dash:true},{from:17,to:6,dash:true},{from:18,to:10,dash:true},{from:19,to:14,dash:true}
+    ],
+    positions: {15:{x:0,y:50}, 1:{x:-300,y:160}, 6:{x:30,y:160}, 3:{x:300,y:160}, 4:{x:160,y:160}, 8:{x:-140,y:160}, 13:{x:-430,y:160}, 2:{x:-400,y:280}, 11:{x:-230,y:280}, 7:{x:70,y:280}, 10:{x:230,y:280}, 9:{x:-140,y:280}, 12:{x:-310,y:390}, 14:{x:160,y:390}, 16:{x:-350,y:490}, 17:{x:-120,y:490}, 18:{x:110,y:490}, 19:{x:300,y:490}},
+    chains: [
+      {name:"利润链", path:"1→2,11,12→13(impact)", ok:true},
+      {name:"问责链", path:"6→7,10,14→...→15", ok:false, gap:"无 impact 终点"},
+      {name:"竞争链", path:"→9→8(impact)", ok:true},
+      {name:"原则", path:"3 — 光杆 claim", ok:false, gap:"展开不足"}
+    ]
+  }
+};
+
+// ===== RENDERING =====
+let activeGraph = 'og1';
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelector(`.tab[onclick="showPage('${id}')"]`).classList.add('active');
+  activeGraph = id;
+  renderGraph(id);
+}
+
+function renderGraph(id) {
+  const g = graphs[id];
+  const container = document.getElementById(id + '-graph');
+  // Only render once
+  if (container.dataset.rendered) return;
+  container.dataset.rendered = 'true';
+
+  const W = Math.max(container.clientWidth - 20, 1100);
+  const H = Math.max(container.clientHeight - 20, 700);
+  const cx = W / 2;
+  const cy = H / 2;
+
+  // Update legend
+  if (id === 'og1') {
+    const colorsDiv = document.getElementById('legend-colors');
+    const seen = new Set();
+    for (const [k, v] of Object.entries(g.lineNames)) {
+      if (k === 'position' || seen.has(v)) continue;
+      seen.add(v);
+      const c = g.lineColors[k];
+      colorsDiv.innerHTML += `<div class="legend-item"><svg width="24" height="24"><rect x="2" y="4" width="20" height="16" rx="4" fill="${c}"/></svg> ${v}</div>`;
+    }
+    // Chain info
+    const chainDiv = document.getElementById('chain-info');
+    g.chains.forEach(ch => {
+      const cls = ch.ok ? 'chain-ok' : 'chain-gap';
+      const status = ch.ok ? '✓' : '✗ ' + (ch.gap || '');
+      chainDiv.innerHTML += `<div class="chain-info"><b>${ch.name}:</b> ${ch.path} <span class="${cls}">${status}</span></div>`;
+    });
+  }
+
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('width', W);
+  svg.setAttribute('height', H);
+  container.insertBefore(svg, container.firstChild);
+
+  // Arrow marker
+  const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+  const marker = document.createElementNS('http://www.w3.org/2000/svg', 'marker');
+  marker.setAttribute('id', 'arrow-' + id);
+  marker.setAttribute('markerWidth', '10'); marker.setAttribute('markerHeight', '7');
+  marker.setAttribute('refX', '9'); marker.setAttribute('refY', '3.5');
+  marker.setAttribute('orient', 'auto');
+  const ap = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+  ap.setAttribute('points', '0 0, 10 3.5, 0 7'); ap.setAttribute('fill', '#888');
+  marker.appendChild(ap); defs.appendChild(marker); svg.appendChild(defs);
+
+  // Absolute positions
+  const pos = {};
+  for (const [k, v] of Object.entries(g.positions)) {
+    pos[k] = { x: cx + v.x, y: v.y };
+  }
+
+  // Edges
+  g.edges.forEach(e => {
+    const p1 = pos[e.from], p2 = pos[e.to];
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', p1.x); line.setAttribute('y1', p1.y);
+    line.setAttribute('x2', p2.x); line.setAttribute('y2', p2.y);
+    line.setAttribute('stroke', '#888'); line.setAttribute('stroke-width', '2');
+    line.setAttribute('marker-end', `url(#arrow-${id})`);
+    if (e.dash) line.setAttribute('stroke-dasharray', '6,4');
+    svg.appendChild(line);
+  });
+
+  // Nodes
+  const tip = document.getElementById(id + '-tip');
+  g.nodes.forEach(n => {
+    const p = pos[n.id];
+    const grp = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    const base = g.lineColors[n.line] || '#888';
+    const color = n.explicit ? base : (() => {
+      const r = parseInt(base.slice(1,3),16), g2 = parseInt(base.slice(3,5),16), b = parseInt(base.slice(5,7),16);
+      return `rgba(${r},${g2},${b},0.45)`;
+    })();
+    const sc = n.explicit ? '#fff' : 'rgba(255,255,255,0.3)';
+
+    let shape;
+    if (n.type === 'position' || n.type === 'claim') {
+      const sz = n.type === 'position' ? 30 : 24;
+      shape = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+      shape.setAttribute('points', `${p.x},${p.y-sz} ${p.x+sz},${p.y} ${p.x},${p.y+sz} ${p.x-sz},${p.y}`);
+      shape.setAttribute('stroke-width', n.type === 'position' ? '3' : '2');
+    } else if (n.type === 'impact') {
+      const r = 26; const pts = [];
+      for (let i = 0; i < 6; i++) {
+        const a = (Math.PI/3)*i - Math.PI/2;
+        pts.push(`${p.x+r*Math.cos(a)},${p.y+r*Math.sin(a)}`);
+      }
+      shape = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+      shape.setAttribute('points', pts.join(' '));
+      shape.setAttribute('stroke-width', '2');
+    } else {
+      const w = 140, h = 48;
+      shape = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      shape.setAttribute('x', p.x-w/2); shape.setAttribute('y', p.y-h/2);
+      shape.setAttribute('width', w); shape.setAttribute('height', h); shape.setAttribute('rx', 10);
+      shape.setAttribute('stroke-width', '2');
+    }
+    shape.setAttribute('fill', color); shape.setAttribute('stroke', sc);
+    shape.style.cursor = 'pointer';
+    shape.addEventListener('mouseenter', ev => {
+      const tl = n.type === 'position' ? 'POSITION' : n.type === 'claim' ? 'CLAIM' : n.type === 'impact' ? 'IMPACT' : n.explicit ? 'MECHANISM' : 'MECHANISM (implicit)';
+      let html = `<b>[${tl}] ID:${n.id}</b><br>${n.full}`;
+      if (n.stakeholder) html += `<br><span style="color:#ff6b6b;font-weight:bold">Stakeholder: ${n.stakeholder}</span>`;
+      tip.innerHTML = html; tip.style.display = 'block';
+      tip.style.left = (ev.clientX+15)+'px'; tip.style.top = (ev.clientY-10)+'px';
+    });
+    shape.addEventListener('mousemove', ev => {
+      tip.style.left = (ev.clientX+15)+'px'; tip.style.top = (ev.clientY-10)+'px';
+    });
+    shape.addEventListener('mouseleave', () => tip.style.display = 'none');
+    grp.appendChild(shape);
+
+    const lines = n.label.split('\n');
+    const off = (n.type === 'position' || n.type === 'claim') ? 35 : 30;
+    lines.forEach((l, i) => {
+      const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.setAttribute('x', p.x); t.setAttribute('y', p.y + off + i*13);
+      t.setAttribute('text-anchor', 'middle'); t.classList.add('node-label');
+      t.textContent = l; grp.appendChild(t);
+    });
+    if (n.stakeholder) {
+      const st = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      st.setAttribute('x', p.x); st.setAttribute('y', p.y + off + lines.length*13 + 4);
+      st.setAttribute('text-anchor', 'middle'); st.setAttribute('fill', '#ff6b6b');
+      st.setAttribute('font-size', '11px'); st.setAttribute('font-weight', 'bold');
+      st.setAttribute('pointer-events', 'none');
+      st.textContent = `Stakeholder: ${n.stakeholder}`;
+      grp.appendChild(st);
+    }
+    svg.appendChild(grp);
+  });
+
+  // Node list (only for og1 page which has the legend)
+  if (id === 'og1') {
+    const listDiv = document.getElementById('node-list');
+    const allNodes = [];
+    for (const gid of ['og1','og2','oo1']) {
+      graphs[gid].nodes.forEach(n => allNodes.push({...n, graph:gid}));
+    }
+    // Show only current graph nodes
+    const sorted = [...g.nodes].sort((a,b) => {
+      const o = {position:0,claim:1,impact:2,mechanism:3};
+      return (o[a.type]||4)-(o[b.type]||4) || a.id-b.id;
+    });
+    sorted.forEach(n => {
+      const d = document.createElement('div');
+      d.style.cssText = 'margin:4px 0;font-size:12px;padding:4px;background:#0f3460;border-radius:4px;';
+      const icon = n.type==='position'||n.type==='claim' ? '◆' : n.type==='impact' ? '⬡' : '▬';
+      const lc = g.lineColors[n.line] || '#888';
+      const op = n.explicit ? '' : 'opacity:0.45;';
+      const sh = n.stakeholder ? ` <span style="color:#ff6b6b">[${n.stakeholder}]</span>` : '';
+      d.innerHTML = `<span style="color:${lc};${op}">${icon}</span> <b>${n.id}.</b> ${n.label.replace(/\n/g,' ')} <span style="color:#888;font-size:10px;">[${n.type.toUpperCase()}]</span>${sh}`;
+      listDiv.appendChild(d);
+    });
+  }
+}
+
+// Initial render
+renderGraph('og1');
+</script>
+</body>
+</html>
