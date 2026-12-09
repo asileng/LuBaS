@@ -1,0 +1,74 @@
+{
+  "prompt_version": "labels-v2-zh-en",
+  "conclusion_id": 3,
+  "nodes": {
+    "1": {
+      "label": "高考改革非新制度而是小修",
+      "label_en": "Small Reforms Not New System",
+      "crei": "C",
+      "why": "定性改革性质的主张"
+    },
+    "3": {
+      "label": "总分主评加听说实验面试",
+      "label_en": "Score Plus Added Components",
+      "crei": "C",
+      "why": "提出具体改革方案主张"
+    },
+    "4": {
+      "label": "降分与双减助弱势入学",
+      "label_en": "Equity Policies Help Disadvantaged",
+      "crei": "E",
+      "why": "列举已有公平政策实例"
+    },
+    "9": {
+      "label": "身心健康是改革首要优先",
+      "label_en": "Health Top Reform Priority",
+      "crei": "C",
+      "why": "价值排序主张"
+    },
+    "10": {
+      "label": "一考定终身致学生牺牲健康",
+      "label_en": "High-Stakes Exam Harms Health",
+      "crei": "R",
+      "why": "解释高压导致身心后果"
+    },
+    "15": {
+      "label": "总分决定一切致选科功利",
+      "label_en": "Total Score Distorts Subject Choice",
+      "crei": "R",
+      "why": "机制推理至选拔失灵"
+    },
+    "18": {
+      "label": "低权重细任务助大学识才",
+      "label_en": "Fine Tasks Reveal True Talent",
+      "crei": "C",
+      "why": "预测改革收益主张"
+    },
+    "19": {
+      "label": "新增考核兼容总分制度",
+      "label_en": "Additions Compatible With Score System",
+      "crei": "C",
+      "why": "兼容性主张"
+    },
+    "20": {
+      "label": "低权重组件不削弱总分作用",
+      "label_en": "Low Weight Preserves Total Score",
+      "crei": "C",
+      "why": "不削弱总分主张"
+    },
+    "21": {
+      "label": "听说实验即低权重细任务例",
+      "label_en": "Proposals Are Fine-Grained Examples",
+      "crei": "R",
+      "why": "将具体方案归入细任务"
+    }
+  },
+  "line_en": {
+    "改革性质": "Reform Nature",
+    "公平政策": "Equity Policies",
+    "健康优先": "Health Priority",
+    "人才选拔": "Talent Selection"
+  },
+  "problems": [],
+  "line_missing": []
+}

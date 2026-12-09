@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>论证逻辑链 - 汉画研究</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            padding: 30px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        h1 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00d2ff, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle { text-align: center; color: #888; margin-bottom: 30px; font-size: 0.9rem; }
+        
+        .section-title {
+            font-size: 1.3rem;
+            color: #7dd3fc;
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(100,200,255,0.3);
+        }
+        
+        .logic-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .logic-chain {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .chain-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .chain-number {
+            background: linear-gradient(135deg, #3b82f6, #7b2ff7);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .chain-title {
+            font-size: 1.1rem;
+            color: #7dd3fc;
+        }
+        
+        .chain-desc {
+            color: #aaa;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+        
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-left: 25px;
+            padding-left: 25px;
+            border-left: 3px solid rgba(100,200,255,0.2);
+        }
+        
+        .step {
+            position: relative;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            border-left: 4px solid;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+        
+        .step:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        
+        .step.premise { border-left-color: #22c55e; }
+        .step.claim { border-left-color: #a855f7; }
+        .step.major-claim { border-left-color: #3b82f6; }
+        .step.rebuttal { border-left-color: #ef4444; }
+        
+        .step::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 20px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: inherit;
+            border: 3px solid rgba(255,255,255,0.2);
+        }
+        
+        .step.premise::before { background: #22c55e; }
+        .step.claim::before { background: #a855f7; }
+        .step.major-claim::before { background: #3b82f6; }
+        .step.rebuttal::before { background: #ef4444; }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+        
+        .step-id {
+            background: rgba(100,200,255,0.2);
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            color: #7dd3fc;
+        }
+        
+        .step-type {
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 0.65rem;
+            font-weight: bold;
+        }
+        
+        .step-type.major_claim { background: rgba(59,130,246,0.3); color: #93c5fd; }
+        .step-type.claim { background: rgba(168,85,247,0.3); color: #d8b4fe; }
+        .step-type.premise { background: rgba(34,197,94,0.3); color: #86efac; }
+        .step-type.rebuttal { background: rgba(239,68,68,0.3); color: #fca5a5; }
+        
+        .step-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .step-source {
+            background: rgba(251,191,36,0.08);
+            border-left: 2px solid #fbbf24;
+            padding: 8px 12px;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.8rem;
+            color: #fde68a;
+            font-style: italic;
+        }
+        
+        .step-entities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 10px;
+        }
+        
+        .entity {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        
+        .entity-type {
+            font-size: 0.6rem;
+            padding: 1px 4px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        
+        .entity-PERSON { background: rgba(236,72,153,0.3); color: #f9a8d4; }
+        .entity-ORG { background: rgba(139,92,246,0.3); color: #c4b5fd; }
+        .entity-WORK { background: rgba(245,158,11,0.3); color: #fcd34d; }
+        .entity-PLACE { background: rgba(16,185,129,0.3); color: #6ee7b7; }
+        .entity-TERM { background: rgba(59,130,246,0.3); color: #93c5fd; }
+        .entity-TIME { background: rgba(107,114,128,0.3); color: #d1d5db; }
+        
+        .arrow-down {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #4ade80;
+            margin: 10px 0;
+        }
+        
+        .arrow-right {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #4ade80;
+            margin: 10px 0;
+        }
+        
+        .conclusion-box {
+            background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(168,85,247,0.2));
+            border-radius: 16px;
+            padding: 25px;
+            border: 2px solid rgba(100,200,255,0.3);
+            margin-top: 20px;
+        }
+        
+        .conclusion-title {
+            font-size: 1.2rem;
+            color: #7dd3fc;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .conclusion-icon {
+            font-size: 1.5rem;
+        }
+        
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+        
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 15px 25px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .stat-num {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #7dd3fc;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 5px;
+        }
+        
+        .summary-box {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-top: 40px;
+        }
+        
+        .summary-title {
+            font-size: 1.2rem;
+            color: #7dd3fc;
+            margin-bottom: 15px;
+        }
+        
+        .summary-text {
+            line-height: 1.8;
+            color: #ccc;
+        }
+        
+        .highlight {
+            background: rgba(100,200,255,0.2);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #7dd3fc;
+        }
+        
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #aaa;
+        }
+        
+        .tab:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, #3b82f6, #7b2ff7);
+            color: white;
+            border-color: transparent;
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>论证逻辑链</h1>
+        <p class="subtitle">汉画研究文本 - 论点挖掘分析</p>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-num">8</div>
+                <div class="stat-label">论证组件</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">7</div>
+                <div class="stat-label">论证关系</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-num">2</div>
+                <div class="stat-label">逻辑链</div>
+            </div>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: #3b82f6;"></div>
+                主结论 (Major Claim)
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #a855f7;"></div>
+                论点 (Claim)
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #22c55e;"></div>
+                论据 (Premise)
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #ef4444;"></div>
+                反驳 (Rebuttal)
+            </div>
+            <div class="legend-item">
+                <svg width="20" height="10">
+                    <line x1="0" y1="5" x2="18" y2="5" stroke="#4ade80" stroke-width="2"/>
+                </svg>
+                支持关系
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="showSection('chain1')">逻辑链 1: 观看动机决定理解</div>
+            <div class="tab" onclick="showSection('chain2')">逻辑链 2: 一图多题材</div>
+        </div>
+        
+        <!-- 逻辑链 1 -->
+        <div id="chain1" class="content-section active">
+            <h2 class="section-title">逻辑链 1: 观看动机决定理解</h2>
+            
+            <div class="logic-flow">
+                <!-- 论据层 -->
+                <div class="logic-chain">
+                    <div class="chain-header">
+                        <div class="chain-number">1</div>
+                        <div>
+                            <div class="chain-title">基础论据</div>
+                            <div class="chain-desc">从具体实例出发，建立论证基础</div>
+                        </div>
+                    </div>
+                    
+                    <div class="steps">
+                        <div class="step premise" onclick="highlightStep(this)">
+                            <div class="step-header">
+                                <span class="step-id">[1]</span>
+                                <span class="step-type premise">premise</span>
+                            </div>
+                            <div class="step-text">汉代墓葬门楣上经常画一座桥，上面画有胡汉对攻的战争场景，桥底又画有一行老人在渡河，此外还有多人正在打渔。</div>
+                            <div class="step-source">汉代墓葬门楣上经常画一座桥，上面画有胡汉对攻的战争场景，有时直接标明的榜题为"胡汉战争"。但同时在桥底又画有一行老人在渡河，此外还有多人正在打渔。</div>
+                            <div class="step-entities">
+                                <span class="entity"><span class="entity-type entity-TIME">TIME</span>汉代</span>
+                                <span class="entity"><span class="entity-type entity-WORK">WORK</span>胡汉战争</span>
+                                <span class="entity"><span class="entity-type entity-PLACE">PLACE</span>墓葬门楣</span>
+                                <span class="entity"><span class="entity-type entity-ORG">ORG</span>胡汉</span>
+                            </div>
+                        </div>
+                        
+                        <div class="arrow-down">↓</div>
+                        
+                        <div class="step premise" onclick="highlightStep(this)">
+                            <div class="step-header">
+                                <span class="step-id">[2]</span>
+                                <span class="step-type premise">premise</span>
+                            </div>
+                            <div class="step-text">渡河、捉鱼与打仗并无关系。</div>
+                            <div class="step-source">渡河、捉鱼与打仗并无关系</div>
+                            <div class="step-entities">
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>渡河</span>
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>捉鱼</span>
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>打仗</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 理论支撑层 -->
+                <div class="logic-chain">
+                    <div class="chain-header">
+                        <div class="chain-number">2</div>
+                        <div>
+                            <div class="chain-title">理论支撑</div>
+                            <div class="chain-desc">引入形相学理论，深化论证</div>
+                        </div>
+                    </div>
+                    
+                    <div class="steps">
+                        <div class="step premise" onclick="highlightStep(this)">
+                            <div class="step-header">
+                                <span class="step-id">[3]</span>
+                                <span class="step-type premise">premise</span>
+                            </div>
+                            <div class="step-text">形相学理论指出"图画"由不相关性主题的各组"形象"构成统一画面。</div>
+                            <div class="step-source">这就涉及形相学的一个理论，即"图画"，不相关性主题的各组"形象"构成统一画面</div>
+                            <div class="step-entities">
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>形相学</span>
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>图画</span>
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>形象</span>
+                            </div>
+                        </div>
+                        
+                        <div class="arrow-down">↓</div>
+                        
+                        <div class="step premise" onclick="highlightStep(this)">
+                            <div class="step-header">
+                                <span class="step-id">[4]</span>
+                                <span class="step-type premise">premise</span>
+                            </div>
+                            <div class="step-text">切换角度，根据不同的主题（母题），就可看到不同的主题（题目）。</div>
+                            <div class="step-source">切换角度，根据不同的主题（母题），就可看到不同的主题（题目）</div>
+                            <div class="step-entities">
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>母题</span>
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>题目</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 论点层 -->
+                <div class="logic-chain">
+                    <div class="chain-header">
+                        <div class="chain-number">3</div>
+                        <div>
+                            <div class="chain-title">核心论点</div>
+                            <div class="chain-desc">从论据推导出核心观点</div>
+                        </div>
+                    </div>
+                    
+                    <div class="steps">
+                        <div class="step claim" onclick="highlightStep(this)">
+                            <div class="step-header">
+                                <span class="step-id">[5]</span>
+                                <span class="step-type claim">claim</span>
+                            </div>
+                            <div class="step-text">在一幅画中，本来就会出现不同的题材在一个画面中同时出现，但它们各自可变为自我的题材。</div>
+                            <div class="step-source">所以在一幅画中，本来就会出现不同的题材在一个画面中同时出现，但它们各自可变为自我的题材</div>
+                            <div class="step-entities">
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>题材</span>
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>画面</span>
+                            </div>
+                        </div>
+                        
+                        <div class="arrow-down">↓</div>
+                        
+                        <div class="step premise" onclick="highlightStep(this)">
+                            <div class="step-header">
+                                <span class="step-id">[6]</span>
+                                <span class="step-type premise">premise</span>
+                            </div>
+                            <div class="step-text">这就取决于制作个体和接受个体的动机。</div>
+                            <div class="step-source">这就取决于制作个体和接受个体的动机</div>
+                            <div class="step-entities">
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>制作个体</span>
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>接受个体</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 反驳与结论 -->
+                <div class="logic-chain">
+                    <div class="chain-header">
+                        <div class="chain-number">4</div>
+                        <div>
+                            <div class="chain-title">反驳旧观念</div>
+                            <div class="chain-desc">驳斥传统错误认知</div>
+                        </div>
+                    </div>
+                    
+                    <div class="steps">
+                        <div class="step rebuttal" onclick="highlightStep(this)">
+                            <div class="step-header">
+                                <span class="step-id">[7]</span>
+                                <span class="step-type rebuttal">rebuttal</span>
+                            </div>
+                            <div class="step-text">过去我们并不认为如此。我们以为，一幅画就是一个题材。</div>
+                            <div class="step-source">但过去我们并不认为如此。我们以为，一幅画就是一个题材。</div>
+                            <div class="step-entities">
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>一幅画一个题材</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 最终结论 -->
+                <div class="conclusion-box">
+                    <div class="conclusion-title">
+                        <span class="conclusion-icon">🎯</span>
+                        最终结论
+                    </div>
+                    <div class="steps">
+                        <div class="step major-claim" onclick="highlightStep(this)">
+                            <div class="step-header">
+                                <span class="step-id">[8]</span>
+                                <span class="step-type major_claim">major_claim</span>
+                            </div>
+                            <div class="step-text">观看动机决定理解</div>
+                            <div class="step-source">你怎么看，带着什么动机看，就能看出什么。</div>
+                            <div class="step-entities">
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>动机</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 逻辑链 2 -->
+        <div id="chain2" class="content-section">
+            <h2 class="section-title">逻辑链 2: 一图多题材</h2>
+            
+            <div class="logic-flow">
+                <!-- 论据层 -->
+                <div class="logic-chain">
+                    <div class="chain-header">
+                        <div class="chain-number">1</div>
+                        <div>
+                            <div class="chain-title">实例观察</div>
+                            <div class="chain-desc">从汉画实例中发现规律</div>
+                        </div>
+                    </div>
+                    
+                    <div class="steps">
+                        <div class="step premise" onclick="highlightStep(this)">
+                            <div class="step-header">
+                                <span class="step-id">[1]</span>
+                                <span class="step-type premise">premise</span>
+                            </div>
+                            <div class="step-text">汉代墓葬门楣上经常画一座桥，上面画有胡汉对攻的战争场景，桥底又画有一行老人在渡河，此外还有多人正在打渔。</div>
+                            <div class="step-source">汉代墓葬门楣上经常画一座桥，上面画有胡汉对攻的战争场景，有时直接标明的榜题为"胡汉战争"。但同时在桥底又画有一行老人在渡河，此外还有多人正在打渔。</div>
+                            <div class="step-entities">
+                                <span class="entity"><span class="entity-type entity-TIME">TIME</span>汉代</span>
+                                <span class="entity"><span class="entity-type entity-WORK">WORK</span>胡汉战争</span>
+                                <span class="entity"><span class="entity-type entity-PLACE">PLACE</span>墓葬门楣</span>
+                                <span class="entity"><span class="entity-type entity-ORG">ORG</span>胡汉</span>
+                            </div>
+                        </div>
+                        
+                        <div class="arrow-down">↓</div>
+                        
+                        <div class="step premise" onclick="highlightStep(this)">
+                            <div class="step-header">
+                                <span class="step-id">[2]</span>
+                                <span class="step-type premise">premise</span>
+                            </div>
+                            <div class="step-text">渡河、捉鱼与打仗并无关系。</div>
+                            <div class="step-source">渡河、捉鱼与打仗并无关系</div>
+                            <div class="step-entities">
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>渡河</span>
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>捉鱼</span>
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>打仗</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 理论深化 -->
+                <div class="logic-chain">
+                    <div class="chain-header">
+                        <div class="chain-number">2</div>
+                        <div>
+                            <div class="chain-title">理论深化</div>
+                            <div class="chain-desc">形相学视角下的图像构成</div>
+                        </div>
+                    </div>
+                    
+                    <div class="steps">
+                        <div class="step premise" onclick="highlightStep(this)">
+                            <div class="step-header">
+                                <span class="step-id">[3]</span>
+                                <span class="step-type premise">premise</span>
+                            </div>
+                            <div class="step-text">形相学理论指出"图画"由不相关性主题的各组"形象"构成统一画面。</div>
+                            <div class="step-source">这就涉及形相学的一个理论，即"图画"，不相关性主题的各组"形象"构成统一画面</div>
+                            <div class="step-entities">
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>形相学</span>
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>图画</span>
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>形象</span>
+                            </div>
+                        </div>
+                        
+                        <div class="arrow-down">↓</div>
+                        
+                        <div class="step premise" onclick="highlightStep(this)">
+                            <div class="step-header">
+                                <span class="step-id">[4]</span>
+                                <span class="step-type premise">premise</span>
+                            </div>
+                            <div class="step-text">切换角度，根据不同的主题（母题），就可看到不同的主题（题目）。</div>
+                            <div class="step-source">切换角度，根据不同的主题（母题），就可看到不同的主题（题目）</div>
+                            <div class="step-entities">
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>母题</span>
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>题目</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 核心论点 -->
+                <div class="logic-chain">
+                    <div class="chain-header">
+                        <div class="chain-number">3</div>
+                        <div>
+                            <div class="chain-title">核心论点</div>
+                            <div class="chain-desc">一图可包含多个题材</div>
+                        </div>
+                    </div>
+                    
+                    <div class="steps">
+                        <div class="step claim" onclick="highlightStep(this)">
+                            <div class="step-header">
+                                <span class="step-id">[5]</span>
+                                <span class="step-type claim">claim</span>
+                            </div>
+                            <div class="step-text">在一幅画中，本来就会出现不同的题材在一个画面中同时出现，但它们各自可变为自我的题材。</div>
+                            <div class="step-source">所以在一幅画中，本来就会出现不同的题材在一个画面中同时出现，但它们各自可变为自我的题材</div>
+                            <div class="step-entities">
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>题材</span>
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>画面</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 反驳与结论 -->
+                <div class="logic-chain">
+                    <div class="chain-header">
+                        <div class="chain-number">4</div>
+                        <div>
+                            <div class="chain-title">反驳与结论</div>
+                            <div class="chain-desc">驳斥旧观念，确立新认知</div>
+                        </div>
+                    </div>
+                    
+                    <div class="steps">
+                        <div class="step rebuttal" onclick="highlightStep(this)">
+                            <div class="step-header">
+                                <span class="step-id">[7]</span>
+                                <span class="step-type rebuttal">rebuttal</span>
+                            </div>
+                            <div class="step-text">过去我们并不认为如此。我们以为，一幅画就是一个题材。</div>
+                            <div class="step-source">但过去我们并不认为如此。我们以为，一幅画就是一个题材。</div>
+                            <div class="step-entities">
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>一幅画一个题材</span>
+                            </div>
+                        </div>
+                        
+                        <div class="arrow-down">↓</div>
+                        
+                        <div class="step major-claim" onclick="highlightStep(this)">
+                            <div class="step-header">
+                                <span class="step-id">[8]</span>
+                                <span class="step-type major_claim">major_claim</span>
+                            </div>
+                            <div class="step-text">观看动机决定理解</div>
+                            <div class="step-source">你怎么看，带着什么动机看，就能看出什么。</div>
+                            <div class="step-entities">
+                                <span class="entity"><span class="entity-type entity-TERM">TERM</span>动机</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 总结 -->
+        <div class="summary-box">
+            <div class="summary-title">论证结构总结</div>
+            <div class="summary-text">
+                <p>本文通过汉画研究实例，论证了<span class="highlight">观看动机决定理解</span>这一核心观点。</p>
+                <br>
+                <p><strong>论证路径：</strong></p>
+                <p>1. 从汉画桥的具体实例出发（战争、渡河、打渔场景并存）</p>
+                <p>2. 指出这些元素之间并无直接关联</p>
+                <p>3. 引入形相学理论，说明图画由不相关形象构成统一画面</p>
+                <p>4. 提出切换角度可看到不同主题的观点</p>
+                <p>5. 得出"一幅画可包含多个题材"的结论</p>
+                <p>6. 驳斥"一幅画一个题材"的传统观念</p>
+                <p>7. 最终确立"观看动机决定理解"的核心论点</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showSection(sectionId) {
+            // 隐藏所有内容区域
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // 显示目标区域
+            document.getElementById(sectionId).classList.add('active');
+            
+            // 更新标签状态
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+        }
+        
+        function highlightStep(element) {
+            // 移除所有高亮
+            document.querySelectorAll('.step').forEach(step => {
+                step.style.transform = '';
+                step.style.boxShadow = '';
+            });
+            
+            // 高亮当前步骤
+            element.style.transform = 'translateX(10px)';
+            element.style.boxShadow = '0 8px 25px rgba(0,0,0,0.4)';
+        }
+    </script>
+</body>
+</html>

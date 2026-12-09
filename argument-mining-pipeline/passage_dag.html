@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>论点挖掘分析 - 形相学图像单位理论</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            padding: 30px;
+        }
+        .container { max-width: 1400px; margin: 0 auto; }
+        
+        h1 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #00d2ff, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle { text-align: center; color: #888; margin-bottom: 25px; font-size: 0.85rem; }
+        
+        .stats { display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; flex-wrap: wrap; }
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 12px 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .stat-num { font-size: 1.6rem; font-weight: bold; color: #7dd3fc; }
+        .stat-label { font-size: 0.7rem; color: #888; margin-top: 2px; }
+        
+        .legend { display: flex; justify-content: center; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
+        .leg { display: flex; align-items: center; gap: 5px; font-size: 0.7rem; color: #aaa; }
+        .leg-c { width: 12px; height: 12px; border-radius: 3px; }
+        
+        /* DAG */
+        .dag-wrap {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 30px;
+        }
+        .dag-wrap h2 { font-size: 1.1rem; color: #7dd3fc; margin-bottom: 15px; }
+        #dag { width: 100%; height: 800px; }
+        
+        /* 表格 */
+        .table-wrap {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            overflow-x: auto;
+            margin-bottom: 30px;
+        }
+        .table-wrap h2 { font-size: 1.1rem; color: #7dd3fc; margin-bottom: 15px; }
+        
+        table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+        th {
+            background: rgba(100,200,255,0.15);
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: bold;
+            color: #7dd3fc;
+            border-bottom: 2px solid rgba(100,200,255,0.3);
+            position: sticky;
+            top: 0;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            vertical-align: top;
+            line-height: 1.4;
+        }
+        tr:hover td { background: rgba(255,255,255,0.05); }
+        
+        .id-badge {
+            display: inline-block;
+            background: rgba(100,200,255,0.2);
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            color: #7dd3fc;
+            font-weight: bold;
+        }
+        .type-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.65rem;
+            font-weight: bold;
+        }
+        .type-major_claim { background: rgba(59,130,246,0.3); color: #93c5fd; }
+        .type-claim { background: rgba(168,85,247,0.3); color: #d8b4fe; }
+        .type-premise { background: rgba(34,197,94,0.3); color: #86efac; }
+        
+        .source-text {
+            background: rgba(251,191,36,0.08);
+            border-left: 2px solid #fbbf24;
+            padding: 6px 10px;
+            border-radius: 0 4px 4px 0;
+            font-size: 0.75rem;
+            color: #fde68a;
+            font-style: italic;
+        }
+        
+        .ent-tags { display: flex; flex-wrap: wrap; gap: 3px; }
+        .ent-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            padding: 2px 5px;
+            border-radius: 5px;
+            font-size: 0.6rem;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .ent-type {
+            font-size: 0.5rem;
+            padding: 1px 3px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        .ent-PERSON { background: rgba(236,72,153,0.3); color: #f9a8d4; }
+        .ent-ORG { background: rgba(139,92,246,0.3); color: #c4b5fd; }
+        .ent-WORK { background: rgba(245,158,11,0.3); color: #fcd34d; }
+        .ent-PLACE { background: rgba(16,185,129,0.3); color: #6ee7b7; }
+        .ent-TERM { background: rgba(59,130,246,0.3); color: #93c5fd; }
+        .ent-TIME { background: rgba(107,114,128,0.3); color: #d1d5db; }
+        
+        .rel-from, .rel-to {
+            display: inline-block;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            background: rgba(100,200,255,0.15);
+            color: #7dd3fc;
+        }
+        .rel-type {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-size: 0.65rem;
+            font-weight: bold;
+        }
+        .rel-support { background: rgba(34,197,94,0.3); color: #86efac; }
+        .rel-attack { background: rgba(239,68,68,0.3); color: #fca5a5; }
+        
+        /* XML */
+        .xml-sec {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .xml-sec h2 { font-size: 1.1rem; color: #7dd3fc; margin-bottom: 15px; }
+        .xml-box {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 15px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.7rem;
+            line-height: 1.5;
+            color: #a0a0a0;
+            max-height: 400px;
+            overflow: auto;
+            white-space: pre-wrap;
+        }
+        .xml-tag { color: #7dd3fc; }
+        .xml-attr { color: #fbbf24; }
+        .xml-val { color: #86efac; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>论点挖掘分析</h1>
+        <p class="subtitle">形相学图像单位理论 | passage_eg.txt</p>
+        
+        <div class="stats">
+            <div class="stat-card"><div class="stat-num">14</div><div class="stat-label">论证组件</div></div>
+            <div class="stat-card"><div class="stat-num">15</div><div class="stat-label">论证关系</div></div>
+            <div class="stat-card"><div class="stat-num">22</div><div class="stat-label">命名实体</div></div>
+            <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">主论点</div></div>
+        </div>
+        
+        <div class="legend">
+            <div class="leg"><div class="leg-c" style="background:#3b82f6"></div>主论点</div>
+            <div class="leg"><div class="leg-c" style="background:#a855f7"></div>论点</div>
+            <div class="leg"><div class="leg-c" style="background:#22c55e"></div>论据</div>
+            <div class="leg"><div class="leg-c" style="background:#ef4444"></div>反驳</div>
+            <div class="leg"><svg width="16" height="6"><line x1="0" y1="3" x2="14" y2="3" stroke="#4ade80" stroke-width="2"/></svg>支持</div>
+        </div>
+        
+        <!-- DAG图 -->
+        <div class="dag-wrap">
+            <h2>论证结构图</h2>
+            <svg id="dag" viewBox="0 0 750 800">
+                <defs>
+                    <marker id="ah" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                        <polygon points="0 0,8 3,0 6" fill="#4ade80"/>
+                    </marker>
+                </defs>
+                
+                <!-- 主论点1 -->
+                <g><polygon points="375,20 420,45 375,70 330,45" fill="#3b82f6" stroke="#60a5fa" stroke-width="2"/>
+                <text x="375" y="48" text-anchor="middle" fill="white" font-size="10">形相学具有广阔意义</text></g>
+                
+                <!-- 主论点2 -->
+                <g><polygon points="375,90 420,115 375,140 330,115" fill="#3b82f6" stroke="#60a5fa" stroke-width="2"/>
+                <text x="375" y="118" text-anchor="middle" fill="white" font-size="10">分析图像需先理解图像单位</text></g>
+                
+                <!-- C1 -->
+                <g><rect x="250" y="170" width="250" height="35" rx="5" fill="#a855f7" stroke="#c084fc" stroke-width="1.5"/>
+                <text x="375" y="193" text-anchor="middle" fill="white" font-size="10">一个图画可有多个theme</text></g>
+                
+                <!-- C2 -->
+                <g><rect x="40" y="240" width="200" height="35" rx="5" fill="#a855f7" stroke="#c084fc" stroke-width="1.5"/>
+                <text x="140" y="263" text-anchor="middle" fill="white" font-size="10">形象相关性取决于观看角度</text></g>
+                
+                <!-- C3 -->
+                <g><rect x="510" y="240" width="200" height="35" rx="5" fill="#ef4444" stroke="#f87171" stroke-width="1.5"/>
+                <text x="610" y="263" text-anchor="middle" fill="white" font-size="10">西方图像学普遍性假设错误</text></g>
+                
+                <!-- P1 -->
+                <g><rect x="30" y="310" width="170" height="40" rx="5" fill="#22c55e" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="115" y="327" text-anchor="middle" fill="white" font-size="9">从形象到图画是层次跃迁</text>
+                <text x="115" y="342" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="8">[P1]</text></g>
+                
+                <!-- P2 -->
+                <g><rect x="220" y="310" width="170" height="40" rx="5" fill="#22c55e" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="305" y="327" text-anchor="middle" fill="white" font-size="9">人类观看是注意力投射</text>
+                <text x="305" y="342" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="8">[P2]</text></g>
+                
+                <!-- P3 -->
+                <g><rect x="410" y="310" width="140" height="40" rx="5" fill="#22c55e" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="480" y="327" text-anchor="middle" fill="white" font-size="9">motive造成theme</text>
+                <text x="480" y="342" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="8">[P3]</text></g>
+                
+                <!-- P4 -->
+                <g><rect x="250" y="380" width="200" height="40" rx="5" fill="#22c55e" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="350" y="397" text-anchor="middle" fill="white" font-size="9">汉画证明一图可包含多个theme</text>
+                <text x="350" y="412" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="8">[P4]</text></g>
+                
+                <!-- P5 -->
+                <g><rect x="30" y="380" width="180" height="40" rx="5" fill="#22c55e" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="120" y="397" text-anchor="middle" fill="white" font-size="9">壁面由多个图画组合</text>
+                <text x="120" y="412" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="8">[P5]</text></g>
+                
+                <!-- P6 -->
+                <g><rect x="510" y="380" width="200" height="40" rx="5" fill="#22c55e" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="610" y="397" text-anchor="middle" fill="white" font-size="9">真实世界非人为分割</text>
+                <text x="610" y="412" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="8">[P6]</text></g>
+                
+                <!-- P7 -->
+                <g><rect x="30" y="450" width="180" height="45" rx="5" fill="#22c55e" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="120" y="468" text-anchor="middle" fill="white" font-size="9">《荆轲刺秦王》典型单一题材</text>
+                <text x="120" y="483" text-anchor="middle" fill="white" font-size="9">但含非核心元素</text></g>
+                
+                <!-- P8 -->
+                <g><rect x="230" y="450" width="190" height="45" rx="5" fill="#22c55e" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="325" y="468" text-anchor="middle" fill="white" font-size="9">汉画有填补空白元素(如鸟)</text>
+                <text x="325" y="483" text-anchor="middle" fill="white" font-size="9">不为单一题材服务</text></g>
+                
+                <!-- P9 -->
+                <g><rect x="440" y="450" width="200" height="45" rx="5" fill="#22c55e" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="540" y="468" text-anchor="middle" fill="white" font-size="9">图像单位具有独一完整性</text>
+                <text x="540" y="483" text-anchor="middle" fill="white" font-size="9">不能脱离整体单独解释</text></g>
+                
+                <!-- P10 -->
+                <g><rect x="510" y="310" width="200" height="40" rx="5" fill="#22c55e" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="610" y="327" text-anchor="middle" fill="white" font-size="9">西方图像学错误类比普遍性</text>
+                <text x="610" y="342" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="8">[P10]</text></g>
+                
+                <!-- P11 -->
+                <g><rect x="30" y="530" width="200" height="45" rx="5" fill="#22c55e" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="130" y="548" text-anchor="middle" fill="white" font-size="9">图拉真纪念柱：线条/动物</text>
+                <text x="130" y="563" text-anchor="middle" fill="white" font-size="9">区隔事件变化</text></g>
+                
+                <!-- P12 -->
+                <g><rect x="250" y="530" width="180" height="45" rx="5" fill="#22c55e" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="340" y="548" text-anchor="middle" fill="white" font-size="9">敦煌壁画强调"壁面"</text>
+                <text x="340" y="563" text-anchor="middle" fill="white" font-size="9">非单一画面</text></g>
+                
+                <!-- P13 -->
+                <g><rect x="450" y="530" width="210" height="45" rx="5" fill="#22c55e" stroke="#4ade80" stroke-width="1.5"/>
+                <text x="555" y="548" text-anchor="middle" fill="white" font-size="9">坟墓如教堂是整体图像单位</text>
+                <text x="555" y="563" text-anchor="middle" fill="white" font-size="9">含破坏和消失部分</text></g>
+                
+                <!-- 边 -->
+                <line x1="375" y1="70" x2="375" y2="90" stroke="#4ade80" stroke-width="1.5" marker-end="url(#ah)"/>
+                <path d="M140,275 L375,185" stroke="#4ade80" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+                <path d="M480,350 L380,205" stroke="#4ade80" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+                <path d="M350,420 L375,205" stroke="#4ade80" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+                <path d="M120,420 L140,275" stroke="#4ade80" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+                <path d="M610,420 L610,275" stroke="#4ade80" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+                <path d="M120,495 L140,275" stroke="#4ade80" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+                <path d="M325,495 L375,205" stroke="#4ade80" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+                <path d="M540,495 L480,205" stroke="#4ade80" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+                <path d="M610,350 L610,275" stroke="#4ade80" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+                <path d="M130,575 L120,420" stroke="#4ade80" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+                <path d="M340,575 L120,420" stroke="#4ade80" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+                <path d="M555,575 L375,140" stroke="#4ade80" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+                
+                <text x="380" y="82" font-size="8" fill="#4ade80">支持</text>
+                <text x="250" y="220" font-size="8" fill="#4ade80">支持</text>
+                <text x="430" y="260" font-size="8" fill="#4ade80">支持</text>
+            </svg>
+        </div>
+        
+        <!-- 组件表 -->
+        <div class="table-wrap">
+            <h2>论证组件（14个命题）</h2>
+            <table>
+                <thead><tr><th>ID</th><th>类型</th><th>标签</th><th>完整文本</th><th>原文出处</th><th>命名实体</th></tr></thead>
+                <tbody id="comp-tbody"></tbody>
+            </table>
+        </div>
+        
+        <!-- 关系表 -->
+        <div class="table-wrap">
+            <h2>论证关系（15条）</h2>
+            <table>
+                <thead><tr><th>起点</th><th>→</th><th>终点</th><th>类型</th></tr></thead>
+                <tbody id="rel-tbody"></tbody>
+            </table>
+        </div>
+    </div>
+    
+    <script>
+    const COMPONENTS = [
+        {id:"MC1",type:"major_claim",label:"形相学具有广阔意义",text:"形相学不仅有利于分析和观看图画，而且还能帮助我们理解人和世界的关系，这就使形相学具有了广阔的意义。",src:"现在我们必须把它们作为一个问题，不仅有利于分析和观看图画，而且还能帮助我们理解人和世界的关系，这就使形相学具有了广阔的意义。",ents:[{t:"TERM",n:"形相学"}]},
+        {id:"MC2",type:"major_claim",label:"分析图像需先理解图像单位",text:"分析一个图像时，首先要弄清楚图像单位，然后才能看它与别的图像单位之间是否有通用性。",src:"首先要把图像单位先弄清楚，然后才能看它与别的图像单位之间是否有通用性。",ents:[{t:"TERM",n:"图像单位"}]},
+        {id:"C1",type:"claim",label:"一图可有多个theme",text:"一个图画里可能有多个theme，关键在于主体如何观看。",src:"我们通过汉画明确了一个图里可能有多个theme，关键在于主体如何观看。",ents:[{t:"TERM",n:"theme"},{t:"TERM",n:"主体"}]},
+        {id:"C2",type:"claim",label:"形象相关性取决于观看角度",text:"无关的形象，如若我们改变看法，它就又成为另一种有关的形象。",src:"但无关的形象，如若我们改变看法，它就又成为另一种有关的形象。",ents:[{t:"TERM",n:"形象"}]},
+        {id:"C3",type:"claim",label:"西方图像学普遍性假设错误",text:"西方的图像学看到一个图像用在某处，便认为该用法具有普遍性，我们认为并非如此。",src:"因此我们也特别警惕西方的图像学...我们认为并非如此。",ents:[{t:"TERM",n:"西方图像学"}]},
+        {id:"P1",type:"premise",label:"形象到图画是层次跃迁",text:"一个图画里有很多形象组成，从形象到图画是一个层次的跃迁。",src:"一个图画里有很多形象组成，从形象到图画是一个层次的跃迁。",ents:[{t:"TERM",n:"层次跃迁"}]},
+        {id:"P2",type:"premise",label:"人类观看是注意力投射",text:"人就是如此与世界发生关系的，人类的每次观看都是注意力的投射。",src:"人就是如此与世界发生关系的，人类的每次观看都是注意力的投射。",ents:[{t:"TERM",n:"注意力投射"}]},
+        {id:"P3",type:"premise",label:"motive造成theme",text:"motive就会造成theme，切换角度变换动机就会发现另外的一幕。",src:"所以motive就会造成theme。但若我们切换角度，变换动机，就会发现另外的一幕。",ents:[{t:"TERM",n:"motive"},{t:"TERM",n:"theme"}]},
+        {id:"P4",type:"premise",label:"汉画证明一图多theme",text:"我们通过汉画明确了一个图里可能有多个theme。",src:"我们通过汉画明确了一个图里可能有多个theme，关键在于主体如何观看。",ents:[{t:"WORK",n:"汉画"}]},
+        {id:"P5",type:"premise",label:"壁面由多图画组合",text:"墓里的汉画实际上是一面墙，称为壁面，壁面是由多个图画组合在一起。",src:"我们发现墓里的汉画实际上是一面墙，我们称为壁面。壁面是由多个图画组合在一起。",ents:[{t:"TERM",n:"壁面"},{t:"PLACE",n:"墓"}]},
+        {id:"P6",type:"premise",label:"真实世界非人为分割",text:"真实的世界并不是分割成多个隔间，这是出于人为地对它进行的分割和解释。",src:"真实的世界并不是分割成多个隔间，这是出于人为地对它进行的分割和解释。",ents:[]},
+        {id:"P7",type:"premise",label:"荆轲刺秦王示例",text:"《荆轲刺秦王》是典型单一题材图画，但其中可能描绘秦舞阳、匕首等非核心元素。",src:"如《荆轲刺秦王》，从一个图画的角度看，它就是荆轲刺秦王。但可能描绘秦舞阳，可能出现匕首。",ents:[{t:"WORK",n:"荆轲刺秦王"},{t:"PERSON",n:"荆轲"},{t:"PERSON",n:"秦舞阳"}]},
+        {id:"P8",type:"premise",label:"汉画有填补空白元素",text:"汉画中因幅面不满而有空缺时就会画一只鸟，鸟跟图画本身并无关系。",src:"因幅面不满而有空缺时，就会画一只鸟。鸟跟图画本身并无关系，它只是一个图像。",ents:[{t:"TERM",n:"填补空白"}]},
+        {id:"P9",type:"premise",label:"图像单位独一完整性",text:"形相学将关注点转向每个被观看对象所具有的独一的完整性，该特性被定义为'图像单位'。",src:"形相学也进一步将关注点转向每个被观看对象所具有的独一的完整性，该特性被定义为'图像单位'。",ents:[{t:"TERM",n:"图像单位"},{t:"TERM",n:"独一完整性"}]},
+        {id:"P10",type:"premise",label:"西方图像学错误类比",text:"西方图像学看到一个图像用在某处便认为具有普遍性，到哪都适用。",src:"西方的图像学就是看到一个图像用在某处，便认为该用法具有普遍性。",ents:[{t:"TERM",n:"普遍性假设"}]},
+        {id:"P11",type:"premise",label:"图拉真纪念柱区隔方式",text:"如图拉真纪念柱，从一个情节到另一个情节过渡时，有时以线条间隔，有时通过动物区隔。",src:"如图拉真纪念柱，从一个情节到另一个情节过渡时，有时会以线条的形式间隔，有时会通过动物以示区隔与转换。",ents:[{t:"WORK",n:"图拉真纪念柱"}]},
+        {id:"P12",type:"premise",label:"敦煌壁画非单一画面",text:"形相学通过汉画强调'壁面'，敦煌壁画并非只画一个画面，而是一片。",src:"形相学通过汉画强调'壁面'，敦煌壁画，并非只画一个画面，而是一片。",ents:[{t:"WORK",n:"敦煌壁画"},{t:"TERM",n:"壁面"}]},
+        {id:"P13",type:"premise",label:"坟墓是整体图像单位",text:"每个坟墓如同教堂被视作一个图像单位，看到的是一个整体，其中还包括破坏和消失的部分。",src:"当每个坟墓如同教堂被视作一个图像单位而被观看时，看到的是一个整体，其中还包括破坏和消失的部分。",ents:[{t:"TERM",n:"图像单位"},{t:"PLACE",n:"坟墓"},{t:"PLACE",n:"教堂"}]}
+    ];
+    
+    const RELATIONS = [
+        {from:"C1",to:"MC1",type:"support"},{from:"C2",to:"MC1",type:"support"},{from:"P1",to:"C2",type:"support"},
+        {from:"P2",to:"C2",type:"support"},{from:"P3",to:"C1",type:"support"},{from:"P4",to:"C1",type:"support"},
+        {from:"P5",to:"MC2",type:"support"},{from:"P6",to:"MC2",type:"support"},{from:"P7",to:"C1",type:"support"},
+        {from:"P8",to:"C1",type:"support"},{from:"P9",to:"MC2",type:"support"},{from:"P10",to:"C3",type:"support"},
+        {from:"P11",to:"P5",type:"support"},{from:"P12",to:"P5",type:"support"},{from:"P13",to:"MC2",type:"support"}
+    ];
+    
+    // 渲染组件表
+    const compTbody = document.getElementById('comp-tbody');
+    COMPONENTS.forEach(c => {
+        const tr = document.createElement('tr');
+        const entHtml = c.ents.map(e => '<span class="ent-tag"><span class="ent-type ent-'+e.t+'">'+e.t+'</span>'+e.n+'</span>').join('');
+        tr.innerHTML = `<td><span class="id-badge">${c.id}</span></td><td><span class="type-badge type-${c.type}">${c.type}</span></td><td>${c.label}</td><td>${c.text}</td><td><div class="source-text">${c.src}</div></td><td><div class="ent-tags">${entHtml||'无'}</div></td>`;
+        compTbody.appendChild(tr);
+    });
+    
+    // 渲染关系表
+    const relTbody = document.getElementById('rel-tbody');
+    RELATIONS.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td><span class="rel-from">${r.from}</span></td><td style="text-align:center">→</td><td><span class="rel-to">${r.to}</span></td><td><span class="rel-type rel-${r.type}">${r.type==='support'?'支持':'攻击'}</span></td>`;
+        relTbody.appendChild(tr);
+    });
+    </script>
+</body>
+</html>

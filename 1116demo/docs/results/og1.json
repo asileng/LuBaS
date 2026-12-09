@@ -1,0 +1,1349 @@
+{
+  "speaker": "OG1",
+  "side": "gov",
+  "speech_type": "立论",
+  "motion": "This house regrets the emphasis on sacrificing when determining the moral value of actions.",
+  "structure": {
+    "step1_argumentative_components": [
+      {
+        "id": 1,
+        "text": "To call dying for one's country the ultimate sacrifice is a power assertion, and the opposition lies when it frames sacrifice as people dying for others.",
+        "role": "premise",
+        "note": "Frames the opponent's valorization of sacrifice as a power move, setting up the critique of sacrifice.",
+        "explicit": true
+      },
+      {
+        "id": 2,
+        "text": "Opposition will lie to you in this debate when they say that people sacrifice themselves to die for others.",
+        "role": "premise",
+        "note": "Attacks the opposition's framing of sacrifice as altruistic, preparing the ground for the claim that sacrifice is manipulative.",
+        "explicit": true
+      },
+      {
+        "id": 3,
+        "text": "Sacrifice is manipulative because it is impossible to argue against, given the all-depleting, finalizing nature of life.",
+        "role": "claim",
+        "note": "Central claim about the nature of sacrifice, supported by the impossibility of arguing against it due to life's finality.",
+        "explicit": true
+      },
+      {
+        "id": 4,
+        "text": "It is impossible to argue against because of the all depleting nature of life.",
+        "role": "premise",
+        "note": "Explains why sacrifice is manipulative: its connection to life's irreversibility forecloses moral debate.",
+        "explicit": true
+      },
+      {
+        "id": 5,
+        "text": "The sacrifice discourse has corrupted our ability to see evil, and we prefer a world where moral value is not hijacked by the finalizing nature of sacrifice.",
+        "role": "claim",
+        "note": "States a consequence of the sacrifice discourse, linking it to moral blindness.",
+        "explicit": true
+      },
+      {
+        "id": 6,
+        "text": "Without the emphasis on sacrifice as defining the moral value of actions, we prefer a world where the moral determination of actions does not get hijacked by the ultimate and finalizing nature of sacrifice.",
+        "role": "premise",
+        "note": "Offers a counterfactual preference to support the critique of sacrifice's moral role.",
+        "explicit": true
+      },
+      {
+        "id": 7,
+        "text": "Life is the only thing we have, so its loss becomes an automatic moral metric; thus martyrdom, motherhood, and soldiers' voluntary self-sacrifice are used to justify their actions.",
+        "role": "premise",
+        "note": "Explains why sacrifice is finalizing: life is the ultimate good, so its loss becomes an automatic moral metric.",
+        "explicit": true
+      },
+      {
+        "id": 8,
+        "text": "Martyrdom, motherhood, soldiers—the circumstances of all these actions and all these individuals in the way in which they sacrifice their time, their effort and their lives for the sacrifice that they do, inherit the activities of these individuals are justified because of the voluntary self-inflicting nature of sacrifice.",
+        "role": "premise",
+        "note": "Illustrates how sacrifice is used to justify actions across contexts, supporting the claim that sacrifice skews moral judgment.",
+        "explicit": true
+      },
+      {
+        "id": 9,
+        "text": "Sacrifice's moral worth has played out throughout moral history, or throughout human history and we argue this has been done and weaponized in a fundamentally manipulative, in a weaponizing manner that allowed states to commit injustice and atrocity across the world.",
+        "role": "premise",
+        "note": "Historical claim that sacrifice has been weaponized by states, supporting the overall critique.",
+        "explicit": true
+      },
+      {
+        "id": 10,
+        "text": "Pain is incomprehensible, alienating, and dehumanizing because no one else understands it, so it is fundamentally unjust to prioritize sacrifice's pain over others'.",
+        "role": "premise",
+        "note": "Establishes the isolating nature of pain to argue against prioritizing sacrifice over others' pain.",
+        "explicit": true
+      },
+      {
+        "id": 11,
+        "text": "It is fundamentally unjust to prioritize individualizing and centralizing sacrifice pain over others.",
+        "role": "claim",
+        "note": "Moral claim about the injustice of centering sacrifice, supported by the nature of pain.",
+        "explicit": true
+      },
+      {
+        "id": 12,
+        "text": "The emphasis on sacrifice has skewed moral consideration for others' pain in three ways, the first being that weaponized sacrifice is bound to structures of power and privilege.",
+        "role": "claim",
+        "note": "Announces the three-part argument about how sacrifice skews moral consideration.",
+        "explicit": true
+      },
+      {
+        "id": 13,
+        "text": "Sacrifice in the way it has been weaponized has been bound to structures of power and privilege.",
+        "role": "premise",
+        "note": "First of three ways sacrifice skews morality: it is tied to power structures.",
+        "explicit": true
+      },
+      {
+        "id": 14,
+        "text": "Conscripted soldiers from powerful nations were used with propaganda to justify wars despite atrocities, because sacrifice skewed moral consideration toward dying soldiers and away from why the war was justified.",
+        "role": "premise",
+        "note": "Example of how sacrifice is bound to power: states use soldiers' deaths to justify wars regardless of atrocities.",
+        "explicit": true
+      },
+      {
+        "id": 15,
+        "text": "This sacrifice made it harder and harder for us to consider the moral circumstances of why this war was justified because it is skewed by sacrifice, because it is skewed by those soldiers that were dying.",
+        "role": "premise",
+        "note": "Explains the mechanism: sacrifice distracts from moral justification of war.",
+        "explicit": true
+      },
+      {
+        "id": 16,
+        "text": "Mother Teresa, giving up her life in Calcutta which is tolerated in humane child labor or even when mothers are asked to sacrifice more and give up more of their time, these are ways in which the patriarchy, internal power structures continuously coerced individuals in people to continuously give up in ways in which they do not consent.",
+        "role": "premise",
+        "note": "Further examples showing sacrifice is bound to patriarchal power and coercion.",
+        "explicit": true
+      },
+      {
+        "id": 17,
+        "text": "Sacrifice emphasizes voluntary death while obscuring subjugation, as when Christian martyrs' us-versus-them narrative justified colonialism on the basis that lives were being sacrificed.",
+        "role": "premise",
+        "note": "Second way sacrifice skews morality: it highlights voluntariness while obscuring subjugation.",
+        "explicit": true
+      },
+      {
+        "id": 18,
+        "text": "The us versus them narrative that is created by Christian martyrs when they entered into the Philippines, when they argued that it is so easy for us to fight against individuals of color, individuals who were savages, individuals who were threatening a Christian social order of God by saying that you need to try and change these nations. You need to justify colonialism on the basis that people's lives were being sacrificed.",
+        "role": "premise",
+        "note": "Example of how sacrifice creates us-versus-them narratives justifying colonialism.",
+        "explicit": true
+      },
+      {
+        "id": 19,
+        "text": "Sacrifice is the fastest, most visceral way to see others' pain, making certain deaths more important and usable as state evidence, while other burial sites are systematically buried.",
+        "role": "premise",
+        "note": "Third way sacrifice skews morality: it makes certain deaths more visible and usable as evidence by states.",
+        "explicit": true
+      },
+      {
+        "id": 20,
+        "text": "When all the evidence of other burial sites get systematically buried as a consequence of those atrocities, but it is only those coffins, only those particular sacrifices that are shown more and more over others.",
+        "role": "premise",
+        "note": "Illustrates how states selectively highlight certain sacrifices while burying others.",
+        "explicit": true
+      },
+      {
+        "id": 21,
+        "text": "War and humanitarian intervention can be justified in other ways not bounded by sacrifice, so arguing war on the basis of sacrifice is far worse.",
+        "role": "premise",
+        "note": "Argues that sacrifice is not necessary for justifying war, supporting the rejection of sacrifice-based reasoning.",
+        "explicit": true
+      },
+      {
+        "id": 22,
+        "text": "It is far worse for you to argue war on that basis because of sacrifice.",
+        "role": "claim",
+        "note": "Concludes the first argument: justifying war via sacrifice is morally worse.",
+        "explicit": true
+      },
+      {
+        "id": 23,
+        "text": "The counterfactual rejects the belief that one should sacrifice for others, since glorifying sacrifice (as in the Filipino priest example) undercuts excess pain and self-exhaustion people are made to endure climbing the social ladder.",
+        "role": "claim",
+        "note": "Introduces the counterfactual: we should reject the belief that sacrifice for others is necessary.",
+        "explicit": true
+      },
+      {
+        "id": 24,
+        "text": "The best case of opposition in this world is the Filipino priest that runs up to agronate and holds it to their own to sacrifice themselves for protecting school children. But what does the glorification of sacrifice undermine? It undercuts the excess pain and sacrifice that otherwise individuals would not have made and are made to make as a consequence of lifting themselves into social ladder.",
+        "role": "premise",
+        "note": "Uses an example to show that glorifying sacrifice leads to unnecessary self-exhaustion.",
+        "explicit": true
+      },
+      {
+        "id": 25,
+        "text": "Activists are pressured to exhaust themselves and become martyrs for social progress, which is fundamentally immoral because they are made to exhaust themselves in ways most people would not.",
+        "role": "premise",
+        "note": "Explains how sacrifice pressures activists to exhaust themselves, supporting the counterfactual.",
+        "explicit": true
+      },
+      {
+        "id": 26,
+        "text": "We argue that this is fundamentally immoral because the way in which those individuals are made to exhaust themselves in ways that a lot of people would otherwise not.",
+        "role": "claim",
+        "note": "Moral judgment that the pressure to sacrifice is immoral.",
+        "explicit": true
+      },
+      {
+        "id": 27,
+        "text": "We prefer life as a fundamental good and death as bad, but sacrifice distorts this metric into a shortcut and a harder path for people to attain it.",
+        "role": "premise",
+        "note": "States value preferences (life good, death bad) that ground the counterfactual.",
+        "explicit": true
+      },
+      {
+        "id": 28,
+        "text": "The way in which sacrifice changes that metric, it makes it a shortcut and a harder way for people to try and get that metric for themselves.",
+        "role": "premise",
+        "note": "Explains how sacrifice distorts the value metric, supporting the counterfactual.",
+        "explicit": true
+      },
+      {
+        "id": 29,
+        "text": "Because we argue that the way in which sacrifice is paid out to our human history and the way in which it has been manipulated and weaponized in this particular manner to skew moral decision making, we argue for opening government.",
+        "role": "major_claim",
+        "note": "Overarching thesis: the manipulation and weaponization of sacrifice throughout history skews moral decision-making, so we should reject it (vote for opening government).",
+        "explicit": true
+      }
+    ],
+    "step2_merge_components": [
+      {
+        "merge_ids": [
+          3,
+          4
+        ],
+        "merged_text": "Sacrifice is manipulative because it is impossible to argue against, given the all-depleting, finalizing nature of life.",
+        "justification": "Component 4 is the explicit reason supporting the claim in 3; together they form a single claim-with-reason unit.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          1,
+          2
+        ],
+        "merged_text": "To call dying for one's country the ultimate sacrifice is a power assertion, and the opposition lies when it frames sacrifice as people dying for others.",
+        "justification": "Both attack the opponent's altruistic framing of sacrifice as a power move; they elaborate the same line of reasoning.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          5,
+          6
+        ],
+        "merged_text": "The sacrifice discourse has corrupted our ability to see evil, and we prefer a world where moral value is not hijacked by the finalizing nature of sacrifice.",
+        "justification": "Component 6 elaborates the consequence stated in 5 by offering the counterfactual preference that follows from it.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          7,
+          8
+        ],
+        "merged_text": "Life is the only thing we have, so its loss becomes an automatic moral metric; thus martyrdom, motherhood, and soldiers' voluntary self-sacrifice are used to justify their actions.",
+        "justification": "Component 8 illustrates the mechanism described in 7 (life as automatic moral metric) with concrete examples.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          10,
+          11
+        ],
+        "merged_text": "Pain is incomprehensible, alienating, and dehumanizing because no one else understands it, so it is fundamentally unjust to prioritize sacrifice's pain over others'.",
+        "justification": "Component 10 provides the premise for the moral claim in 11; they form a coherent reasoning chain.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          12,
+          13
+        ],
+        "merged_text": "The emphasis on sacrifice has skewed moral consideration for others' pain in three ways, the first being that weaponized sacrifice is bound to structures of power and privilege.",
+        "justification": "Component 13 is the first of the three ways announced in 12; merging preserves the framing and the first sub-point.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          14,
+          15
+        ],
+        "merged_text": "Conscripted soldiers from powerful nations were used with propaganda to justify wars despite atrocities, because sacrifice skewed moral consideration toward dying soldiers and away from why the war was justified.",
+        "justification": "Component 15 explains the mechanism of the example in 14; they form a single reasoning chain.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          17,
+          18
+        ],
+        "merged_text": "Sacrifice emphasizes voluntary death while obscuring subjugation, as when Christian martyrs' us-versus-them narrative justified colonialism on the basis that lives were being sacrificed.",
+        "justification": "Component 18 is an example illustrating the point made in 17 about voluntariness versus subjugation.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          19,
+          20
+        ],
+        "merged_text": "Sacrifice is the fastest, most visceral way to see others' pain, making certain deaths more important and usable as state evidence, while other burial sites are systematically buried.",
+        "justification": "Component 20 illustrates the selective-visibility mechanism described in 19.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          21,
+          22
+        ],
+        "merged_text": "War and humanitarian intervention can be justified in other ways not bounded by sacrifice, so arguing war on the basis of sacrifice is far worse.",
+        "justification": "Component 22 is the conclusion drawn from the premise in 21; they form a conditional-to-implication chain.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          23,
+          24
+        ],
+        "merged_text": "The counterfactual rejects the belief that one should sacrifice for others, since glorifying sacrifice (as in the Filipino priest example) undercuts excess pain and self-exhaustion people are made to endure climbing the social ladder.",
+        "justification": "Component 24 provides the supporting example/reason for the counterfactual claim in 23.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          25,
+          26
+        ],
+        "merged_text": "Activists are pressured to exhaust themselves and become martyrs for social progress, which is fundamentally immoral because they are made to exhaust themselves in ways most people would not.",
+        "justification": "Component 26 is the moral judgment following from the pressure described in 25; they form a claim-with-reason unit.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          27,
+          28
+        ],
+        "merged_text": "We prefer life as a fundamental good and death as bad, but sacrifice distorts this metric into a shortcut and a harder path for people to attain it.",
+        "justification": "Component 28 elaborates how sacrifice changes the value metric stated in 27; they form a coherent chain.",
+        "source": "model"
+      }
+    ],
+    "step3_component_rewriting": [
+      {
+        "id": 1,
+        "original": "To call dying for one's country the ultimate sacrifice is a power assertion, and the opposition lies when it frames sacrifice as people dying for others.",
+        "rewritten": "Calling death for one's country the ultimate sacrifice is an assertion of power, and the opposition is lying when the opposition frames sacrifice as people dying for other people."
+      },
+      {
+        "id": 3,
+        "original": "Sacrifice is manipulative because it is impossible to argue against, given the all-depleting, finalizing nature of life.",
+        "rewritten": "Sacrifice is manipulative because sacrifice is impossible to argue against, given that life is all-depleting and finalizing."
+      },
+      {
+        "id": 5,
+        "original": "The sacrifice discourse has corrupted our ability to see evil, and we prefer a world where moral value is not hijacked by the finalizing nature of sacrifice.",
+        "rewritten": "The discourse of sacrifice has corrupted people's ability to see evil, and we prefer a world where the finalizing nature of sacrifice does not hijack the moral value of actions."
+      },
+      {
+        "id": 7,
+        "original": "Life is the only thing we have, so its loss becomes an automatic moral metric; thus martyrdom, motherhood, and soldiers' voluntary self-sacrifice are used to justify their actions.",
+        "rewritten": "Life is the only thing people have, so the loss of life becomes an automatic moral metric; therefore martyrdom, motherhood, and soldiers' voluntary self-sacrifice are used to justify the actions of martyrs, mothers, and soldiers."
+      },
+      {
+        "id": 9,
+        "original": "Sacrifice's moral worth has played out throughout moral history, or throughout human history and we argue this has been done and weaponized in a fundamentally manipulative, in a weaponizing manner that allowed states to commit injustice and atrocity across the world.",
+        "rewritten": "The moral worth of sacrifice has played out throughout human history, and we argue that sacrifice has been weaponized in a fundamentally manipulative manner that allowed states to commit injustice and atrocity across the world."
+      },
+      {
+        "id": 10,
+        "original": "Pain is incomprehensible, alienating, and dehumanizing because no one else understands it, so it is fundamentally unjust to prioritize sacrifice's pain over others'.",
+        "rewritten": "Pain is incomprehensible, alienating, and dehumanizing because no one else understands an individual's pain, so it is fundamentally unjust to prioritize the pain of sacrifice over the pain of other people."
+      },
+      {
+        "id": 12,
+        "original": "The emphasis on sacrifice has skewed moral consideration for others' pain in three ways, the first being that weaponized sacrifice is bound to structures of power and privilege.",
+        "rewritten": "The emphasis on sacrifice has skewed moral consideration for the pain of others in three ways, and the first way is that weaponized sacrifice is bound to structures of power and privilege."
+      },
+      {
+        "id": 14,
+        "original": "Conscripted soldiers from powerful nations were used with propaganda to justify wars despite atrocities, because sacrifice skewed moral consideration toward dying soldiers and away from why the war was justified.",
+        "rewritten": "Powerful nations conscripted soldiers and used propaganda to justify wars despite atrocities, because sacrifice skewed moral consideration toward dying soldiers and away from the reasons the war was justified."
+      },
+      {
+        "id": 16,
+        "original": "Mother Teresa, giving up her life in Calcutta which is tolerated in humane child labor or even when mothers are asked to sacrifice more and give up more of their time, these are ways in which the patriarchy, internal power structures continuously coerced individuals in people to continuously give up in ways in which they do not consent.",
+        "rewritten": "Mother Teresa giving up her life in Calcutta, child labor being tolerated, and mothers being asked to sacrifice more and give up more of their time are ways in which the patriarchy and internal power structures continuously coerce individuals to give up more in ways to which those individuals do not consent."
+      },
+      {
+        "id": 17,
+        "original": "Sacrifice emphasizes voluntary death while obscuring subjugation, as when Christian martyrs' us-versus-them narrative justified colonialism on the basis that lives were being sacrificed.",
+        "rewritten": "Sacrifice emphasizes voluntary death while obscuring subjugation, as when the us-versus-them narrative of Christian martyrs justified colonialism on the basis that lives were being sacrificed."
+      },
+      {
+        "id": 19,
+        "original": "Sacrifice is the fastest, most visceral way to see others' pain, making certain deaths more important and usable as state evidence, while other burial sites are systematically buried.",
+        "rewritten": "Sacrifice is the fastest and most visceral way to see the pain of others, which makes certain deaths more important and more usable as evidence by states, while other burial sites are systematically buried."
+      },
+      {
+        "id": 21,
+        "original": "War and humanitarian intervention can be justified in other ways not bounded by sacrifice, so arguing war on the basis of sacrifice is far worse.",
+        "rewritten": "War and humanitarian intervention can be justified in other ways that are not bounded by sacrifice, so arguing for war on the basis of sacrifice is far worse."
+      },
+      {
+        "id": 23,
+        "original": "The counterfactual rejects the belief that one should sacrifice for others, since glorifying sacrifice (as in the Filipino priest example) undercuts excess pain and self-exhaustion people are made to endure climbing the social ladder.",
+        "rewritten": "The counterfactual rejects the belief that a person should sacrifice for other people, because glorifying sacrifice, as in the example of the Filipino priest, undercuts the excess pain and self-exhaustion that people are made to endure while climbing the social ladder."
+      },
+      {
+        "id": 25,
+        "original": "Activists are pressured to exhaust themselves and become martyrs for social progress, which is fundamentally immoral because they are made to exhaust themselves in ways most people would not.",
+        "rewritten": "Activists are pressured to exhaust themselves and become martyrs for social progress, and this pressure is fundamentally immoral because activists are made to exhaust themselves in ways that most people would not."
+      },
+      {
+        "id": 27,
+        "original": "We prefer life as a fundamental good and death as bad, but sacrifice distorts this metric into a shortcut and a harder path for people to attain it.",
+        "rewritten": "We prefer life as a fundamental good and death as bad, but sacrifice distorts this metric into a shortcut and a harder path for people to attain the good of life."
+      },
+      {
+        "id": 29,
+        "original": "Because we argue that the way in which sacrifice is paid out to our human history and the way in which it has been manipulated and weaponized in this particular manner to skew moral decision making, we argue for opening government.",
+        "rewritten": "Because sacrifice has been manipulated and weaponized throughout human history in a manner that skews moral decision-making, we argue for opening government."
+      }
+    ],
+    "step4_conclusion_identification": {
+      "main_conclusion_id": 29,
+      "explanation": "Component 29 is the overarching thesis: it states that because sacrifice has been manipulated and weaponized throughout history in a way that skews moral decision-making, the arguer advocates opening government (rejecting the sacrifice discourse). The other components—the manipulative nature of sacrifice (3), its corrupting effect on moral perception (5), the historical weaponization by states (9), the three ways sacrifice skews moral consideration (12, 14, 16, 17, 19), and the counterfactual rejecting sacrifice for others (23)—all serve as reasons ultimately supporting this central claim."
+    },
+    "step5_premise_relations": [
+      {
+        "target_id": 29,
+        "target_text": "Because sacrifice has been manipulated and weaponized throughout human history in a manner that skews moral decision-making, we argue for opening government.",
+        "supports": [
+          9,
+          12
+        ],
+        "attacks": []
+      },
+      {
+        "target_id": 9,
+        "target_text": "The moral worth of sacrifice has played out throughout human history, and we argue that sacrifice has been weaponized in a fundamentally manipulative manner that allowed states to commit injustice and atrocity across the world.",
+        "supports": [
+          1,
+          14,
+          16,
+          17
+        ],
+        "attacks": []
+      },
+      {
+        "target_id": 12,
+        "target_text": "The emphasis on sacrifice has skewed moral consideration for the pain of others in three ways, and the first way is that weaponized sacrifice is bound to structures of power and privilege.",
+        "supports": [],
+        "attacks": []
+      },
+      {
+        "target_id": 1,
+        "target_text": "Calling death for one's country the ultimate sacrifice is an assertion of power, and the opposition is lying when the opposition frames sacrifice as people dying for other people.",
+        "supports": [
+          3,
+          7,
+          10,
+          21,
+          23,
+          25,
+          27
+        ],
+        "attacks": []
+      },
+      {
+        "target_id": 14,
+        "target_text": "Powerful nations conscripted soldiers and used propaganda to justify wars despite atrocities, because sacrifice skewed moral consideration toward dying soldiers and away from the reasons the war was justified.",
+        "supports": [],
+        "attacks": []
+      },
+      {
+        "target_id": 16,
+        "target_text": "Mother Teresa giving up her life in Calcutta, child labor being tolerated, and mothers being asked to sacrifice more and give up more of their time are ways in which the patriarchy and internal power structures continuously coerce individuals to give up more in ways to which those individuals do not consent.",
+        "supports": [],
+        "attacks": []
+      },
+      {
+        "target_id": 17,
+        "target_text": "Sacrifice emphasizes voluntary death while obscuring subjugation, as when the us-versus-them narrative of Christian martyrs justified colonialism on the basis that lives were being sacrificed.",
+        "supports": [],
+        "attacks": []
+      },
+      {
+        "target_id": 3,
+        "target_text": "Sacrifice is manipulative because sacrifice is impossible to argue against, given that life is all-depleting and finalizing.",
+        "supports": [],
+        "attacks": []
+      },
+      {
+        "target_id": 7,
+        "target_text": "Life is the only thing people have, so the loss of life becomes an automatic moral metric; therefore martyrdom, motherhood, and soldiers' voluntary self-sacrifice are used to justify the actions of martyrs, mothers, and soldiers.",
+        "supports": [],
+        "attacks": []
+      },
+      {
+        "target_id": 10,
+        "target_text": "Pain is incomprehensible, alienating, and dehumanizing because no one else understands an individual's pain, so it is fundamentally unjust to prioritize the pain of sacrifice over the pain of other people.",
+        "supports": [],
+        "attacks": []
+      },
+      {
+        "target_id": 21,
+        "target_text": "War and humanitarian intervention can be justified in other ways that are not bounded by sacrifice, so arguing for war on the basis of sacrifice is far worse.",
+        "supports": [],
+        "attacks": []
+      },
+      {
+        "target_id": 23,
+        "target_text": "The counterfactual rejects the belief that a person should sacrifice for other people, because glorifying sacrifice, as in the example of the Filipino priest, undercuts the excess pain and self-exhaustion that people are made to endure while climbing the social ladder.",
+        "supports": [],
+        "attacks": []
+      },
+      {
+        "target_id": 25,
+        "target_text": "Activists are pressured to exhaust themselves and become martyrs for social progress, and this pressure is fundamentally immoral because activists are made to exhaust themselves in ways that most people would not.",
+        "supports": [],
+        "attacks": []
+      },
+      {
+        "target_id": 27,
+        "target_text": "We prefer life as a fundamental good and death as bad, but sacrifice distorts this metric into a shortcut and a harder path for people to attain the good of life.",
+        "supports": [],
+        "attacks": []
+      }
+    ],
+    "step6_unvisited_premises": {
+      "unvisited_ids": [
+        5,
+        19
+      ],
+      "attachments": [
+        {
+          "component_id": 5,
+          "target_id": 29,
+          "relation": "support"
+        },
+        {
+          "component_id": 19,
+          "target_id": 12,
+          "relation": "support"
+        }
+      ],
+      "merges": []
+    },
+    "step7_linked_convergent": [
+      {
+        "conclusion_id": 29,
+        "premise_ids": [
+          5,
+          9,
+          12
+        ],
+        "type": "linked",
+        "justification": "These premises jointly support the conclusion: premise 9 establishes that sacrifice has been weaponized historically, premise 12 explains how this skews moral consideration (first way), and premise 5 states the resulting corruption of moral perception and preference for a world without such hijacking. Removing any one weakens the overall argument because they together form a cumulative case that sacrifice has been manipulated and skews moral decision-making, which is the stated reason for opening government."
+      },
+      {
+        "conclusion_id": 9,
+        "premise_ids": [
+          1
+        ],
+        "type": "convergent",
+        "justification": "Premise 1 independently supports the conclusion by asserting that framing death for one's country as the ultimate sacrifice is an exercise of power and that opposing framings are deceptive, which directly illustrates the weaponization/manipulation of sacrifice."
+      },
+      {
+        "conclusion_id": 9,
+        "premise_ids": [
+          14
+        ],
+        "type": "convergent",
+        "justification": "Premise 14 independently supports the conclusion by describing how powerful nations used conscription and propaganda, with sacrifice skewing moral consideration, to justify wars despite atrocities."
+      },
+      {
+        "conclusion_id": 9,
+        "premise_ids": [
+          16
+        ],
+        "type": "convergent",
+        "justification": "Premise 16 independently supports the conclusion by giving examples (Mother Teresa, child labor, mothers' sacrifices) of patriarchal and internal power structures coercing non-consensual sacrifice."
+      },
+      {
+        "conclusion_id": 9,
+        "premise_ids": [
+          17
+        ],
+        "type": "convergent",
+        "justification": "Premise 17 independently supports the conclusion by explaining how sacrifice emphasizes voluntary death while obscuring subjugation, illustrated by Christian martyr narratives justifying colonialism."
+      },
+      {
+        "conclusion_id": 1,
+        "premise_ids": [
+          3
+        ],
+        "type": "convergent",
+        "justification": "Premise 3 independently supports the conclusion by arguing that sacrifice is manipulative because it is impossible to argue against, given life's finality. This directly reinforces the idea that calling death for one's country the ultimate sacrifice is an assertion of power, without needing other premises."
+      },
+      {
+        "conclusion_id": 1,
+        "premise_ids": [
+          7
+        ],
+        "type": "convergent",
+        "justification": "Premise 7 independently supports the conclusion by explaining that life is the only thing people have, making loss of life an automatic moral metric used to justify actions. This directly supports the claim that framing sacrifice as dying for others is manipulative and an assertion of power."
+      },
+      {
+        "conclusion_id": 1,
+        "premise_ids": [
+          10
+        ],
+        "type": "convergent",
+        "justification": "Premise 10 independently supports the conclusion by arguing that pain is incomprehensible and dehumanizing, making it unjust to prioritize the pain of sacrifice over others' pain. This reinforces the idea that the opposition's framing is a lie and an assertion of power."
+      },
+      {
+        "conclusion_id": 1,
+        "premise_ids": [
+          21
+        ],
+        "type": "convergent",
+        "justification": "Premise 21 independently supports the conclusion by stating that war can be justified in other ways, so arguing for war on the basis of sacrifice is worse. This directly attacks the opposition's framing of sacrifice as dying for others, supporting the conclusion."
+      },
+      {
+        "conclusion_id": 1,
+        "premise_ids": [
+          23
+        ],
+        "type": "convergent",
+        "justification": "Premise 23 independently supports the conclusion by rejecting the belief that a person should sacrifice for others, citing the Filipino priest example to show how glorifying sacrifice undercuts the excess pain endured. This directly supports the claim that the opposition is lying when framing sacrifice as dying for others."
+      },
+      {
+        "conclusion_id": 1,
+        "premise_ids": [
+          25
+        ],
+        "type": "convergent",
+        "justification": "Premise 25 independently supports the conclusion by arguing that activists are pressured to exhaust themselves as martyrs, which is fundamentally immoral. This reinforces the idea that calling death for one's country the ultimate sacrifice is an assertion of power and that the opposition's framing is a lie."
+      },
+      {
+        "conclusion_id": 1,
+        "premise_ids": [
+          27
+        ],
+        "type": "convergent",
+        "justification": "Premise 27 independently supports the conclusion by explaining that sacrifice distorts the metric of life as a fundamental good into a shortcut and harder path. This directly supports the claim that the opposition's framing of sacrifice is manipulative and an assertion of power."
+      },
+      {
+        "conclusion_id": 12,
+        "premise_ids": [
+          19
+        ],
+        "type": "convergent",
+        "justification": "Only one premise is provided, so it cannot be linked with another premise. On its own, premise 19 offers an independent reason supporting the conclusion that weaponized sacrifice is bound to structures of power and privilege: it explains how sacrifice makes certain deaths more visible and usable as evidence by states while others are systematically buried, illustrating the power/privilege dynamic. Since there are no additional premises to jointly justify the conclusion, this is classified as convergent."
+      }
+    ],
+    "step8_implicit_premises": [
+      {
+        "text": "If a moral concept has been manipulated and weaponized throughout human history in a manner that skews moral decision-making, then we should adopt the position of opening government.",
+        "role": "implicit_premise",
+        "justification": "The conclusion moves from descriptive claims about sacrifice's historical manipulation to a normative advocacy for 'opening government.' Nothing in the stated premises explicitly links the diagnosis of sacrifice's weaponization to the policy/position of opening government, so this bridging premise is required for the inference to be valid."
+      },
+      {
+        "text": "Skewing moral decision-making is a harm that ought to be opposed or corrected.",
+        "role": "implicit_premise",
+        "justification": "The premises establish that sacrifice skews moral decision-making, but the normative conclusion that we should therefore argue for opening government requires the unstated evaluative assumption that such skewing is bad and warrants correction."
+      }
+    ],
+    "step9_rebuttal_undercut": [],
+    "step10_argumentative_graph": {
+      "nodes": [
+        {
+          "id": 1,
+          "text": "Calling death for one's country the ultimate sacrifice is an assertion of power, and the opposition is lying when the opposition frames sacrifice as people dying for other people.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 3,
+          "text": "Sacrifice is manipulative because sacrifice is impossible to argue against, given that life is all-depleting and finalizing.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 5,
+          "text": "The discourse of sacrifice has corrupted people's ability to see evil, and we prefer a world where the finalizing nature of sacrifice does not hijack the moral value of actions.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 7,
+          "text": "Life is the only thing people have, so the loss of life becomes an automatic moral metric; therefore martyrdom, motherhood, and soldiers' voluntary self-sacrifice are used to justify the actions of martyrs, mothers, and soldiers.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 9,
+          "text": "The moral worth of sacrifice has played out throughout human history, and we argue that sacrifice has been weaponized in a fundamentally manipulative manner that allowed states to commit injustice and atrocity across the world.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 10,
+          "text": "Pain is incomprehensible, alienating, and dehumanizing because no one else understands an individual's pain, so it is fundamentally unjust to prioritize the pain of sacrifice over the pain of other people.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 12,
+          "text": "The emphasis on sacrifice has skewed moral consideration for the pain of others in three ways, and the first way is that weaponized sacrifice is bound to structures of power and privilege.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 14,
+          "text": "Powerful nations conscripted soldiers and used propaganda to justify wars despite atrocities, because sacrifice skewed moral consideration toward dying soldiers and away from the reasons the war was justified.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 16,
+          "text": "Mother Teresa giving up her life in Calcutta, child labor being tolerated, and mothers being asked to sacrifice more and give up more of their time are ways in which the patriarchy and internal power structures continuously coerce individuals to give up more in ways to which those individuals do not consent.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 17,
+          "text": "Sacrifice emphasizes voluntary death while obscuring subjugation, as when the us-versus-them narrative of Christian martyrs justified colonialism on the basis that lives were being sacrificed.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 19,
+          "text": "Sacrifice is the fastest and most visceral way to see the pain of others, which makes certain deaths more important and more usable as evidence by states, while other burial sites are systematically buried.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 21,
+          "text": "War and humanitarian intervention can be justified in other ways that are not bounded by sacrifice, so arguing for war on the basis of sacrifice is far worse.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 23,
+          "text": "The counterfactual rejects the belief that a person should sacrifice for other people, because glorifying sacrifice, as in the example of the Filipino priest, undercuts the excess pain and self-exhaustion that people are made to endure while climbing the social ladder.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 25,
+          "text": "Activists are pressured to exhaust themselves and become martyrs for social progress, and this pressure is fundamentally immoral because activists are made to exhaust themselves in ways that most people would not.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 27,
+          "text": "We prefer life as a fundamental good and death as bad, but sacrifice distorts this metric into a shortcut and a harder path for people to attain the good of life.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 29,
+          "text": "Because sacrifice has been manipulated and weaponized throughout human history in a manner that skews moral decision-making, we argue for opening government.",
+          "type": "conclusion",
+          "explicit": true
+        },
+        {
+          "id": 30,
+          "text": "If a moral concept has been manipulated and weaponized throughout human history in a manner that skews moral decision-making, then we should adopt the position of opening government.",
+          "type": "implicit_premise",
+          "explicit": false
+        },
+        {
+          "id": 31,
+          "text": "Skewing moral decision-making is a harm that ought to be opposed or corrected.",
+          "type": "implicit_premise",
+          "explicit": false
+        }
+      ],
+      "edges": [
+        {
+          "from": 9,
+          "to": 29,
+          "relation": "support"
+        },
+        {
+          "from": 12,
+          "to": 29,
+          "relation": "support"
+        },
+        {
+          "from": 1,
+          "to": 9,
+          "relation": "support"
+        },
+        {
+          "from": 14,
+          "to": 9,
+          "relation": "support"
+        },
+        {
+          "from": 16,
+          "to": 9,
+          "relation": "support"
+        },
+        {
+          "from": 17,
+          "to": 9,
+          "relation": "support"
+        },
+        {
+          "from": 3,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 7,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 10,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 21,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 23,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 25,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 27,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 5,
+          "to": 29,
+          "relation": "support"
+        },
+        {
+          "from": 19,
+          "to": 12,
+          "relation": "support"
+        },
+        {
+          "from": 30,
+          "to": 29,
+          "relation": "support"
+        },
+        {
+          "from": 31,
+          "to": 29,
+          "relation": "support"
+        }
+      ]
+    },
+    "step11_transitive_reduction": {
+      "reduced_edges": [
+        {
+          "from": 9,
+          "to": 29,
+          "relation": "support"
+        },
+        {
+          "from": 12,
+          "to": 29,
+          "relation": "support"
+        },
+        {
+          "from": 1,
+          "to": 9,
+          "relation": "support"
+        },
+        {
+          "from": 14,
+          "to": 9,
+          "relation": "support"
+        },
+        {
+          "from": 16,
+          "to": 9,
+          "relation": "support"
+        },
+        {
+          "from": 17,
+          "to": 9,
+          "relation": "support"
+        },
+        {
+          "from": 3,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 7,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 10,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 21,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 23,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 25,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 27,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 5,
+          "to": 29,
+          "relation": "support"
+        },
+        {
+          "from": 19,
+          "to": 12,
+          "relation": "support"
+        },
+        {
+          "from": 30,
+          "to": 29,
+          "relation": "support"
+        },
+        {
+          "from": 31,
+          "to": 29,
+          "relation": "support"
+        }
+      ],
+      "removed_edges": []
+    },
+    "step12_diagram_description": {
+      "diagram_nodes": [
+        {
+          "id": 1,
+          "label": "Calling death for one's country the ultimate sacrifice is an assertion of power, and the opposition is lying when the opposition frames sacrifice as people dying for other people.",
+          "color": "black"
+        },
+        {
+          "id": 3,
+          "label": "Sacrifice is manipulative because sacrifice is impossible to argue against, given that life is all-depleting and finalizing.",
+          "color": "black"
+        },
+        {
+          "id": 5,
+          "label": "The discourse of sacrifice has corrupted people's ability to see evil, and we prefer a world where the finalizing nature of sacrifice does not hijack the moral value of actions.",
+          "color": "black"
+        },
+        {
+          "id": 7,
+          "label": "Life is the only thing people have, so the loss of life becomes an automatic moral metric; therefore martyrdom, motherhood, and soldiers' voluntary self-sacrifice are used to justify the actions of martyrs, mothers, and soldiers.",
+          "color": "black"
+        },
+        {
+          "id": 9,
+          "label": "The moral worth of sacrifice has played out throughout human history, and we argue that sacrifice has been weaponized in a fundamentally manipulative manner that allowed states to commit injustice and atrocity across the world.",
+          "color": "black"
+        },
+        {
+          "id": 10,
+          "label": "Pain is incomprehensible, alienating, and dehumanizing because no one else understands an individual's pain, so it is fundamentally unjust to prioritize the pain of sacrifice over the pain of other people.",
+          "color": "black"
+        },
+        {
+          "id": 12,
+          "label": "The emphasis on sacrifice has skewed moral consideration for the pain of others in three ways, and the first way is that weaponized sacrifice is bound to structures of power and privilege.",
+          "color": "black"
+        },
+        {
+          "id": 14,
+          "label": "Powerful nations conscripted soldiers and used propaganda to justify wars despite atrocities, because sacrifice skewed moral consideration toward dying soldiers and away from the reasons the war was justified.",
+          "color": "black"
+        },
+        {
+          "id": 16,
+          "label": "Mother Teresa giving up her life in Calcutta, child labor being tolerated, and mothers being asked to sacrifice more and give up more of their time are ways in which the patriarchy and internal power structures continuously coerce individuals to give up more in ways to which those individuals do not consent.",
+          "color": "black"
+        },
+        {
+          "id": 17,
+          "label": "Sacrifice emphasizes voluntary death while obscuring subjugation, as when the us-versus-them narrative of Christian martyrs justified colonialism on the basis that lives were being sacrificed.",
+          "color": "black"
+        },
+        {
+          "id": 19,
+          "label": "Sacrifice is the fastest and most visceral way to see the pain of others, which makes certain deaths more important and more usable as evidence by states, while other burial sites are systematically buried.",
+          "color": "black"
+        },
+        {
+          "id": 21,
+          "label": "War and humanitarian intervention can be justified in other ways that are not bounded by sacrifice, so arguing for war on the basis of sacrifice is far worse.",
+          "color": "black"
+        },
+        {
+          "id": 23,
+          "label": "The counterfactual rejects the belief that a person should sacrifice for other people, because glorifying sacrifice, as in the example of the Filipino priest, undercuts the excess pain and self-exhaustion that people are made to endure while climbing the social ladder.",
+          "color": "black"
+        },
+        {
+          "id": 25,
+          "label": "Activists are pressured to exhaust themselves and become martyrs for social progress, and this pressure is fundamentally immoral because activists are made to exhaust themselves in ways that most people would not.",
+          "color": "black"
+        },
+        {
+          "id": 27,
+          "label": "We prefer life as a fundamental good and death as bad, but sacrifice distorts this metric into a shortcut and a harder path for people to attain the good of life.",
+          "color": "black"
+        },
+        {
+          "id": 29,
+          "label": "Because sacrifice has been manipulated and weaponized throughout human history in a manner that skews moral decision-making, we argue for opening government.",
+          "color": "blue"
+        },
+        {
+          "id": 30,
+          "label": "If a moral concept has been manipulated and weaponized throughout human history in a manner that skews moral decision-making, then we should adopt the position of opening government.",
+          "color": "gray"
+        },
+        {
+          "id": 31,
+          "label": "Skewing moral decision-making is a harm that ought to be opposed or corrected.",
+          "color": "gray"
+        }
+      ],
+      "diagram_edges": [
+        {
+          "from": 9,
+          "to": 29,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 12,
+          "to": 29,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 1,
+          "to": 9,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 14,
+          "to": 9,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 16,
+          "to": 9,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 17,
+          "to": 9,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 3,
+          "to": 1,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 7,
+          "to": 1,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 10,
+          "to": 1,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 21,
+          "to": 1,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 23,
+          "to": 1,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 25,
+          "to": 1,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 27,
+          "to": 1,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 5,
+          "to": 29,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 19,
+          "to": 12,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 30,
+          "to": 29,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 31,
+          "to": 29,
+          "color": "black",
+          "style": "solid"
+        }
+      ],
+      "legend": {
+        "black_node": "explicit premise",
+        "gray_node": "implicit premise",
+        "blue_node": "main conclusion",
+        "black_edge": "support",
+        "red_edge": "attack"
+      }
+    },
+    "roles": {
+      "position": {
+        "id": 29,
+        "text": "Because sacrifice has been manipulated and weaponized throughout human history in a manner that skews moral decision-making, we argue for opening government."
+      },
+      "claims": [
+        {
+          "id": 1,
+          "text": "Calling death for one's country the ultimate sacrifice is an assertion of power, and the opposition is lying when the opposition frames sacrifice as people dying for other people.",
+          "claim_line": "牺牲话语是权力工具",
+          "gap_note": ""
+        },
+        {
+          "id": 5,
+          "text": "The discourse of sacrifice has corrupted people's ability to see evil, and we prefer a world where the finalizing nature of sacrifice does not hijack the moral value of actions.",
+          "claim_line": "牺牲话语遮蔽恶",
+          "gap_note": ""
+        },
+        {
+          "id": 9,
+          "text": "The moral worth of sacrifice has played out throughout human history, and we argue that sacrifice has been weaponized in a fundamentally manipulative manner that allowed states to commit injustice and atrocity across the world.",
+          "claim_line": "牺牲被国家武器化",
+          "gap_note": ""
+        },
+        {
+          "id": 12,
+          "text": "The emphasis on sacrifice has skewed moral consideration for the pain of others in three ways, and the first way is that weaponized sacrifice is bound to structures of power and privilege.",
+          "claim_line": "牺牲绑定权力结构",
+          "gap_note": ""
+        },
+        {
+          "id": 23,
+          "text": "The counterfactual rejects the belief that a person should sacrifice for other people, because glorifying sacrifice, as in the example of the Filipino priest, undercuts the excess pain and self-exhaustion that people are made to endure while climbing the social ladder.",
+          "claim_line": "牺牲美化自我耗尽",
+          "gap_note": ""
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": 3,
+          "text": "Sacrifice is manipulative because sacrifice is impossible to argue against, given that life is all-depleting and finalizing.",
+          "claim_line": "牺牲话语是权力工具"
+        },
+        {
+          "id": 7,
+          "text": "Life is the only thing people have, so the loss of life becomes an automatic moral metric; therefore martyrdom, motherhood, and soldiers' voluntary self-sacrifice are used to justify the actions of martyrs, mothers, and soldiers.",
+          "claim_line": "牺牲话语是权力工具"
+        },
+        {
+          "id": 10,
+          "text": "Pain is incomprehensible, alienating, and dehumanizing because no one else understands an individual's pain, so it is fundamentally unjust to prioritize the pain of sacrifice over the pain of other people.",
+          "claim_line": "牺牲话语是权力工具"
+        },
+        {
+          "id": 21,
+          "text": "War and humanitarian intervention can be justified in other ways that are not bounded by sacrifice, so arguing for war on the basis of sacrifice is far worse.",
+          "claim_line": "牺牲话语是权力工具"
+        },
+        {
+          "id": 27,
+          "text": "We prefer life as a fundamental good and death as bad, but sacrifice distorts this metric into a shortcut and a harder path for people to attain the good of life.",
+          "claim_line": "牺牲美化自我耗尽"
+        }
+      ],
+      "impacts": [
+        {
+          "id": 14,
+          "text": "Powerful nations conscripted soldiers and used propaganda to justify wars despite atrocities, because sacrifice skewed moral consideration toward dying soldiers and away from the reasons the war was justified.",
+          "claim_line": "牺牲被国家武器化",
+          "stakeholder": "被侵略国家的平民与士兵",
+          "evidence_from_original": "even if they were conducting massive human atrocities across the world or collateral damage that was incalculable, it was the soldiers that we looked at for moral consideration"
+        },
+        {
+          "id": 16,
+          "text": "Mother Teresa giving up her life in Calcutta, child labor being tolerated, and mothers being asked to sacrifice more and give up more of their time are ways in which the patriarchy and internal power structures continuously coerce individuals to give up more in ways to which those individuals do not consent.",
+          "claim_line": "牺牲被国家武器化",
+          "stakeholder": "被父权与权力结构胁迫牺牲的妇女和儿童",
+          "evidence_from_original": "mothers are asked to sacrifice more and give up more of their time, these are ways in which the patriarchy, internal power structures continuously coerced individuals in people to continuously give up in ways in which they do not consent"
+        },
+        {
+          "id": 17,
+          "text": "Sacrifice emphasizes voluntary death while obscuring subjugation, as when the us-versus-them narrative of Christian martyrs justified colonialism on the basis that lives were being sacrificed.",
+          "claim_line": "牺牲被国家武器化",
+          "stakeholder": "被殖民的有色人种",
+          "evidence_from_original": "Christian martyrs when they entered into the Philippines, when they argued that it is so easy for us to fight against individuals of color, individuals who were savages"
+        },
+        {
+          "id": 19,
+          "text": "Sacrifice is the fastest and most visceral way to see the pain of others, which makes certain deaths more important and more usable as evidence by states, while other burial sites are systematically buried.",
+          "claim_line": "牺牲绑定权力结构",
+          "stakeholder": "暴行中未被看见的受害者",
+          "evidence_from_original": "When all the evidence of other burial sites get systematically buried as a consequence of those atrocities, but it is only those coffins, only those particular sacrifices that are shown more and more over others"
+        },
+        {
+          "id": 25,
+          "text": "Activists are pressured to exhaust themselves and become martyrs for social progress, and this pressure is fundamentally immoral because activists are made to exhaust themselves in ways that most people would not.",
+          "claim_line": "牺牲美化自我耗尽",
+          "stakeholder": "社会正义运动中的行动者",
+          "evidence_from_original": "when people are social justice warriors or people who are from social justice movements across the world, they are made to be pressured to repeat their time, effort and ask for the exhaustion of their life"
+        }
+      ],
+      "chains": [
+        {
+          "claim_line": "牺牲话语是权力工具",
+          "path": [
+            1,
+            3,
+            7,
+            10,
+            21
+          ],
+          "complete": false
+        },
+        {
+          "claim_line": "牺牲被国家武器化",
+          "path": [
+            9,
+            14,
+            16,
+            17
+          ],
+          "complete": true
+        },
+        {
+          "claim_line": "牺牲绑定权力结构",
+          "path": [
+            12,
+            19
+          ],
+          "complete": true
+        },
+        {
+          "claim_line": "牺牲美化自我耗尽",
+          "path": [
+            23,
+            25,
+            27
+          ],
+          "complete": true
+        },
+        {
+          "claim_line": "牺牲话语遮蔽恶",
+          "path": [
+            5
+          ],
+          "complete": false
+        }
+      ],
+      "gaps": [
+        "「牺牲话语是权力工具」链缺 impact：组件 1、3、7、10、21 均为前提/机制，未落到明确群体受益或受损；原文中该链的损害表述停留在「corrupted our ability to see evil」层面，未指定 stakeholder。",
+        "「牺牲话语遮蔽恶」是光杆 claim：组件 5 既无 mechanism 支撑也无 impact，保留为 claim。",
+        "组件 9 与 12 均直接支持主结论 29，但 9 同时是「牺牲被国家武器化」链的起点 claim，12 是「牺牲绑定权力结构」链的起点 claim。",
+        "组件 14、16、17 在 Step5 中被标为支持 9，但原文中它们各自包含明确的群体受损描述，故同时列为 impact。",
+        "组件 19 在 Step5 中支持 12，原文明确提到「other burial sites get systematically buried」，故列为 impact。",
+        "组件 25 在 Step5 中支持 1，但原文明确提到社会正义运动者被压迫耗尽，故列为 impact。",
+        "隐式前提 30、31 支持主结论 29，未单独成链。"
+      ]
+    }
+  },
+  "items": [],
+  "degraded": false,
+  "meta": {
+    "pipeline": "am12-v1",
+    "model": "deepseek-chat",
+    "prompt_version": "46db922c",
+    "steps_ok": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "steps_failed": [],
+    "errors": {},
+    "llm_calls": 28,
+    "elapsed_sec": 71.32,
+    "cache_hit": false,
+    "prompt_source": "/home/lulu444/LuBP/argument-mining-pipeline/argument_mining.py",
+    "duplicate_unmerged": [],
+    "asr_corrections": [
+      {
+        "from": "\\bour Cuban history\\b",
+        "to": "our human history",
+        "count": 1,
+        "note": "ASR 把 human 听成 Cuban"
+      }
+    ],
+    "raw_text_sha256": "b34fe2a29b4a"
+  }
+}

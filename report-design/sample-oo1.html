@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BP 辩论发言分析报告 · OO1</title>
+<style>
+  :root{
+    --ink:#1d2530; --muted:#66707c; --faint:#8b929c;
+    --paper:#fbf9f4; --card:#ffffff; --line:#dcd6ca; --line-soft:#ece7dd;
+    --blue:#2f5d8a; --blue-soft:#eaf0f6;
+    --green:#2f7d6d; --green-soft:#e9f3f0;
+    --amber:#a86a1f; --amber-soft:#faf1e2;
+    --red:#a34545; --red-soft:#f8ecec;
+    --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#e8e4db;color:var(--ink);font:12.4px/1.58 var(--sans);
+       -webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet{
+    width:210mm;min-height:297mm;padding:12mm 13mm 10mm;margin:0 auto 18px;background:var(--paper);
+    box-shadow:0 3px 22px rgba(20,25,35,.10);position:relative;
+  }
+  .sheet:last-child{page-break-after:auto}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:700;line-height:1.32;margin:0}
+  h1{font-size:25px;letter-spacing:.4px}
+  h2{font-size:17px}
+  h3{font-size:13px;margin:10px 0 4px}
+  h4{font-size:12px;margin:8px 0 2px}
+  p{margin:5px 0}
+  .muted{color:var(--muted)}
+  .faint{color:var(--faint)}
+  .small{font-size:11.5px;line-height:1.6}
+  .tiny{font-size:10.5px;line-height:1.55}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+  .brand{font-size:9.5px;letter-spacing:2px;color:var(--blue);font-weight:700;text-transform:uppercase}
+  .badge{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:999px;
+         padding:3px 9px;font-size:10px;color:var(--muted);white-space:nowrap}
+  .badge.warn{border-color:#e4cfae;background:#fdf6ea;color:#8a5a1a}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 14px;margin:14px 0 8px;
+        padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:3px}
+  .meta div{font-size:10.5px;color:var(--muted)}
+  .meta b{display:block;color:var(--ink);font-size:11.5px;font-weight:600;margin-top:1px}
+  .note{background:var(--blue-soft);border-left:3px solid var(--blue);padding:7px 11px;margin:9px 0;border-radius:0 3px 3px 0}
+  .note.gray{background:#f0f1f3;border-color:#8b929c}
+  .note.amber{background:var(--amber-soft);border-color:var(--amber)}
+  .note.green{background:var(--green-soft);border-color:var(--green)}
+  .sec-head{display:flex;align-items:baseline;gap:9px;border-bottom:1.6px solid var(--ink);padding-bottom:5px;margin-bottom:7px}
+  .sec-no{font-family:var(--serif);font-size:11px;color:var(--blue);letter-spacing:1px}
+  .sec-sub{color:var(--muted);font-size:10.5px;margin-top:2px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:7px 9px}
+  .card h4{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .metric{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:7px 9px}
+  .metric b{display:block;font-family:var(--serif);font-size:20px;line-height:1.15}
+  .metric span{font-size:10px;color:var(--muted)}
+  .metric em{font-style:normal;font-size:9.5px;color:var(--faint);display:block;margin-top:1px}
+  table{width:100%;border-collapse:collapse;margin:5px 0;font-size:10.4px;background:var(--card)}
+  th,td{text-align:left;vertical-align:top;padding:3.5px 5px;border-bottom:1px solid var(--line-soft)}
+  th{font-size:9.5px;color:var(--muted);font-weight:600;background:#f5f1e8;border-bottom:1px solid var(--line)}
+  tr:last-child td{border-bottom:none}
+  td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .nowrap{white-space:nowrap}
+  blockquote.q{margin:4px 0;padding:4px 8px;border-left:2px solid var(--line);background:#fff;
+               font-size:10.5px;line-height:1.5;color:#39424e}
+  blockquote.q .src{display:block;margin-top:1px;font-size:9.5px;color:var(--faint);font-style:normal}
+  .chain{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:5px 0}
+  .node{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);
+        border-radius:2px;padding:2px 5px;font-size:10.5px;line-height:1.35}
+  .node i{font-style:normal;font-weight:700;font-size:9px;width:14px;height:14px;display:inline-flex;
+          align-items:center;justify-content:center;border-radius:2px;color:#fff}
+  .node.C i{background:#4a76a8}.node.R i{background:#3f8b7c}.node.E i{background:#b98a3d}.node.I i{background:#b25858}
+  .arrow{color:#9aa3ad;font-size:11px}
+  .bar{display:flex;height:12px;border-radius:2px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .bar span{display:block;height:100%}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;font-size:9.5px;color:var(--muted);margin-top:3px}
+  .legend i{display:inline-block;width:7px;height:7px;border-radius:1px;margin-right:3px}
+  .page-foot{position:absolute;left:13mm;right:13mm;bottom:6mm;display:flex;justify-content:space-between;
+             color:var(--faint);font-size:9px;border-top:1px solid var(--line-soft);padding-top:3px}
+  .figure{margin:6px 0 0}
+  .figure img{width:100%;display:block;border:1px solid var(--line);background:#fff}
+  .figcap{font-size:10px;color:var(--muted);line-height:1.55;margin-top:5px}
+  .k{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:2px;padding:0 4px;
+     font-size:9.5px;color:var(--muted);margin-right:3px}
+  .avoid{break-inside:avoid}
+  @media screen and (max-width:820px){
+    .sheet{width:auto;min-height:0;margin:0 0 14px;padding:22px 18px 40px}
+    .meta{grid-template-columns:1fr 1fr}
+    .grid2,.grid3{grid-template-columns:1fr}
+    .top{flex-direction:column;gap:8px}
+    .top>div:last-child{text-align:left}
+    h1{font-size:21px}
+  }
+  @media print{
+    @page{size:A4;margin:0}
+    body{background:#fff}
+    .sheet{width:auto;min-height:0;height:297mm;margin:0;padding:12mm 13mm 10mm;box-shadow:none;
+           page-break-after:always;overflow:hidden}
+    .sheet:last-child{page-break-after:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<section class="sheet">
+  <div class="top">
+    <div>
+      <div class="brand">BP Speech Analysis · 量化 · 中立 · 可复核</div>
+      <h1>BP 辩论发言分析报告</h1>
+      <div class="muted small" style="margin-top:3px">单席 · 语料定位 · 无评分</div>
+    </div>
+    <div style="text-align:right">
+      <span class="badge warn">不评分 · 不排名 · 不替代裁判</span><br>
+      <span class="badge" style="margin-top:4px">数据 + 原句 + 可尝试的调整</span>
+    </div>
+  </div>
+
+  <div class="meta">
+    <div>学生<b>示例学生（匿名）</b></div>
+    <div>席位<b>OO1 · 反对党领袖</b></div>
+    <div>发言类型<b>立论（Leader of Opposition）</b></div>
+    <div>场次<b>2026-11-18 · 课堂</b></div>
+    <div style="grid-column:span 2">辩题<b>The house would reform Gaokao</b></div>
+    <div>时长 / 词数<b>7:00 / 1,075 words</b></div>
+    <div>转写<b>Whisper base；人工复核 5 处 ASR</b></div>
+    <div>分析版本<b>am12-v1 · labels-v1 · 31 节点</b></div>
+    <div>报告版本<b>v2 · 2026-11-25</b></div>
+  </div>
+
+  <div class="note small">
+    <b>这份报告只做三件事：</b>① 把可量化的指标列出来；② 把每个判断定位到节点编号或原句；③ 给出可尝试的调整。它<b>不评分、不排名、不判断胜负</b>，也不评价发音或口音；是否采纳这些调整，由学生和教师决定。
+  </div>
+
+  <div class="sec-head" style="margin-top:12px"><div class="sec-no">00</div><div><h2>数据摘要</h2><div class="sec-sub">先看四行；细节在后面的模块。</div></div></div>
+
+  <div class="grid2">
+    <div class="card small">
+      <b>论证图</b><br>
+      31 节点 / 29 边 / 最长链 7 层；C12 · R12 · E2 · I5；主结论 #29 有 6 条入边。
+    </div>
+    <div class="card small">
+      <b>链</b><br>
+      17 条；6 条到达主结论或 impact；11 条停在 burden / 元话语（#6/#7/#8）。
+    </div>
+    <div class="card small">
+      <b>语言</b><br>
+      1,075 词；TTR 0.287；MTLD 49.2；人工标注语法/用法 7 处；ASR 5 处已剔除。
+    </div>
+    <div class="card small">
+      <b>交锋</b><br>
+      对 OG1 的可识别回应 4 次；明确引用 0 次；OG1 4 个主 claim 中 3 个有回应。
+    </div>
+  </div>
+
+  <h3 style="margin-top:13px">五个模块 · 数据总表</h3>
+  <table>
+    <thead><tr><th style="width:92px">模块</th><th>本场关键数据</th><th style="width:150px">语料定位</th></tr></thead>
+    <tbody>
+      <tr><td><b>语言能力</b></td><td>TTR 0.287 / MTLD 49.2 / 平均句长 27.6 / 语法标注 7 / ASR 5</td><td>第 2 页；原句见该页</td></tr>
+      <tr><td><b>论点构建</b></td><td>31 节点 / 29 边 / 深度 7 / 17 链 6 完整 / impact 5 / evidence 2</td><td>图 1；#13 #19 #24 #29</td></tr>
+      <tr><td><b>辩题理解</b></td><td>核心词 9/9 / 定义动作 0 / burden 3 / 结论-动议桥接 1</td><td>#5–#8；#29–#30</td></tr>
+      <tr><td><b>辩论反应</b></td><td>回应 4 / 明确引用 0 / clash 2 / weigh 1 / 覆盖 3 of 4</td><td>#3 #16 #19 #23 #28 #30</td></tr>
+      <tr><td><b>职责 fulfillment</b></td><td>6 项检查：4 出现 / 2 部分 / 1 未采集</td><td>第 5 页；#5–#8</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note gray small" style="margin-top:10px">
+    <b>口径：</b>“回应”按可识别的语义对应计数，分“明确引用”和“隐含回应”；“链条完整”指从 claim 能走到主结论或 impact；“语法/用法”为人工标注，已剔除 ASR 与口语重复。完整定义见第 6 页。
+  </div>
+
+  <div class="note green small" style="margin-top:8px">
+    <b>读法：</b>第 1 页看数据摘要；第 2 页看语言；图 1 看结构；第 3–4 页看论点、辩题、反应、职责；第 5 页看四个可操作点。<b>CREI</b> = Claim / Reasoning / Evidence / Impact，是训练脚手架，不是 WUDC 官方判准。
+  </div>
+
+  <div class="page-foot"><span>BP 辩论发言分析报告 · OO1</span><span>正文 01 / 05</span></div>
+</section>
+
+<!-- ================= PAGE 2 ================= -->
+<section class="sheet">
+  <div class="sec-head"><div class="sec-no">01</div><div><h2>语言能力</h2><div class="sec-sub">只报告可复算的统计与人工标注；不划分等级。</div></div></div>
+
+  <table>
+    <thead><tr><th style="width:80px">指标</th><th>本场数据</th><th style="width:170px">口径 / 说明</th></tr></thead>
+    <tbody>
+      <tr><td><b>词汇丰富度</b></td><td>TTR <b>0.287</b>；MTLD <b>49.2</b>；≥7 字母词 <b>17.5%</b>；实词密度 <b>49.3%</b></td><td>1,075 词 / 309 词型；TTR 受长度影响，MTLD 作参照</td></tr>
+      <tr><td><b>句法复杂度</b></td><td>平均句长 <b>27.6</b> 词；中位 <b>16</b>；近似从句/句 <b>3.62</b>；从属连词 50、并列 52</td><td>39 个句段；转写缺标点，最长句 255 词，均值仅作参照</td></tr>
+      <tr><td><b>自然度</b></td><td>“going to be” <b>22</b> 次（2.05/100 词）；“for example” <b>20</b>（1.86）；“very” <b>13</b>（1.21）；<span class="nowrap">“I think”</span> <b>6</b>；<span class="nowrap">“right?”</span> <b>7</b>；自我修正 <b>3</b> 处</td><td>按 1,075 词折算；重复不等于错误，但会稀释信息密度</td></tr>
+      <tr><td><b>语法/用法</b></td><td>人工标注 <b>7</b> 处（0.65/100 词）；不含 ASR 与口语重复</td><td>类型：词形/搭配 3、动词/副词 2、一致性 1、平行结构 1</td></tr>
+      <tr><td><b>词汇贴切度</b></td><td>3 类典型问题：词形/搭配、指代、语域</td><td>每类给 1–2 个原句与中性改写</td></tr>
+    </tbody>
+  </table>
+
+  <h3>典型问题 A · 词形与搭配</h3>
+  <table>
+    <thead><tr><th>原句（转写）</th><th style="width:150px">可尝试的写法</th><th style="width:100px">类型</th></tr></thead>
+    <tbody>
+      <tr><td class="small">“why the reform is <b>no necessity</b>”</td><td class="small">why the reform is <b>not necessary</b></td><td class="small">词形</td></tr>
+      <tr><td class="small">“carry out in the <b>matter</b> that they characterize”</td><td class="small">in the <b>manner</b> that they describe</td><td class="small">名词选择</td></tr>
+      <tr><td class="small">“new reform models that government tries to <b>pose on</b> you”</td><td class="small"><b>impose on</b> you</td><td class="small">动词搭配</td></tr>
+      <tr><td class="small">“the first cohort … <b>relive</b> the reform”</td><td class="small"><b>live through</b> the reform</td><td class="small">动词选择</td></tr>
+    </tbody>
+  </table>
+
+  <h3>典型问题 B · 指代与语域</h3>
+  <div class="grid2">
+    <div class="card small">
+      <b>指代：their world / our world</b><br>
+      原句：“…the stress for getting high scores is going to be the same <b>in their world</b>.”<br>
+      可尝试：先定义 “their model / our model”，或改成 “under their proposal / under the status quo”。本场这两个词各出现多次，但未定义。
+    </div>
+    <div class="card small">
+      <b>语域：强化词与重复</b><br>
+      原句：“The education reform will be <b>really, really bad</b> for students themselves.”<br>
+      可尝试：“The reform creates additional stress for students.” 把“bad”换成可观察的后果，减少 “very / really” 的密度。
+    </div>
+  </div>
+
+  <h3>语法/用法标注（7 处，节选）</h3>
+  <table>
+    <thead><tr><th>原句</th><th style="width:150px">标注</th><th style="width:150px">可尝试的写法</th></tr></thead>
+    <tbody>
+      <tr><td class="small">“the people … <b>is</b> going to be like lab mice”</td><td class="small">主谓一致</td><td class="small">“the people … <b>are</b> going to be…”</td></tr>
+      <tr><td class="small">“start over again and <b>preparing</b> for a new set of rules”</td><td class="small">平行结构</td><td class="small">“start over again and <b>prepare</b>…”</td></tr>
+      <tr><td class="small">“which actually is <b>principally</b> wrong”</td><td class="small">副词选择</td><td class="small">“<b>fundamentally</b> wrong”</td></tr>
+    </tbody>
+  </table>
+
+  <h3>可尝试的练习（3 分钟录音）</h3>
+  <div class="grid3">
+    <div class="card small"><b>① 降填充</b><br>把 “going to be / for example / very” 三类各减半：目标 ≤10 / ≤8 / ≤6 次（3 分钟）。</div>
+    <div class="card small"><b>② 例子前后加机制</b><br>举例前一句 “The mechanism is…”，举例后一句 “which means…”，减少 “for example” 单独出现。</div>
+    <div class="card small"><b>③ 改写 7 句</b><br>把本页 7 处标注逐句改写，保持原意；下次录音检查同类结构是否减少。</div>
+  </div>
+
+  <div class="page-foot"><span>语言能力 · 数据与语料</span><span>正文 02 / 05</span></div>
+</section>
+
+<!-- ================= PAGE 3: GRAPH ================= -->
+<section class="sheet">
+  <div class="sec-head"><div class="sec-no">图 1</div><div><h2>B 版论证推进图</h2><div class="sec-sub">31 节点 / 29 边 / 6 条论点线 + 开场；纵向 = 发言顺序，横向 = 单条线内部的推理展开。</div></div></div>
+
+  <figure class="figure">
+    <img src="assets/oo1-graph.svg" alt="OO1 B 版论证推进图">
+    <figcaption class="figcap">
+      <b>读图：</b>卡片左上角字母 = CREI（C 主张 / R 推理 / E 证据 / I 影响）；箭头指向被支持或被攻击的节点；虚线 = 攻击；灰色 = 旁支或与主结论无连接。路线图条 #5 是“反方须证三项举证责任”，放在它被说出的位置；主结论 #29 在最下方。
+    </figcaption>
+  </figure>
+
+  <div class="grid3" style="margin-top:8px">
+    <div class="metric"><b>C12 · R12</b><span>主张 / 推理</span><em>E2 · I5</em></div>
+    <div class="metric"><b>17 / 6</b><span>链 / 完整链</span><em>11 条停在 burden</em></div>
+    <div class="metric"><b>5 / 31</b><span>impact 节点</span><em>8 条边进入 #29</em></div>
+  </div>
+
+  <div class="note amber small" style="margin-top:8px">
+    <b>一个容易误读的点：</b>#24 是 impact（“最缺资源学生被排除高考”），但图上它接到 #21 → #8（burden），所以链条显示为“断”。这是<b>结构连接</b>问题，不是内容缺失；第 4 页会给出两种接法。
+  </div>
+
+  <table style="margin-top:8px">
+    <thead><tr><th style="width:110px">泳道</th><th>节点</th><th style="width:52px">占比</th><th style="width:150px">走向</th></tr></thead>
+    <tbody>
+      <tr><td><b>00 开场</b></td><td class="small">#1–#4 动议不平衡 / 政府低负担</td><td class="num">13%</td><td class="small">旁支；#3 攻击 #2</td></tr>
+      <tr><td><b>00b 举证责任</b></td><td class="small">#5 → #6/#7/#8</td><td class="num">7%</td><td class="small">#5 → #29</td></tr>
+      <tr><td><b>01 可行性</b></td><td class="small">#9 → #10 → #11 → #12 → #13 → #6</td><td class="num">12%</td><td class="small">终点是 burden #6</td></tr>
+      <tr><td><b>02 学生压力</b></td><td class="small">#14/#15/#17/#18/#19 → #16 → #29；#31 → #29</td><td class="num">33%</td><td class="small">直接进主结论</td></tr>
+      <tr><td><b>03 不平等</b></td><td class="small">#22/#23/#24/#25 → #21 → #8</td><td class="num">21%</td><td class="small">终点是 burden #8</td></tr>
+      <tr><td><b>04 现状可取</b></td><td class="small">#27 → #26 → #7</td><td class="num">9.5%</td><td class="small">终点是 burden #7</td></tr>
+      <tr><td><b>05 利弊权衡</b></td><td class="small">#28 → #29</td><td class="num">2.4%</td><td class="small">直接进主结论</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-foot"><span>图 1 · B 版论证推进图</span><span>图页</span></div>
+</section>
+
+<!-- ================= PAGE 4 ================= -->
+<section class="sheet">
+  <div class="sec-head"><div class="sec-no">02</div><div><h2>论点构建</h2><div class="sec-sub">DAG 规模、链的闭合、impact/evidence 覆盖、隐前提。</div></div></div>
+
+  <table>
+    <thead><tr><th style="width:100px">指标</th><th>本场数据</th><th style="width:150px">说明</th></tr></thead>
+    <tbody>
+      <tr><td><b>规模</b></td><td>31 节点 / 29 边；深度 <b>7</b>；前提起点 <b>18</b>；主结论 #29 入边 <b>6</b></td><td>节点数受切分粒度影响，不用来排名</td></tr>
+      <tr><td><b>CREI</b></td><td>C <b>12</b> / R <b>12</b> / E <b>2</b> / I <b>5</b></td><td>impact 覆盖 5/31（16.1%）；evidence 2/31（6.5%）</td></tr>
+      <tr><td><b>链</b></td><td>17 条；完整 <b>6</b>（35.3%）；断 <b>11</b></td><td>断点集中在 #6/#7/#8 三个 burden 节点</td></tr>
+      <tr><td><b>隐前提 / 攻击</b></td><td>隐前提 <b>2</b>（#30 / #31）；攻击边 <b>1</b>（#3 → #2）</td><td>#30 是“压力 → 稳定优先”的桥</td></tr>
+    </tbody>
+  </table>
+
+  <h3>案例 A · 一条到达结论的链</h3>
+  <div class="chain">
+    <span class="node I"><i>I</i>#17 试点不公</span>
+    <span class="node I"><i>I</i>#18 下届不公</span>
+    <span class="node I"><i>I</i>#19 首批如实验鼠</span>
+    <span class="arrow">+</span>
+    <span class="node R"><i>R</i>#14 / #15</span>
+    <span class="arrow">→</span>
+    <span class="node C"><i>C</i>#16 对学生不利</span>
+    <span class="arrow">→</span>
+    <span class="node C"><i>C</i>#29 稳定优先</span>
+  </div>
+  <blockquote class="q">“Even if the reform is done well and gradually, the first cohort of students that experiences the reform will be like laboratory mice because those students face a lot of uncertainty and confusion.”<span class="src">#19 · impact · 学生压力线</span></blockquote>
+
+  <h3>案例 B · 两条停在 burden 的链</h3>
+  <div class="grid2">
+    <div class="card small">
+      <b>可行性 #13 → #6</b><br>
+      “This means the reform will be a very long process that takes a lot of time, money, manpower, and resources; all of these constitute a high transition cost.”（#13）
+      <p style="margin:4px 0 0">#13 讲的是成本，但终点是 #6“反方须证改革不可行”——一个 burden 节点；成本落在谁身上、多大、多久，没有说。</p>
+    </div>
+    <div class="card small">
+      <b>不平等 #24 → #21 → #8</b><br>
+      “Students with the least resources will be simply excluded from the gaokao system…”（#24）
+      <p style="margin:4px 0 0">#24 已经是 impact，但图上接到 #21 → #8（burden），所以链被标成“断”。内容在，结构没接上。</p>
+    </div>
+  </div>
+
+  <h3>可尝试的调整</h3>
+  <div class="grid2">
+    <div class="card small"><b>① 给 #13 补一句 impact</b><br>按 “谁 / 多少人 / 多严重 / 多快 / 可不可逆” 五个空写一句，再接到 #29 或一个具名群体。</div>
+    <div class="card small"><b>② 把 #24 直接接到 #29</b><br>或加一句桥：“所以改革会让最弱势学生失学，这构成反对改革的独立理由。”</div>
+  </div>
+
+  <div class="sec-head" style="margin-top:12px"><div class="sec-no">03</div><div><h2>辩题理解</h2><div class="sec-sub">动议核心词、定义动作、burden 来源、结论与动议的桥。</div></div></div>
+
+  <table>
+    <thead><tr><th style="width:100px">指标</th><th>本场数据</th><th style="width:150px">说明</th></tr></thead>
+    <tbody>
+      <tr><td><b>核心词覆盖</b></td><td>9/9：reform 17、exam/test 22、student 8、school 6、university 2、government 6、inequality 3、feasibility 2、necessity 1、stability 1</td><td>词都出现，但分布不均：university 2、stability 1</td></tr>
+      <tr><td><b>定义动作</b></td><td><b>0</b> 处：没有说明 “reform” 指哪一类改革；只区分实施方式 trial / full / gradual（#17–#19）</td><td>动议的 “reform” 内容未被界定</td></tr>
+      <tr><td><b>burden 陈述</b></td><td><b>3</b> 项（#6/#7/#8）；<b>0</b> 项引用动议文本</td><td>三项由本方设定；第 5 页检查“宣布 vs 建立”</td></tr>
+      <tr><td><b>结论-动议桥</b></td><td><b>1</b> 个隐前提 #30；主结论 #29 是价值主张（stability first），不是政策主张（不应改革）</td><td>#30 未论证；这是动议理解的关键一步</td></tr>
+      <tr><td><b>stakeholder</b></td><td><b>8</b> 类：学生、学校、政府、大学、培训机构、农村/贫困学生、下一届考生、教师</td><td>覆盖面较广；大学仅 2 次提及</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid2" style="margin-top:6px">
+    <div class="card small">
+      <b>案例 · #30 的桥</b><br>
+      “If students will be more stressed under the reform, then stability should be the most important thing for students and stakeholders.”（#30）
+      <p style="margin:4px 0 0">从“压力”到“稳定优先”需要一步规范判断；这一步没有在原句中说明理由。</p>
+    </div>
+    <div class="card small">
+      <b>可尝试的调整</b><br>
+      ① 开场加一句定义：“By reform I mean X, not Y.”<br>
+      ② 每个 burden 对应动议条款：“The motion asks whether…, so we must prove…”<br>
+      ③ 主结论前加一句政策句：“Therefore we should not adopt this reform.”
+    </div>
+  </div>
+
+  <div class="page-foot"><span>论点构建 · 辩题理解</span><span>正文 03 / 05</span></div>
+</section>
+
+<!-- ================= PAGE 5 ================= -->
+<section class="sheet">
+  <div class="sec-head"><div class="sec-no">04</div><div><h2>辩论反应</h2><div class="sec-sub">对 OG1 的回应次数、类型、覆盖；不做“反应快/慢”的评价。</div></div></div>
+
+  <table>
+    <thead><tr><th style="width:110px">指标</th><th>本场数据</th><th style="width:150px">说明</th></tr></thead>
+    <tbody>
+      <tr><td><b>回应次数</b></td><td>可识别回应 <b>4</b> 次；明确引用 <b>0</b> 次；泛化指代 <b>1</b> 次（“according to you”）</td><td>明确引用 = 点名席位/原句/编号</td></tr>
+      <tr><td><b>回应类型</b></td><td>预判 <b>1</b>（#3）；clash <b>2</b>（#16 vs OG1 #13；#19/#23 vs OG1 #14）；weigh <b>1</b>（#28/#30 vs OG1 #27）</td><td>类型定义：deny / undercut / turn / weigh</td></tr>
+      <tr><td><b>覆盖</b></td><td>OG1 4 个主 claim 中 <b>3</b> 个有回应（#13 / #14 / #27）；#3（信息不完整）未回应</td><td>OG1 的 claim 取自同场 B 版图</td></tr>
+      <tr><td><b>回应词数</b></td><td>6 个相关节点合计约 <b>190</b> 词（17.7%）</td><td>按节点词数估算；节点同时承担建构功能</td></tr>
+      <tr><td><b>POI</b></td><td>未采集</td><td>本场转写不含 POI 数据</td></tr>
+    </tbody>
+  </table>
+
+  <h3>案例 A · 对 OG1 “多维度评估降低压力”的回应</h3>
+  <div class="grid2">
+    <div class="card small"><b>OG1 #23</b><br>“…looking at more than one aspect of ability will reduce the pressure…”（意译：多维度评估会降低压力）</div>
+    <div class="card small"><b>OO1 #16</b><br>“The education reform will be really, really bad for students themselves.”（#16）<br><span class="muted">类型：clash（对同一命题给出相反判断）</span></div>
+  </div>
+
+  <h3>案例 B · 对 OG1 “资源不平等”的回应</h3>
+  <div class="grid2">
+    <div class="card small"><b>OG1 #14</b><br>“Students have unequal access to information and teaching resources, so the current system cannot serve its purpose…”</div>
+    <div class="card small"><b>OO1 #23</b><br>“The biggest problem is inequality: rich schools… adapt faster… poor schools and rural areas cannot…”（#23）<br><span class="muted">类型：clash（“哪个制度更不平等”）</span></div>
+  </div>
+
+  <h3>可尝试的调整</h3>
+  <div class="grid3">
+    <div class="card small"><b>① 开头 60–90 秒逐条回应</b><br>用 “They said X; we respond Y” 点名 OG1 的 2 个 claim，再进入自己的建构。</div>
+    <div class="card small"><b>② 给回应标类型</b><br>每次回应前先想：deny / undercut / turn / weigh；至少用两种，不只 deny。</div>
+    <div class="card small"><b>③ 目标</b><br>明确引用 ≥2 次；覆盖 4/4；回应类型 ≥2 种。下次录音逐条核对。</div>
+  </div>
+
+  <div class="sec-head" style="margin-top:12px"><div class="sec-no">05</div><div><h2>职责 fulfillment</h2><div class="sec-sub">OO1（反对党领袖）的职责检查；只列出现/部分/未采集，不评分。</div></div></div>
+
+  <table>
+    <thead><tr><th style="width:150px">职责</th><th>本场证据</th><th style="width:56px">状态</th></tr></thead>
+    <tbody>
+      <tr><td>回应首相立论</td><td>4 个主 claim 中 3 个有回应；明确引用 0</td><td class="small">部分</td></tr>
+      <tr><td>建立反方框架 / burden</td><td>#5 “three burdens” + #6/#7/#8</td><td class="small">出现</td></tr>
+      <tr><td>提出实质反方论点</td><td>5 条线：可行性 / 学生压力 / 不平等 / 现状 / 权衡</td><td class="small">出现</td></tr>
+      <tr><td>给出 impact</td><td>5 个 impact 节点（4 学生压力 + 1 不平等）</td><td class="small">出现</td></tr>
+      <tr><td>结构预告</td><td>#5 + #6/#7/#8，位置在开场后</td><td class="small">出现</td></tr>
+      <tr><td>为 OO2 留延伸</td><td>不平等线 #21–#25、现状线 #26–#27；未明确指派</td><td class="small">部分</td></tr>
+      <tr><td>POI / 质询</td><td>转写不含 POI 数据</td><td class="small">未采集</td></tr>
+    </tbody>
+  </table>
+
+  <h3>篇幅分配</h3>
+  <div class="bar">
+    <span style="width:20%;background:#9aa7b4" title="程序性 20%"></span>
+    <span style="width:33%;background:#b25858" title="学生压力 33%"></span>
+    <span style="width:21%;background:#b98a3d" title="不平等 21%"></span>
+    <span style="width:12%;background:#3f8b7c" title="可行性 12%"></span>
+    <span style="width:9.5%;background:#4a76a8" title="现状 9.5%"></span>
+    <span style="width:2.4%;background:#6f7783" title="权衡 2.4%"></span>
+    <span style="width:2.1%;background:#d9d4ca" title="结论/其他 2.1%"></span>
+  </div>
+  <div class="legend">
+    <span><i style="background:#9aa7b4"></i>程序性 20%</span>
+    <span><i style="background:#b25858"></i>学生压力 33%</span>
+    <span><i style="background:#b98a3d"></i>不平等 21%</span>
+    <span><i style="background:#3f8b7c"></i>可行性 12%</span>
+    <span><i style="background:#4a76a8"></i>现状 9.5%</span>
+    <span><i style="background:#6f7783"></i>权衡 2.4%</span>
+    <span><i style="background:#d9d4ca"></i>结论/其他 2.1%</span>
+  </div>
+
+  <p class="small" style="margin-top:5px"><b>可尝试的调整：</b>① 把程序性话语压到 ≤15%；② 把回应放在前 90 秒；③ 给 OO2 明确交接一条线（“We leave the inequality extension to our second speaker”）。</p>
+
+  <div class="page-foot"><span>辩论反应 · 职责 fulfillment</span><span>正文 04 / 05</span></div>
+</section>
+
+<!-- ================= PAGE 6 ================= -->
+<section class="sheet">
+  <div class="sec-head"><div class="sec-no">06</div><div><h2>四个可操作点</h2><div class="sec-sub">每个点都对应一个数据、一个语料位置、一个验证方式；不构成评分。</div></div></div>
+
+  <table>
+    <thead><tr><th style="width:26px">#</th><th style="width:155px">观察（数据）</th><th style="width:105px">语料定位</th><th>可尝试的动作</th><th style="width:135px">验证方式</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="num">1</td>
+        <td class="small">17 条链中 11 条停在 burden；#13 停在成本， #24 是 impact 但接到 #8。</td>
+        <td class="small mono">#13 / #24 / #6 / #8 / #29</td>
+        <td class="small">每条线最后一句按“谁 / 多少人 / 多严重 / 多快 / 可不可逆”补一个 impact；把 #24 直接接到 #29，或加一句桥。</td>
+        <td class="small">6/6 条线到达 impact 或结论；教师抽查 3 条，能指出具名群体 + 量级。</td>
+      </tr>
+      <tr>
+        <td class="num">2</td>
+        <td class="small">权衡句 1 句（22 词，2.4%）；四条轴（magnitude / probability / timeframe / reversibility）均未出现。</td>
+        <td class="small mono">#28 / #29</td>
+        <td class="small">用 “Even if they win X, we win on ___ because ___” 重写 #28；至少填 magnitude + reversibility 两条轴，并对双方各说一句。</td>
+        <td class="small">一次比较含 2 条轴；能回答“为什么这个轴更重要”。</td>
+      </tr>
+      <tr>
+        <td class="num">3</td>
+        <td class="small">对 OG1 明确引用 0 次；4 个主 claim 中 1 个未回应（#3）；回应类型只有 clash/weigh。</td>
+        <td class="small mono">#3 / #16 / #19 / #23 / #28 / #30</td>
+        <td class="small">开头 60–90 秒用 “They said X; we respond Y” 逐条回应；至少点名 2 个 OG1 claim；每次回应前标类型（deny / undercut / turn / weigh）。</td>
+        <td class="small">明确引用 ≥2；覆盖 4/4；回应类型 ≥2 种。</td>
+      </tr>
+      <tr>
+        <td class="num">4</td>
+        <td class="small">定义动作 0；3 项 burden 均未引用动议；主结论 #29 是价值主张，桥接 #30 未论证。</td>
+        <td class="small mono">#5–#8 / #29–#30</td>
+        <td class="small">开场加 1 句 “By reform I mean X, not Y”；每个 burden 对应动议条款；主结论前加 1 句政策句。</td>
+        <td class="small">1 句定义 + 3 个对应 + 1 句政策结论；录音可复述。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="note green small" style="margin-top:8px">
+    <b>怎么用这四条：</b>一次只改一条；下一轮录同一辩题 4 分钟，用“验证方式”逐项核对。四条都做到，再回到本报告看数据是否变化。报告不判断“变好/变坏”，只记录指标是否移动。
+  </div>
+
+  <div class="sec-head" style="margin-top:12px"><div class="sec-no">07</div><div><h2>指标口径与限制</h2><div class="sec-sub">让数据可复核；也说明它测不到什么。</div></div></div>
+
+  <div class="grid2">
+    <div class="card small">
+      <b>口径</b><br>
+      <b>TTR</b> = 词型数 / 词数；<b>MTLD</b> = 移动平均类符-形符比，对长度不敏感；<b>实词密度</b> = 实词 / 总词；<b>句法复杂度</b> 按转写标点切分，近似统计从属/并列连词；<b>回应</b> 按可识别的语义对应计数，分明确/隐含；<b>链完整</b> 指 claim 能走到主结论或 impact。
+    </div>
+    <div class="card small">
+      <b>限制</b><br>
+      ① 无音频：不评发音、口音、节奏；<br>
+      ② 转写无标点、有 ASR 噪声：句长与从句/句仅作参照；<br>
+      ③ 无 POI 数据：质询环节未纳入；<br>
+      ④ 回应计数为人工标注，存在判断边界；<br>
+      ⑤ 图是模型标注：节点切分粒度会影响计数，不能拿节点数排名；<br>
+      ⑥ 本报告不评分、不排名、不预测胜负。
+    </div>
+  </div>
+
+  <div class="note gray small" style="margin-top:8px">
+    <b>数据来源：</b>发言 <span class="mono">1116demo/docs/transcripts-fix/OO1.txt</span>；图 <span class="mono">docs/cases/oo1-s1-discourse.json</span> + <span class="mono">oo1-s1-labels.json</span>（labels-v1，31 节点）；同场 OG1 对照 <span class="mono">/tmp/opencode/room-current.json</span>。生产 8 席版 OO1 为 12 节点（labels-v2-zh-en），指标口径相同，数字会随粒度变化。
+  </div>
+
+  <div class="page-foot"><span>可操作点 · 口径与限制</span><span>正文 05 / 05</span></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMdebate · 主持人 / 裁判</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/host.css">
+</head>
+<body>
+<div class="wrap h-wrap">
+  <header class="h-head">
+    <div class="h-head-main">
+      <div class="brand">AMdebate · 主持人 / 裁判</div>
+      <h1 class="h-title">房间<span>控制台</span></h1>
+      <div class="motion" id="motionView">还没有当前房间</div>
+      <div class="h-badges">
+        <span class="badge idle" id="phaseBadge">—</span>
+        <span class="badge closed" id="openBadge">未开放</span>
+        <span class="badge idle" id="roomIdBadge">—</span>
+        <a class="hint" href="/">← 首页</a>
+        <a class="hint" href="/rooms">房间档案 →</a>
+        <a class="hint hidden" id="reviewLink" href="/review">复盘 →</a>
+        <button class="tiny danger hidden" id="closeBtn">删除当前房间</button>
+      </div>
+    </div>
+
+    <div class="h-console">
+      <div class="level"><i id="micLevel"></i></div>
+      <div class="hint" id="micState">麦克风未启用</div>
+      <div class="h-console-row">
+        <label class="hint console-toggle"><input type="checkbox" id="consoleRec" checked> 控制台同时录音</label>
+        <a class="hint" id="micTestLink" href="/mic?role=host&back=/host">试音</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="panel" id="openBox">
+    <div class="panel-title">开当前房间</div>
+    <div class="row">
+      <input id="openMotion" placeholder="辩题，例如 Should we privatize prisons?" style="flex:1;min-width:260px">
+      <button class="primary" id="openBtn">开当前房间</button>
+    </div>
+    <p class="hint">轮次表保存之前，这一场是「未开放」：辩手页没有席位、观众页进不来。开房后先填轮次表。</p>
+  </section>
+
+  <div id="roomBox" class="hidden">
+
+    <!-- ---------------------------------------------------------- 设置界面 -->
+    <section id="setupBox" class="h-setup">
+      <section class="panel" id="planPanel">
+        <div class="panel-title">房间设置 <span class="hint" id="planSummary"></span></div>
+
+        <div class="row h-motion-row">
+          <label class="field-inline">辩题
+            <input id="motionInput" style="min-width:320px">
+          </label>
+          <label class="field-inline">备注名
+            <input id="nameInput" style="min-width:140px" placeholder="可选">
+          </label>
+          <button id="saveSettingsBtn">保存名称</button>
+          <span class="hint" id="settingsHint"></span>
+        </div>
+
+        <div class="toolbar">
+          <button id="addRowBtn">＋ 加一行</button>
+          <select id="templateSelect" aria-label="赛制模板">
+            <option value="8">BP 8 席</option>
+            <option value="4">BP 4 席</option>
+            <option value="pf">PF（同辩手多段 + crossfire）</option>
+          </select>
+          <button id="templateBtn">应用模板</button>
+          <button class="primary" id="savePlanBtn">保存并开放</button>
+          <button class="hidden" id="backToMatchBtn">返回比赛界面</button>
+          <span class="hint" id="planHint"></span>
+        </div>
+
+        <div class="table-scroll">
+          <table class="plan-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>席位</th>
+                <th>side</th>
+                <th>类型</th>
+                <th title="勾选即交叉质询：计时 + 控台录音">交叉</th>
+                <th>时长(秒)</th>
+                <th>状态</th>
+                <th>时长 / 剩余</th>
+              </tr>
+            </thead>
+            <tbody id="planBody"></tbody>
+          </table>
+        </div>
+        <p class="hint">席位 / 类型是自由填写（有常用值提示），同一席位可以出现多次（PF 常见）；时长填任意 ≥1 的秒数。勾选「交叉」的行不要求席位进入，开始时使用控台麦克风录音。保存轮次表后自动对辩手/观众开放，并切到比赛界面；比赛开始后仍能回这里改时长（未开始的段还能改席位/类型），但辩题锁定、不能增删行。</p>
+
+        <!-- 自由输入的常用值提示（不是限制）：可随时改成任意文本/秒数。 -->
+        <datalist id="seatChoices">
+          <option value="OG1"></option><option value="OO1"></option>
+          <option value="OG2"></option><option value="OO2"></option>
+          <option value="CG1"></option><option value="CO1"></option>
+          <option value="CG2"></option><option value="CO2"></option>
+          <option value="PRO1"></option><option value="CON1"></option>
+          <option value="PRO2"></option><option value="CON2"></option>
+          <option value="PRO1 × CON1"></option><option value="PRO2 × CON2"></option>
+        </datalist>
+        <datalist id="speech_typeChoices">
+          <option value="立论"></option><option value="反驳"></option>
+          <option value="extension"></option><option value="总结"></option>
+          <option value="crossfire"></option><option value="final focus"></option>
+          <option value="Prime Minister"></option><option value="Leader of Opposition"></option>
+        </datalist>
+        <datalist id="durationChoices">
+          <option value="60"></option><option value="90"></option><option value="120"></option>
+          <option value="180"></option><option value="240"></option><option value="300"></option>
+          <option value="360"></option><option value="420"></option><option value="480"></option>
+          <option value="600"></option>
+        </datalist>
+      </section>
+    </section>
+
+    <!-- ---------------------------------------------------------- 比赛界面 -->
+    <section id="matchBox" class="hidden">
+      <div class="h-match">
+        <section class="h-stage" id="stage">
+          <div class="h-stage-top">
+            <span class="h-now-label" id="nowLabel">当前发言</span>
+            <span class="badge idle" id="runBadge">待开始</span>
+          </div>
+          <div class="h-now-seat" id="nowSeat">—</div>
+          <div class="h-now-type" id="nowType"></div>
+          <div class="h-clock" id="bigTimer">--:--</div>
+          <div class="h-clock-sub" id="bigTimerLabel">未开始</div>
+          <div class="h-progress"><i id="turnProgress"></i></div>
+          <div class="h-seat-gate hidden" id="seatGate"></div>
+
+          <div class="h-controls">
+            <button class="primary h-btn-main" id="nextBtn" disabled>开始</button>
+            <button class="h-btn" id="pauseBtn" disabled>暂停</button>
+            <button class="h-btn danger" id="endDebateBtn" disabled>结束辩论</button>
+          </div>
+          <div class="hint h-end-hint" id="endHint"></div>
+        </section>
+
+        <aside class="h-side">
+          <section class="panel h-order">
+            <div class="panel-title">
+              <span>发言顺序 <span class="hint" id="orderSummary"></span></span>
+              <button class="tiny hidden" id="editBtn">改轮次表</button>
+            </div>
+            <ol class="h-order-list" id="orderList"></ol>
+          </section>
+
+          <section class="panel h-seats">
+            <div class="panel-title">辩手进入 <span class="hint" id="seatCount">—</span></div>
+            <label class="hint console-toggle"><input type="checkbox" id="noCheckinBtn"> 免学生进入 / 注册（席位直链即可录音）</label>
+            <div class="h-console-row">
+              <button class="tiny" id="presentAllBtn">一键全体出席</button>
+              <button class="tiny" id="presentNoneBtn">全部离线</button>
+              <span class="hint">点席位卡可单独切换在线 / 离线；学生仍可正常注册。</span>
+            </div>
+            <div class="h-seat-chips" id="seatChips"></div>
+            <div class="hint h-seat-missing" id="seatMissing"></div>
+          </section>
+
+          <section class="panel h-turnstatus">
+            <div class="panel-title">本段状态</div>
+            <div id="turnStatus" class="hint">还没有开始。</div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/static/room.js"></script>
+<script src="/static/back-home.js"></script>
+</body>
+</html>

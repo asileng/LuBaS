@@ -1,0 +1,176 @@
+{
+  "meta": {
+    "report_id": "rpt-oo1-01",
+    "student_id": "anon-001",
+    "seat": "OO1",
+    "side": "opp",
+    "speech_type": "立论",
+    "motion": "The house would reform Gaokao",
+    "date": "2026-11-25",
+    "duration_sec": 420,
+    "word_count": 1075,
+    "pipeline": "am12-v1",
+    "graph_labels_version": "labels-v1",
+    "report_version": "2.0",
+    "transcript_confidence": "medium",
+    "asr_flags": [
+      { "quote": "godfather system", "likely": "gaokao system" },
+      { "quote": "bill call system", "likely": "education system" },
+      { "quote": "lab vise", "likely": "lab mice" },
+      { "quote": "side of health", "likely": "side of the house" },
+      { "quote": "golf", "likely": "gaokao" }
+    ]
+  },
+
+  "language": {
+    "lexical": {
+      "tokens": 1075,
+      "types": 309,
+      "ttr": 0.287,
+      "mtld": 49.2,
+      "long_word_ratio": 0.175,
+      "content_word_ratio": 0.493
+    },
+    "syntax": {
+      "mean_sentence_len": 27.6,
+      "median_sentence_len": 16,
+      "clauses_per_sentence": 3.62,
+      "subordinators": 50,
+      "coordinators": 52
+    },
+    "naturalness": {
+      "fillers_per_100w": {
+        "going to be": 2.05,
+        "for example": 1.86,
+        "very": 1.21,
+        "I think": 0.56,
+        "right?": 0.65
+      },
+      "self_repairs": 3
+    },
+    "grammar": {
+      "annotated": 7,
+      "per_100w": 0.65,
+      "types": {
+        "word_form_collocation": 3,
+        "verb_adverb": 2,
+        "agreement": 1,
+        "parallelism": 1
+      }
+    },
+    "aptness": {
+      "patterns": ["word_form_collocation", "reference", "register"],
+      "examples": [
+        { "quote": "no necessity", "rewrite": "not necessary" },
+        { "quote": "in the matter that", "rewrite": "in the manner that" },
+        { "quote": "pose on you", "rewrite": "impose on you" },
+        { "quote": "relive the reform", "rewrite": "live through the reform" },
+        { "quote": "their world / our world", "rewrite": "define their model / our model" }
+      ]
+    }
+  },
+
+  "argument": {
+    "nodes": 31,
+    "edges": 29,
+    "depth": 7,
+    "premise_roots": 18,
+    "crei": { "C": 12, "R": 12, "E": 2, "I": 5 },
+    "impact_coverage": 0.161,
+    "evidence_coverage": 0.065,
+    "chains_total": 17,
+    "chains_complete": 6,
+    "implicit_premises": 2,
+    "attack_edges": 1,
+    "cases": [
+      { "type": "complete", "path": [17, 16, 29], "quote_id": 19 },
+      { "type": "stops_at_burden", "path": [13, 6], "quote_id": 13 },
+      { "type": "structural_disconnect", "path": [24, 21, 8], "quote_id": 24 }
+    ]
+  },
+
+  "motion": {
+    "core_terms": {
+      "reform": 17,
+      "exam/test": 22,
+      "student": 8,
+      "school": 6,
+      "university": 2,
+      "government": 6,
+      "inequality": 3,
+      "feasibility": 2,
+      "necessity": 1,
+      "stability": 1
+    },
+    "definition_moves": 0,
+    "burdens": { "count": 3, "from_motion": 0, "ids": [6, 7, 8] },
+    "conclusion_motion_bridge": { "count": 1, "id": 30 },
+    "stakeholders": 8
+  },
+
+  "response": {
+    "count": 4,
+    "explicit": 0,
+    "generic_reference": 1,
+    "types": { "preempt": 1, "clash": 2, "weigh": 1 },
+    "opponent_claims_total": 4,
+    "opponent_claims_covered": 3,
+    "covered_ids": [13, 14, 27],
+    "uncovered_ids": [3],
+    "response_words": 190,
+    "response_word_ratio": 0.177,
+    "poi": "not_collected"
+  },
+
+  "role": {
+    "checklist": [
+      { "item": "respond_to_pm", "status": "partial", "evidence": "3/4 claims" },
+      { "item": "set_burden", "status": "present", "evidence": [5, 6, 7, 8] },
+      { "item": "constructive_arguments", "status": "present", "evidence": "5 lanes" },
+      { "item": "impact", "status": "present", "evidence": 5 },
+      { "item": "signposting", "status": "present", "evidence": [5] },
+      { "item": "setup_oo2", "status": "partial", "evidence": "inequality/status quo" },
+      { "item": "poi", "status": "not_collected" }
+    ],
+    "time_share": {
+      "procedural": 0.199,
+      "student_stress": 0.327,
+      "inequality": 0.206,
+      "feasibility": 0.121,
+      "status_quo": 0.095,
+      "weighing": 0.024,
+      "conclusion": 0.021
+    }
+  },
+
+  "actions": [
+    {
+      "id": 1,
+      "data": "11/17 chains stop at burden",
+      "locate": [13, 24, 6, 8, 29],
+      "try": "add one impact sentence per lane; connect #24 to #29",
+      "verify": "6/6 lanes reach impact/conclusion"
+    },
+    {
+      "id": 2,
+      "data": "1 weighing sentence (22 words, 2.4%); 0 axes",
+      "locate": [28, 29],
+      "try": "rewrite #28 with magnitude + reversibility",
+      "verify": "1 comparison with 2 axes"
+    },
+    {
+      "id": 3,
+      "data": "0 explicit responses; 1/4 opponent claims uncovered",
+      "locate": [3, 16, 19, 23, 28, 30],
+      "try": "60-90s 'They said X; we respond Y'; name 2 claims",
+      "verify": "explicit >=2; coverage 4/4; types >=2"
+    },
+    {
+      "id": 4,
+      "data": "0 definition moves; 0/3 burdens from motion; 1 unargued bridge",
+      "locate": [5, 6, 7, 8, 29, 30],
+      "try": "define reform; map each burden to the motion; add a policy sentence",
+      "verify": "1 definition + 3 mappings + 1 policy sentence"
+    }
+  ]
+}

@@ -1,0 +1,929 @@
+{
+  "seat": "CO1",
+  "variant": "s2fix",
+  "motion": "The house would reform Gaokao",
+  "result": {
+    "speaker": "CO1",
+    "side": "opp",
+    "speech_type": "extension",
+    "motion": "The house would reform Gaokao",
+    "structure": {
+      "step1_argumentative_components": [
+        {
+          "id": 1,
+          "text": "We remain our examination as the most equal way of evaluation because it works within the test of history.",
+          "role": "major_claim",
+          "note": "Overarching thesis that examinations are the most equal evaluation method, supported by historical effectiveness.",
+          "explicit": true
+        },
+        {
+          "id": 2,
+          "text": "it works within the test of history",
+          "role": "premise",
+          "note": "Historical track record is offered as a reason for the major claim.",
+          "explicit": true
+        },
+        {
+          "id": 3,
+          "text": "we're going to introduce multiple chances of exams",
+          "role": "claim",
+          "note": "Proposal for multiple exam opportunities, part of the argumentative program.",
+          "explicit": true
+        },
+        {
+          "id": 4,
+          "text": "An example of that is the spring examination in Shanghai. Shanghai students have two chances to get an English test, and they can choose a better score",
+          "role": "premise",
+          "note": "Concrete example supporting the proposal for multiple exam chances.",
+          "explicit": true
+        },
+        {
+          "id": 5,
+          "text": "which totally changes the current situation that one exam determines the whole student's life",
+          "role": "premise",
+          "note": "Explains the benefit of multiple chances by contrasting with the current high-stakes single exam.",
+          "explicit": true
+        },
+        {
+          "id": 6,
+          "text": "A second chance or multiple chances of examination actually allows students to have more chance of attempting",
+          "role": "premise",
+          "note": "States the benefit of more attempts as support for multiple chances.",
+          "explicit": true
+        },
+        {
+          "id": 7,
+          "text": "this does not introduce more inequality because they actually still test the students way in a fair way but it's just introducing students with more chances",
+          "role": "premise",
+          "note": "Rebuts the potential objection that multiple chances increase inequality.",
+          "explicit": true
+        },
+        {
+          "id": 8,
+          "text": "it avoids occasions of one simple mistake ruining their whole life",
+          "role": "premise",
+          "note": "Benefit of multiple chances: prevents a single mistake from having life-long consequences.",
+          "explicit": true
+        },
+        {
+          "id": 9,
+          "text": "it kind of relieves the stress and pressure that is caused on students",
+          "role": "premise",
+          "note": "Additional benefit of multiple chances: reduces student stress.",
+          "explicit": true
+        },
+        {
+          "id": 10,
+          "text": "we're also going to introduce about health criteria final exams",
+          "role": "claim",
+          "note": "Proposal to incorporate health criteria into final exams.",
+          "explicit": true
+        },
+        {
+          "id": 11,
+          "text": "If students are tested with especially low health insurance, then they should be minus within scores.",
+          "role": "premise",
+          "note": "Specifies how health criteria would affect scores, supporting the health criteria proposal.",
+          "explicit": true
+        },
+        {
+          "id": 12,
+          "text": "That does not mean that we need students to be extremely healthy. But we want them to at least within starting from their goals and to put their health into their own lives.",
+          "role": "premise",
+          "note": "Clarifies the health criterion is moderate and aimed at encouraging health awareness, supporting the proposal.",
+          "explicit": true
+        }
+      ],
+      "step2_merge_components": [],
+      "step3_component_rewriting": [
+        {
+          "id": 1,
+          "original": "We remain our examination as the most equal way of evaluation because it works within the test of history.",
+          "rewritten": "Examinations remain the most equal method of evaluation because examinations have proven effective throughout history."
+        },
+        {
+          "id": 2,
+          "original": "it works within the test of history",
+          "rewritten": "Examinations have proven effective throughout history."
+        },
+        {
+          "id": 3,
+          "original": "we're going to introduce multiple chances of exams",
+          "rewritten": "We are going to introduce multiple opportunities to take exams."
+        },
+        {
+          "id": 4,
+          "original": "An example of that is the spring examination in Shanghai. Shanghai students have two chances to get an English test, and they can choose a better score",
+          "rewritten": "An example of multiple exam opportunities is the spring examination in Shanghai, where Shanghai students have two chances to take an English test and can choose the better score."
+        },
+        {
+          "id": 5,
+          "original": "which totally changes the current situation that one exam determines the whole student's life",
+          "rewritten": "Multiple exam opportunities completely change the current situation in which one exam determines a student's entire life."
+        },
+        {
+          "id": 6,
+          "original": "A second chance or multiple chances of examination actually allows students to have more chance of attempting",
+          "rewritten": "A second chance or multiple chances to take an examination actually allows students more opportunities to attempt the examination."
+        },
+        {
+          "id": 7,
+          "original": "this does not introduce more inequality because they actually still test the students way in a fair way but it's just introducing students with more chances",
+          "rewritten": "Multiple exam chances do not introduce more inequality because the examinations still test students in a fair way; multiple exam chances merely give students more opportunities."
+        },
+        {
+          "id": 8,
+          "original": "it avoids occasions of one simple mistake ruining their whole life",
+          "rewritten": "Multiple exam chances avoid situations in which one simple mistake ruins a student's whole life."
+        },
+        {
+          "id": 9,
+          "original": "it kind of relieves the stress and pressure that is caused on students",
+          "rewritten": "Multiple exam chances somewhat relieve the stress and pressure placed on students."
+        },
+        {
+          "id": 10,
+          "original": "we're also going to introduce about health criteria final exams",
+          "rewritten": "We are also going to introduce health criteria into final exams."
+        },
+        {
+          "id": 11,
+          "original": "If students are tested with especially low health insurance, then they should be minus within scores.",
+          "rewritten": "If students are assessed as having especially low health insurance, then points should be deducted from those students' scores."
+        },
+        {
+          "id": 12,
+          "original": "That does not mean that we need students to be extremely healthy. But we want them to at least within starting from their goals and to put their health into their own lives.",
+          "rewritten": "The health criterion does not mean that students need to be extremely healthy; rather, we want students to start from their own goals and to incorporate health into their own lives."
+        }
+      ],
+      "step4_conclusion_identification": {
+        "main_conclusion_id": 1,
+        "explanation": "The central claim is that examinations remain the most equal method of evaluation (component 1). The historical effectiveness of examinations (component 2) directly supports this thesis. The other components about multiple exam opportunities and health criteria are separate proposals or supporting details that do not serve as the ultimate conclusion of the argument; they are subsidiary claims or premises within the broader discussion. Therefore, component 1 is the main conclusion."
+      },
+      "step5_premise_relations": [
+        {
+          "target_id": 1,
+          "target_text": "Examinations remain the most equal method of evaluation because examinations have proven effective throughout history.",
+          "supports": [
+            2
+          ],
+          "attacks": []
+        },
+        {
+          "target_id": 2,
+          "target_text": "Examinations have proven effective throughout history.",
+          "supports": [],
+          "attacks": []
+        }
+      ],
+      "step6_unvisited_premises": {
+        "unvisited_ids": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "attachments": [
+          {
+            "component_id": 3,
+            "target_id": 1,
+            "relation": "support"
+          },
+          {
+            "component_id": 4,
+            "target_id": 3,
+            "relation": "support"
+          },
+          {
+            "component_id": 5,
+            "target_id": 3,
+            "relation": "support"
+          },
+          {
+            "component_id": 6,
+            "target_id": 3,
+            "relation": "support"
+          },
+          {
+            "component_id": 7,
+            "target_id": 3,
+            "relation": "support"
+          },
+          {
+            "component_id": 8,
+            "target_id": 3,
+            "relation": "support"
+          },
+          {
+            "component_id": 9,
+            "target_id": 3,
+            "relation": "support"
+          },
+          {
+            "component_id": 10,
+            "target_id": 1,
+            "relation": "support"
+          },
+          {
+            "component_id": 11,
+            "target_id": 10,
+            "relation": "support"
+          },
+          {
+            "component_id": 12,
+            "target_id": 10,
+            "relation": "support"
+          }
+        ],
+        "merges": []
+      },
+      "step7_linked_convergent": [
+        {
+          "conclusion_id": 1,
+          "premise_ids": [
+            2
+          ],
+          "type": "convergent",
+          "justification": "Premise 2 directly restates the causal claim in the conclusion ('examinations have proven effective throughout history'), independently supporting the conclusion that examinations are the most equal method. It does not rely on premises 3 or 10."
+        },
+        {
+          "conclusion_id": 1,
+          "premise_ids": [
+            3
+          ],
+          "type": "convergent",
+          "justification": "Premise 3 (introducing multiple opportunities to take exams) independently supports the equality of examinations by addressing fairness/access, without needing premise 2 or 10."
+        },
+        {
+          "conclusion_id": 1,
+          "premise_ids": [
+            10
+          ],
+          "type": "convergent",
+          "justification": "Premise 10 (introducing health criteria into final exams) independently supports the equality of examinations by accommodating health-related fairness, without needing premises 2 or 3."
+        },
+        {
+          "conclusion_id": 3,
+          "premise_ids": [
+            4
+          ],
+          "type": "convergent",
+          "justification": "This premise provides an illustrative example of multiple exam opportunities, independently supporting the conclusion by showing a concrete case."
+        },
+        {
+          "conclusion_id": 3,
+          "premise_ids": [
+            5
+          ],
+          "type": "convergent",
+          "justification": "This premise independently supports the conclusion by arguing that multiple opportunities change the high-stakes nature of a single exam."
+        },
+        {
+          "conclusion_id": 3,
+          "premise_ids": [
+            6
+          ],
+          "type": "convergent",
+          "justification": "This premise independently supports the conclusion by stating that multiple chances give students more attempts at the examination."
+        },
+        {
+          "conclusion_id": 3,
+          "premise_ids": [
+            7
+          ],
+          "type": "convergent",
+          "justification": "This premise independently supports the conclusion by addressing fairness concerns and arguing that multiple chances do not increase inequality."
+        },
+        {
+          "conclusion_id": 3,
+          "premise_ids": [
+            8
+          ],
+          "type": "convergent",
+          "justification": "This premise independently supports the conclusion by arguing that multiple chances prevent a single mistake from ruining a student's life."
+        },
+        {
+          "conclusion_id": 3,
+          "premise_ids": [
+            9
+          ],
+          "type": "convergent",
+          "justification": "This premise independently supports the conclusion by arguing that multiple chances relieve student stress and pressure."
+        },
+        {
+          "conclusion_id": 10,
+          "premise_ids": [
+            11
+          ],
+          "type": "convergent",
+          "justification": "Premise 11 independently supports introducing health criteria into final exams by specifying a concrete scoring rule (deducting points for especially low health insurance), which directly justifies adding a health criterion to exams."
+        },
+        {
+          "conclusion_id": 10,
+          "premise_ids": [
+            12
+          ],
+          "type": "convergent",
+          "justification": "Premise 12 independently supports the conclusion by clarifying that the health criterion is not overly demanding and is grounded in students' own goals, thereby addressing feasibility/acceptability concerns and supporting the introduction of health criteria."
+        }
+      ],
+      "step8_implicit_premises": [
+        {
+          "text": "A method of evaluation that has proven effective throughout history is the most equal method of evaluation.",
+          "role": "implicit_premise",
+          "justification": "The conclusion asserts examinations are the most equal method *because* they have proven effective historically; this requires an unstated bridging assumption that historical effectiveness is a valid criterion for being the most equal method."
+        },
+        {
+          "text": "Introducing multiple opportunities to take exams does not undermine the equality of the evaluation method.",
+          "role": "implicit_premise",
+          "justification": "The stated premise that multiple exam opportunities will be introduced is offered in support of the conclusion that examinations remain the most equal method; without assuming multiple chances preserve equality, this premise does not support the conclusion."
+        },
+        {
+          "text": "Introducing health criteria into final exams does not undermine the equality of the evaluation method.",
+          "role": "implicit_premise",
+          "justification": "The stated premise that health criteria will be added is offered in support of the conclusion that examinations remain the most equal method; this requires the unstated assumption that adding health criteria preserves equality."
+        }
+      ],
+      "step9_rebuttal_undercut": [],
+      "step10_argumentative_graph": {
+        "nodes": [
+          {
+            "id": 1,
+            "text": "Examinations remain the most equal method of evaluation because examinations have proven effective throughout history.",
+            "type": "conclusion",
+            "explicit": true
+          },
+          {
+            "id": 2,
+            "text": "Examinations have proven effective throughout history.",
+            "type": "premise",
+            "explicit": true
+          },
+          {
+            "id": 3,
+            "text": "We are going to introduce multiple opportunities to take exams.",
+            "type": "premise",
+            "explicit": true
+          },
+          {
+            "id": 4,
+            "text": "An example of multiple exam opportunities is the spring examination in Shanghai, where Shanghai students have two chances to take an English test and can choose the better score.",
+            "type": "premise",
+            "explicit": true
+          },
+          {
+            "id": 5,
+            "text": "Multiple exam opportunities completely change the current situation in which one exam determines a student's entire life.",
+            "type": "premise",
+            "explicit": true
+          },
+          {
+            "id": 6,
+            "text": "A second chance or multiple chances to take an examination actually allows students more opportunities to attempt the examination.",
+            "type": "premise",
+            "explicit": true
+          },
+          {
+            "id": 7,
+            "text": "Multiple exam chances do not introduce more inequality because the examinations still test students in a fair way; multiple exam chances merely give students more opportunities.",
+            "type": "premise",
+            "explicit": true
+          },
+          {
+            "id": 8,
+            "text": "Multiple exam chances avoid situations in which one simple mistake ruins a student's whole life.",
+            "type": "premise",
+            "explicit": true
+          },
+          {
+            "id": 9,
+            "text": "Multiple exam chances somewhat relieve the stress and pressure placed on students.",
+            "type": "premise",
+            "explicit": true
+          },
+          {
+            "id": 10,
+            "text": "We are also going to introduce health criteria into final exams.",
+            "type": "premise",
+            "explicit": true
+          },
+          {
+            "id": 11,
+            "text": "If students are assessed as having especially low health insurance, then points should be deducted from those students' scores.",
+            "type": "premise",
+            "explicit": true
+          },
+          {
+            "id": 12,
+            "text": "The health criterion does not mean that students need to be extremely healthy; rather, we want students to start from their own goals and to incorporate health into their own lives.",
+            "type": "premise",
+            "explicit": true
+          },
+          {
+            "id": 13,
+            "text": "A method of evaluation that has proven effective throughout history is the most equal method of evaluation.",
+            "type": "implicit_premise",
+            "explicit": false
+          },
+          {
+            "id": 14,
+            "text": "Introducing multiple opportunities to take exams does not undermine the equality of the evaluation method.",
+            "type": "implicit_premise",
+            "explicit": false
+          },
+          {
+            "id": 15,
+            "text": "Introducing health criteria into final exams does not undermine the equality of the evaluation method.",
+            "type": "implicit_premise",
+            "explicit": false
+          }
+        ],
+        "edges": [
+          {
+            "from": 2,
+            "to": 1,
+            "relation": "support"
+          },
+          {
+            "from": 3,
+            "to": 1,
+            "relation": "support"
+          },
+          {
+            "from": 4,
+            "to": 3,
+            "relation": "support"
+          },
+          {
+            "from": 5,
+            "to": 3,
+            "relation": "support"
+          },
+          {
+            "from": 6,
+            "to": 3,
+            "relation": "support"
+          },
+          {
+            "from": 7,
+            "to": 3,
+            "relation": "support"
+          },
+          {
+            "from": 8,
+            "to": 3,
+            "relation": "support"
+          },
+          {
+            "from": 9,
+            "to": 3,
+            "relation": "support"
+          },
+          {
+            "from": 10,
+            "to": 1,
+            "relation": "support"
+          },
+          {
+            "from": 11,
+            "to": 10,
+            "relation": "support"
+          },
+          {
+            "from": 12,
+            "to": 10,
+            "relation": "support"
+          },
+          {
+            "from": 13,
+            "to": 1,
+            "relation": "support"
+          },
+          {
+            "from": 14,
+            "to": 1,
+            "relation": "support"
+          },
+          {
+            "from": 15,
+            "to": 1,
+            "relation": "support"
+          }
+        ]
+      },
+      "step11_transitive_reduction": {
+        "reduced_edges": [
+          {
+            "from": 2,
+            "to": 1,
+            "relation": "support"
+          },
+          {
+            "from": 3,
+            "to": 1,
+            "relation": "support"
+          },
+          {
+            "from": 4,
+            "to": 3,
+            "relation": "support"
+          },
+          {
+            "from": 5,
+            "to": 3,
+            "relation": "support"
+          },
+          {
+            "from": 6,
+            "to": 3,
+            "relation": "support"
+          },
+          {
+            "from": 7,
+            "to": 3,
+            "relation": "support"
+          },
+          {
+            "from": 8,
+            "to": 3,
+            "relation": "support"
+          },
+          {
+            "from": 9,
+            "to": 3,
+            "relation": "support"
+          },
+          {
+            "from": 10,
+            "to": 1,
+            "relation": "support"
+          },
+          {
+            "from": 11,
+            "to": 10,
+            "relation": "support"
+          },
+          {
+            "from": 12,
+            "to": 10,
+            "relation": "support"
+          },
+          {
+            "from": 13,
+            "to": 1,
+            "relation": "support"
+          },
+          {
+            "from": 14,
+            "to": 1,
+            "relation": "support"
+          },
+          {
+            "from": 15,
+            "to": 1,
+            "relation": "support"
+          }
+        ],
+        "removed_edges": []
+      },
+      "step12_diagram_description": {
+        "diagram_nodes": [
+          {
+            "id": 1,
+            "label": "Examinations remain the most equal method of evaluation because examinations have proven effective throughout history.",
+            "color": "blue"
+          },
+          {
+            "id": 2,
+            "label": "Examinations have proven effective throughout history.",
+            "color": "black"
+          },
+          {
+            "id": 3,
+            "label": "We are going to introduce multiple opportunities to take exams.",
+            "color": "black"
+          },
+          {
+            "id": 4,
+            "label": "An example of multiple exam opportunities is the spring examination in Shanghai, where Shanghai students have two chances to take an English test and can choose the better score.",
+            "color": "black"
+          },
+          {
+            "id": 5,
+            "label": "Multiple exam opportunities completely change the current situation in which one exam determines a student's entire life.",
+            "color": "black"
+          },
+          {
+            "id": 6,
+            "label": "A second chance or multiple chances to take an examination actually allows students more opportunities to attempt the examination.",
+            "color": "black"
+          },
+          {
+            "id": 7,
+            "label": "Multiple exam chances do not introduce more inequality because the examinations still test students in a fair way; multiple exam chances merely give students more opportunities.",
+            "color": "black"
+          },
+          {
+            "id": 8,
+            "label": "Multiple exam chances avoid situations in which one simple mistake ruins a student's whole life.",
+            "color": "black"
+          },
+          {
+            "id": 9,
+            "label": "Multiple exam chances somewhat relieve the stress and pressure placed on students.",
+            "color": "black"
+          },
+          {
+            "id": 10,
+            "label": "We are also going to introduce health criteria into final exams.",
+            "color": "black"
+          },
+          {
+            "id": 11,
+            "label": "If students are assessed as having especially low health insurance, then points should be deducted from those students' scores.",
+            "color": "black"
+          },
+          {
+            "id": 12,
+            "label": "The health criterion does not mean that students need to be extremely healthy; rather, we want students to start from their own goals and to incorporate health into their own lives.",
+            "color": "black"
+          },
+          {
+            "id": 13,
+            "label": "A method of evaluation that has proven effective throughout history is the most equal method of evaluation.",
+            "color": "gray"
+          },
+          {
+            "id": 14,
+            "label": "Introducing multiple opportunities to take exams does not undermine the equality of the evaluation method.",
+            "color": "gray"
+          },
+          {
+            "id": 15,
+            "label": "Introducing health criteria into final exams does not undermine the equality of the evaluation method.",
+            "color": "gray"
+          }
+        ],
+        "diagram_edges": [
+          {
+            "from": 2,
+            "to": 1,
+            "color": "black",
+            "style": "solid"
+          },
+          {
+            "from": 3,
+            "to": 1,
+            "color": "black",
+            "style": "solid"
+          },
+          {
+            "from": 4,
+            "to": 3,
+            "color": "black",
+            "style": "solid"
+          },
+          {
+            "from": 5,
+            "to": 3,
+            "color": "black",
+            "style": "solid"
+          },
+          {
+            "from": 6,
+            "to": 3,
+            "color": "black",
+            "style": "solid"
+          },
+          {
+            "from": 7,
+            "to": 3,
+            "color": "black",
+            "style": "solid"
+          },
+          {
+            "from": 8,
+            "to": 3,
+            "color": "black",
+            "style": "solid"
+          },
+          {
+            "from": 9,
+            "to": 3,
+            "color": "black",
+            "style": "solid"
+          },
+          {
+            "from": 10,
+            "to": 1,
+            "color": "black",
+            "style": "solid"
+          },
+          {
+            "from": 11,
+            "to": 10,
+            "color": "black",
+            "style": "solid"
+          },
+          {
+            "from": 12,
+            "to": 10,
+            "color": "black",
+            "style": "solid"
+          },
+          {
+            "from": 13,
+            "to": 1,
+            "color": "black",
+            "style": "solid"
+          },
+          {
+            "from": 14,
+            "to": 1,
+            "color": "black",
+            "style": "solid"
+          },
+          {
+            "from": 15,
+            "to": 1,
+            "color": "black",
+            "style": "solid"
+          }
+        ],
+        "legend": {
+          "black_node": "explicit premise",
+          "gray_node": "implicit premise",
+          "blue_node": "main conclusion",
+          "black_edge": "support",
+          "red_edge": "attack"
+        }
+      },
+      "roles": {
+        "position": {
+          "id": 1,
+          "text": "Examinations remain the most equal method of evaluation because examinations have proven effective throughout history."
+        },
+        "claims": [
+          {
+            "id": 2,
+            "text": "Examinations have proven effective throughout history.",
+            "claim_line": "历史有效性",
+            "gap_note": ""
+          },
+          {
+            "id": 3,
+            "text": "We are going to introduce multiple opportunities to take exams.",
+            "claim_line": "多次考试机会",
+            "gap_note": ""
+          },
+          {
+            "id": 10,
+            "text": "We are also going to introduce health criteria into final exams.",
+            "claim_line": "健康标准",
+            "gap_note": ""
+          }
+        ],
+        "mechanisms": [
+          {
+            "id": 4,
+            "text": "An example of multiple exam opportunities is the spring examination in Shanghai, where Shanghai students have two chances to take an English test and can choose the better score.",
+            "claim_line": "多次考试机会"
+          },
+          {
+            "id": 5,
+            "text": "Multiple exam opportunities completely change the current situation in which one exam determines a student's entire life.",
+            "claim_line": "多次考试机会"
+          },
+          {
+            "id": 6,
+            "text": "A second chance or multiple chances to take an examination actually allows students more opportunities to attempt the examination.",
+            "claim_line": "多次考试机会"
+          },
+          {
+            "id": 7,
+            "text": "Multiple exam chances do not introduce more inequality because the examinations still test students in a fair way; multiple exam chances merely give students more opportunities.",
+            "claim_line": "多次考试机会"
+          },
+          {
+            "id": 11,
+            "text": "If students are assessed as having especially low health insurance, then points should be deducted from those students' scores.",
+            "claim_line": "健康标准"
+          },
+          {
+            "id": 12,
+            "text": "The health criterion does not mean that students need to be extremely healthy; rather, we want students to start from their own goals and to incorporate health into their own lives.",
+            "claim_line": "健康标准"
+          }
+        ],
+        "impacts": [
+          {
+            "id": 8,
+            "text": "Multiple exam chances avoid situations in which one simple mistake ruins a student's whole life.",
+            "claim_line": "多次考试机会",
+            "stakeholder": "学生",
+            "evidence_from_original": "it avoids occasions of one simple mistake ruining their whole life thus causing a slippery slope in actually in actual people's face"
+          },
+          {
+            "id": 9,
+            "text": "Multiple exam chances somewhat relieve the stress and pressure placed on students.",
+            "claim_line": "多次考试机会",
+            "stakeholder": "学生",
+            "evidence_from_original": "it kind of relieves the stress and pressure that is caused on students"
+          }
+        ],
+        "chains": [
+          {
+            "claim_line": "历史有效性",
+            "path": [
+              2,
+              1
+            ],
+            "complete": false
+          },
+          {
+            "claim_line": "多次考试机会",
+            "path": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ],
+            "complete": true
+          },
+          {
+            "claim_line": "健康标准",
+            "path": [
+              10,
+              11,
+              12
+            ],
+            "complete": false
+          }
+        ],
+        "gaps": [
+          "历史有效性链只有 claim（2）直接支持 position（1），缺少 mechanism 和 impact，属于光杆 claim。",
+          "健康标准链（10→11→12）没有落到任何群体受益/受损的 impact，原文未说明健康标准使谁受益或受损，链条不完整。",
+          "多次考试机会链中，组件 8 和 9 同时承担 mechanism 和 impact 角色；按原文，它们是因果链终点且明确指向学生群体，故标为 impact。",
+          "组件 7（不引入更多不平等）是对平等性的防御性论证，未直接指向群体利益变化，保留为 mechanism。"
+        ]
+      }
+    },
+    "items": [],
+    "degraded": false,
+    "meta": {
+      "pipeline": "am12-v1",
+      "model": "deepseek-chat",
+      "prompt_version": "46db922c",
+      "steps_ok": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "steps_failed": [],
+      "errors": {},
+      "llm_calls": 15,
+      "elapsed_sec": 31.26,
+      "cache_hit": false,
+      "prompt_source": "/home/lulu444/LuBP/argument-mining-pipeline/argument_mining.py",
+      "duplicate_unmerged": [],
+      "asr_corrections": [],
+      "raw_text_sha256": "58b0508d32dd"
+    },
+    "raw_steps": {
+      "step1": "{\n  \"arguments\": [\n    {\n      \"id\": 1,\n      \"text\": \"We remain our examination as the most equal way of evaluation because it works within the test of history.\",\n      \"role\": \"major_claim\",\n      \"note\": \"Overarching thesis that examinations are the most equal evaluation method, supported by historical effectiveness.\",\n      \"explicit\": true\n    },\n    {\n      \"id\": 2,\n      \"text\": \"it works within the test of history\",\n      \"role\": \"premise\",\n      \"note\": \"Historical track record is offered as a reason for the major claim.\",\n      \"explicit\": true\n    },\n    {\n      \"id\": 3,\n      \"text\": \"we're going to introduce multiple chances of exams\",\n      \"role\": \"claim\",\n      \"note\": \"Proposal for multiple exam opportunities, part of the argumentative program.\",\n      \"explicit\": true\n    },\n    {\n      \"id\": 4,\n      \"text\": \"An example of that is the spring examination in Shanghai. Shanghai students have two chances to get an English test, and they can choose a better score\",\n      \"role\": \"premise\",\n      \"note\": \"Concrete example supporting the proposal for multiple exam chances.\",\n      \"explicit\": true\n    },\n    {\n      \"id\": 5,\n      \"text\": \"which totally changes the current situation that one exam determines the whole student's life\",\n      \"role\": \"premise\",\n      \"note\": \"Explains the benefit of multiple chances by contrasting with the current high-stakes single exam.\",\n      \"explicit\": true\n    },\n    {\n      \"id\": 6,\n      \"text\": \"A second chance or multiple chances of examination actually allows students to have more chance of attempting\",\n      \"role\": \"premise\",\n      \"note\": \"States the benefit of more attempts as support for multiple chances.\",\n      \"explicit\": true\n    },\n    {\n      \"id\": 7,\n      \"text\": \"this does not introduce more inequality because they actually still test the students way in a fair way but it's just introducing students with more chances\",\n      \"role\": \"premise\",\n      \"note\": \"Rebuts the potential objection that multiple chances increase inequality.\",\n      \"explicit\": true\n    },\n    {\n      \"id\": 8,\n      \"text\": \"it avoids occasions of one simple mistake ruining their whole life\",\n      \"role\": \"premise\",\n      \"note\": \"Benefit of multiple chances: prevents a single mistake from having life-long consequences.\",\n      \"explicit\": true\n    },\n    {\n      \"id\": 9,\n      \"text\": \"it kind of relieves the stress and pressure that is caused on students\",\n      \"role\": \"premise\",\n      \"note\": \"Additional benefit of multiple chances: reduces student stress.\",\n      \"explicit\": true\n    },\n    {\n      \"id\": 10,\n      \"text\": \"we're also going to introduce about health criteria final exams\",\n      \"role\": \"claim\",\n      \"note\": \"Proposal to incorporate health criteria into final exams.\",\n      \"explicit\": true\n    },\n    {\n      \"id\": 11,\n      \"text\": \"If students are tested with especially low health insurance, then they should be minus within scores.\",\n      \"role\": \"premise\",\n      \"note\": \"Specifies how health criteria would affect scores, supporting the health criteria proposal.\",\n      \"explicit\": true\n    },\n    {\n      \"id\": 12,\n      \"text\": \"That does not mean that we need students to be extremely healthy. But we want them to at least within starting from their goals and to put their health into their own lives.\",\n      \"role\": \"premise\",\n      \"note\": \"Clarifies the health criterion is moderate and aimed at encouraging health awareness, supporting the proposal.\",\n      \"explicit\": true\n    }\n  ]\n}",
+      "step2": "[]",
+      "step3": "{\n  \"type\": \"json_object\",\n  \"value\": [\n    {\n      \"id\": 1,\n      \"original\": \"We remain our examination as the most equal way of evaluation because it works within the test of history.\",\n      \"rewritten\": \"Examinations remain the most equal method of evaluation because examinations have proven effective throughout history.\"\n    },\n    {\n      \"id\": 2,\n      \"original\": \"it works within the test of history\",\n      \"rewritten\": \"Examinations have proven effective throughout history.\"\n    },\n    {\n      \"id\": 3,\n      \"original\": \"we're going to introduce multiple chances of exams\",\n      \"rewritten\": \"We are going to introduce multiple opportunities to take exams.\"\n    },\n    {\n      \"id\": 4,\n      \"original\": \"An example of that is the spring examination in Shanghai. Shanghai students have two chances to get an English test, and they can choose a better score\",\n      \"rewritten\": \"An example of multiple exam opportunities is the spring examination in Shanghai, where Shanghai students have two chances to take an English test and can choose the better score.\"\n    },\n    {\n      \"id\": 5,\n      \"original\": \"which totally changes the current situation that one exam determines the whole student's life\",\n      \"rewritten\": \"Multiple exam opportunities completely change the current situation in which one exam determines a student's entire life.\"\n    },\n    {\n      \"id\": 6,\n      \"original\": \"A second chance or multiple chances of examination actually allows students to have more chance of attempting\",\n      \"rewritten\": \"A second chance or multiple chances to take an examination actually allows students more opportunities to attempt the examination.\"\n    },\n    {\n      \"id\": 7,\n      \"original\": \"this does not introduce more inequality because they actually still test the students way in a fair way but it's just introducing students with more chances\",\n      \"rewritten\": \"Multiple exam chances do not introduce more inequality because the examinations still test students in a fair way; multiple exam chances merely give students more opportunities.\"\n    },\n    {\n      \"id\": 8,\n      \"original\": \"it avoids occasions of one simple mistake ruining their whole life\",\n      \"rewritten\": \"Multiple exam chances avoid situations in which one simple mistake ruins a student's whole life.\"\n    },\n    {\n      \"id\": 9,\n      \"original\": \"it kind of relieves the stress and pressure that is caused on students\",\n      \"rewritten\": \"Multiple exam chances somewhat relieve the stress and pressure placed on students.\"\n    },\n    {\n      \"id\": 10,\n      \"original\": \"we're also going to introduce about health criteria final exams\",\n      \"rewritten\": \"We are also going to introduce health criteria into final exams.\"\n    },\n    {\n      \"id\": 11,\n      \"original\": \"If students are tested with especially low health insurance, then they should be minus within scores.\",\n      \"rewritten\": \"If students are assessed as having especially low health insurance, then points should be deducted from those students' scores.\"\n    },\n    {\n      \"id\": 12,\n      \"original\": \"That does not mean that we need students to be extremely healthy. But we want them to at least within starting from their goals and to put their health into their own lives.\",\n      \"rewritten\": \"The health criterion does not mean that students need to be extremely healthy; rather, we want students to start from their own goals and to incorporate health into their own lives.\"\n    }\n  ]\n}",
+      "step4": "{\n  \"main_conclusion_id\": 1,\n  \"explanation\": \"The central claim is that examinations remain the most equal method of evaluation (component 1). The historical effectiveness of examinations (component 2) directly supports this thesis. The other components about multiple exam opportunities and health criteria are separate proposals or supporting details that do not serve as the ultimate conclusion of the argument; they are subsidiary claims or premises within the broader discussion. Therefore, component 1 is the main conclusion.\"\n}",
+      "step5:1": "{\"target_id\": 1, \"supports\": [{\"id\": 2, \"text\": \"Examinations have proven effective throughout history.\"}], \"attacks\": []}",
+      "step5:2": "{\"target_id\": 2, \"supports\": [], \"attacks\": []}",
+      "step6": "{\n  \"attachments\": [\n    {\"component_id\": 3, \"target_id\": 1, \"relation\": \"support\"},\n    {\"component_id\": 4, \"target_id\": 3, \"relation\": \"support\"},\n    {\"component_id\": 5, \"target_id\": 3, \"relation\": \"support\"},\n    {\"component_id\": 6, \"target_id\": 3, \"relation\": \"support\"},\n    {\"component_id\": 7, \"target_id\": 3, \"relation\": \"support\"},\n    {\"component_id\": 8, \"target_id\": 3, \"relation\": \"support\"},\n    {\"component_id\": 9, \"target_id\": 3, \"relation\": \"support\"},\n    {\"component_id\": 10, \"target_id\": 1, \"relation\": \"support\"},\n    {\"component_id\": 11, \"target_id\": 10, \"relation\": \"support\"},\n    {\"component_id\": 12, \"target_id\": 10, \"relation\": \"support\"}\n  ],\n  \"merges\": []\n}",
+      "step7:1": "{\"type\": \"json_object\", \"premises\": [{\"premise_ids\": [2], \"type\": \"convergent\", \"justification\": \"Premise 2 directly restates the causal claim in the conclusion ('examinations have proven effective throughout history'), independently supporting the conclusion that examinations are the most equal method. It does not rely on premises 3 or 10.\"}, {\"premise_ids\": [3], \"type\": \"convergent\", \"justification\": \"Premise 3 (introducing multiple opportunities to take exams) independently supports the equality of examinations by addressing fairness/access, without needing premise 2 or 10.\"}, {\"premise_ids\": [10], \"type\": \"convergent\", \"justification\": \"Premise 10 (introducing health criteria into final exams) independently supports the equality of examinations by accommodating health-related fairness, without needing premises 2 or 3.\"}]}",
+      "step7:3": "[\n  {\"premise_ids\": [4], \"type\": \"convergent\", \"justification\": \"This premise provides an illustrative example of multiple exam opportunities, independently supporting the conclusion by showing a concrete case.\"},\n  {\"premise_ids\": [5], \"type\": \"convergent\", \"justification\": \"This premise independently supports the conclusion by arguing that multiple opportunities change the high-stakes nature of a single exam.\"},\n  {\"premise_ids\": [6], \"type\": \"convergent\", \"justification\": \"This premise independently supports the conclusion by stating that multiple chances give students more attempts at the examination.\"},\n  {\"premise_ids\": [7], \"type\": \"convergent\", \"justification\": \"This premise independently supports the conclusion by addressing fairness concerns and arguing that multiple chances do not increase inequality.\"},\n  {\"premise_ids\": [8], \"type\": \"convergent\", \"justification\": \"This premise independently supports the conclusion by arguing that multiple chances prevent a single mistake from ruining a student's life.\"},\n  {\"premise_ids\": [9], \"type\": \"convergent\", \"justification\": \"This premise independently supports the conclusion by arguing that multiple chances relieve student stress and pressure.\"}\n]",
+      "step7:10": "{\"type\": \"json_object\", \"premises\": [{\"premise_ids\": [11], \"type\": \"convergent\", \"justification\": \"Premise 11 independently supports introducing health criteria into final exams by specifying a concrete scoring rule (deducting points for especially low health insurance), which directly justifies adding a health criterion to exams.\"}, {\"premise_ids\": [12], \"type\": \"convergent\", \"justification\": \"Premise 12 independently supports the conclusion by clarifying that the health criterion is not overly demanding and is grounded in students' own goals, thereby addressing feasibility/acceptability concerns and supporting the introduction of health criteria.\"}]}",
+      "step8": "[\n  {\n    \"text\": \"A method of evaluation that has proven effective throughout history is the most equal method of evaluation.\",\n    \"role\": \"implicit_premise\",\n    \"justification\": \"The conclusion asserts examinations are the most equal method *because* they have proven effective historically; this requires an unstated bridging assumption that historical effectiveness is a valid criterion for being the most equal method.\"\n  },\n  {\n    \"text\": \"Introducing multiple opportunities to take exams does not undermine the equality of the evaluation method.\",\n    \"role\": \"implicit_premise\",\n    \"justification\": \"The stated premise that multiple exam opportunities will be introduced is offered in support of the conclusion that examinations remain the most equal method; without assuming multiple chances preserve equality, this premise does not support the conclusion.\"\n  },\n  {\n    \"text\": \"Introducing health criteria into final exams does not undermine the equality of the evaluation method.\",\n    \"role\": \"implicit_premise\",\n    \"justification\": \"The stated premise that health criteria will be added is offered in support of the conclusion that examinations remain the most equal method; this requires the unstated assumption that adding health criteria preserves equality.\"\n  }\n]",
+      "step10": "{\n  \"nodes\": [\n    {\"id\": 1, \"text\": \"Examinations remain the most equal method of evaluation because examinations have proven effective throughout history.\", \"type\": \"conclusion\"},\n    {\"id\": 2, \"text\": \"Examinations have proven effective throughout history.\", \"type\": \"premise\"},\n    {\"id\": 3, \"text\": \"We are going to introduce multiple opportunities to take exams.\", \"type\": \"premise\"},\n    {\"id\": 4, \"text\": \"An example of multiple exam opportunities is the spring examination in Shanghai, where Shanghai students have two chances to take an English test and can choose the better score.\", \"type\": \"premise\"},\n    {\"id\": 5, \"text\": \"Multiple exam opportunities completely change the current situation in which one exam determines a student's entire life.\", \"type\": \"premise\"},\n    {\"id\": 6, \"text\": \"A second chance or multiple chances to take an examination actually allows students more opportunities to attempt the examination.\", \"type\": \"premise\"},\n    {\"id\": 7, \"text\": \"Multiple exam chances do not introduce more inequality because the examinations still test students in a fair way; multiple exam chances merely give students more opportunities.\", \"type\": \"premise\"},\n    {\"id\": 8, \"text\": \"Multiple exam chances avoid situations in which one simple mistake ruins a student's whole life.\", \"type\": \"premise\"},\n    {\"id\": 9, \"text\": \"Multiple exam chances somewhat relieve the stress and pressure placed on students.\", \"type\": \"premise\"},\n    {\"id\": 10, \"text\": \"We are also going to introduce health criteria into final exams.\", \"type\": \"premise\"},\n    {\"id\": 11, \"text\": \"If students are assessed as having especially low health insurance, then points should be deducted from those students' scores.\", \"type\": \"premise\"},\n    {\"id\": 12, \"text\": \"The health criterion does not mean that students need to be extremely healthy; rather, we want students to start from their own goals and to incorporate health into their own lives.\", \"type\": \"premise\"},\n    {\"id\": 13, \"text\": \"A method of evaluation that has proven effective throughout history is the most equal method of evaluation.\", \"type\": \"implicit_premise\"},\n    {\"id\": 14, \"text\": \"Introducing multiple opportunities to take exams does not undermine the equality of the evaluation method.\", \"type\": \"implicit_premise\"},\n    {\"id\": 15, \"text\": \"Introducing health criteria into final exams does not undermine the equality of the evaluation method.\", \"type\": \"implicit_premise\"}\n  ],\n  \"edges\": [\n    {\"from\": 2, \"to\": 1, \"relation\": \"support\"},\n    {\"from\": 3, \"to\": 1, \"relation\": \"support\"},\n    {\"from\": 4, \"to\": 3, \"relation\": \"support\"},\n    {\"from\": 5, \"to\": 3, \"relation\": \"support\"},\n    {\"from\": 6, \"to\": 3, \"relation\": \"support\"},\n    {\"from\": 7, \"to\": 3, \"relation\": \"support\"},\n    {\"from\": 8, \"to\": 3, \"relation\": \"support\"},\n    {\"from\": 9, \"to\": 3, \"relation\": \"support\"},\n    {\"from\": 10, \"to\": 1, \"relation\": \"support\"},\n    {\"from\": 11, \"to\": 10, \"relation\": \"support\"},\n    {\"from\": 12, \"to\": 10, \"relation\": \"support\"},\n    {\"from\": 13, \"to\": 1, \"relation\": \"support\"},\n    {\"from\": 14, \"to\": 1, \"relation\": \"support\"},\n    {\"from\": 15, \"to\": 1, \"relation\": \"support\"}\n  ]\n}",
+      "step11": "{\n  \"reduced_edges\": [\n    {\"from\": 2, \"to\": 1, \"relation\": \"support\"},\n    {\"from\": 3, \"to\": 1, \"relation\": \"support\"},\n    {\"from\": 4, \"to\": 3, \"relation\": \"support\"},\n    {\"from\": 5, \"to\": 3, \"relation\": \"support\"},\n    {\"from\": 6, \"to\": 3, \"relation\": \"support\"},\n    {\"from\": 7, \"to\": 3, \"relation\": \"support\"},\n    {\"from\": 8, \"to\": 3, \"relation\": \"support\"},\n    {\"from\": 9, \"to\": 3, \"relation\": \"support\"},\n    {\"from\": 10, \"to\": 1, \"relation\": \"support\"},\n    {\"from\": 11, \"to\": 10, \"relation\": \"support\"},\n    {\"from\": 12, \"to\": 10, \"relation\": \"support\"},\n    {\"from\": 13, \"to\": 1, \"relation\": \"support\"},\n    {\"from\": 14, \"to\": 1, \"relation\": \"support\"},\n    {\"from\": 15, \"to\": 1, \"relation\": \"support\"}\n  ],\n  \"removed_edges\": []\n}",
+      "step12": "{\n  \"diagram_nodes\": [\n    {\"id\": 1, \"label\": \"Examinations remain the most equal method of evaluation because examinations have proven effective throughout history.\", \"color\": \"blue\"},\n    {\"id\": 2, \"label\": \"Examinations have proven effective throughout history.\", \"color\": \"black\"},\n    {\"id\": 3, \"label\": \"We are going to introduce multiple opportunities to take exams.\", \"color\": \"black\"},\n    {\"id\": 4, \"label\": \"An example of multiple exam opportunities is the spring examination in Shanghai, where Shanghai students have two chances to take an English test and can choose the better score.\", \"color\": \"black\"},\n    {\"id\": 5, \"label\": \"Multiple exam opportunities completely change the current situation in which one exam determines a student's entire life.\", \"color\": \"black\"},\n    {\"id\": 6, \"label\": \"A second chance or multiple chances to take an examination actually allows students more opportunities to attempt the examination.\", \"color\": \"black\"},\n    {\"id\": 7, \"label\": \"Multiple exam chances do not introduce more inequality because the examinations still test students in a fair way; multiple exam chances merely give students more opportunities.\", \"color\": \"black\"},\n    {\"id\": 8, \"label\": \"Multiple exam chances avoid situations in which one simple mistake ruins a student's whole life.\", \"color\": \"black\"},\n    {\"id\": 9, \"label\": \"Multiple exam chances somewhat relieve the stress and pressure placed on students.\", \"color\": \"black\"},\n    {\"id\": 10, \"label\": \"We are also going to introduce health criteria into final exams.\", \"color\": \"black\"},\n    {\"id\": 11, \"label\": \"If students are assessed as having especially low health insurance, then points should be deducted from those students' scores.\", \"color\": \"black\"},\n    {\"id\": 12, \"label\": \"The health criterion does not mean that students need to be extremely healthy; rather, we want students to start from their own goals and to incorporate health into their own lives.\", \"color\": \"black\"},\n    {\"id\": 13, \"label\": \"A method of evaluation that has proven effective throughout history is the most equal method of evaluation.\", \"color\": \"gray\"},\n    {\"id\": 14, \"label\": \"Introducing multiple opportunities to take exams does not undermine the equality of the evaluation method.\", \"color\": \"gray\"},\n    {\"id\": 15, \"label\": \"Introducing health criteria into final exams does not undermine the equality of the evaluation method.\", \"color\": \"gray\"}\n  ],\n  \"diagram_edges\": [\n    {\"from\": 2, \"to\": 1, \"color\": \"black\", \"style\": \"solid\"},\n    {\"from\": 3, \"to\": 1, \"color\": \"black\", \"style\": \"solid\"},\n    {\"from\": 4, \"to\": 3, \"color\": \"black\", \"style\": \"solid\"},\n    {\"from\": 5, \"to\": 3, \"color\": \"black\", \"style\": \"solid\"},\n    {\"from\": 6, \"to\": 3, \"color\": \"black\", \"style\": \"solid\"},\n    {\"from\": 7, \"to\": 3, \"color\": \"black\", \"style\": \"solid\"},\n    {\"from\": 8, \"to\": 3, \"color\": \"black\", \"style\": \"solid\"},\n    {\"from\": 9, \"to\": 3, \"color\": \"black\", \"style\": \"solid\"},\n    {\"from\": 10, \"to\": 1, \"color\": \"black\", \"style\": \"solid\"},\n    {\"from\": 11, \"to\": 10, \"color\": \"black\", \"style\": \"solid\"},\n    {\"from\": 12, \"to\": 10, \"color\": \"black\", \"style\": \"solid\"},\n    {\"from\": 13, \"to\": 1, \"color\": \"black\", \"style\": \"solid\"},\n    {\"from\": 14, \"to\": 1, \"color\": \"black\", \"style\": \"solid\"},\n    {\"from\": 15, \"to\": 1, \"color\": \"black\", \"style\": \"solid\"}\n  ],\n  \"legend\": {\n    \"black_node\": \"explicit premise\",\n    \"gray_node\": \"implicit premise\",\n    \"blue_node\": \"main conclusion\",\n    \"black_edge\": \"support\",\n    \"red_edge\": \"attack\"\n  }\n}",
+      "roles": "{\n  \"position\": {\"id\": 1, \"text\": \"Examinations remain the most equal method of evaluation because examinations have proven effective throughout history.\"},\n  \"claims\": [\n    {\"id\": 2, \"text\": \"Examinations have proven effective throughout history.\", \"claim_line\": \"历史有效性\", \"gap_note\": \"\"},\n    {\"id\": 3, \"text\": \"We are going to introduce multiple opportunities to take exams.\", \"claim_line\": \"多次考试机会\", \"gap_note\": \"\"},\n    {\"id\": 10, \"text\": \"We are also going to introduce health criteria into final exams.\", \"claim_line\": \"健康标准\", \"gap_note\": \"\"}\n  ],\n  \"mechanisms\": [\n    {\"id\": 4, \"text\": \"An example of multiple exam opportunities is the spring examination in Shanghai, where Shanghai students have two chances to take an English test and can choose the better score.\", \"claim_line\": \"多次考试机会\"},\n    {\"id\": 5, \"text\": \"Multiple exam opportunities completely change the current situation in which one exam determines a student's entire life.\", \"claim_line\": \"多次考试机会\"},\n    {\"id\": 6, \"text\": \"A second chance or multiple chances to take an examination actually allows students more opportunities to attempt the examination.\", \"claim_line\": \"多次考试机会\"},\n    {\"id\": 7, \"text\": \"Multiple exam chances do not introduce more inequality because the examinations still test students in a fair way; multiple exam chances merely give students more opportunities.\", \"claim_line\": \"多次考试机会\"},\n    {\"id\": 8, \"text\": \"Multiple exam chances avoid situations in which one simple mistake ruins a student's whole life.\", \"claim_line\": \"多次考试机会\"},\n    {\"id\": 9, \"text\": \"Multiple exam chances somewhat relieve the stress and pressure placed on students.\", \"claim_line\": \"多次考试机会\"},\n    {\"id\": 11, \"text\": \"If students are assessed as having especially low health insurance, then points should be deducted from those students' scores.\", \"claim_line\": \"健康标准\"},\n    {\"id\": 12, \"text\": \"The health criterion does not mean that students need to be extremely healthy; rather, we want students to start from their own goals and to incorporate health into their own lives.\", \"claim_line\": \"健康标准\"}\n  ],\n  \"impacts\": [\n    {\"id\": 8, \"text\": \"Multiple exam chances avoid situations in which one simple mistake ruins a student's whole life.\", \"claim_line\": \"多次考试机会\", \"stakeholder\": \"学生\", \"evidence_from_original\": \"it avoids occasions of one simple mistake ruining their whole life thus causing a slippery slope in actually in actual people's face\"},\n    {\"id\": 9, \"text\": \"Multiple exam chances somewhat relieve the stress and pressure placed on students.\", \"claim_line\": \"多次考试机会\", \"stakeholder\": \"学生\", \"evidence_from_original\": \"it kind of relieves the stress and pressure that is caused on students\"}\n  ],\n  \"chains\": [\n    {\"claim_line\": \"历史有效性\", \"path\": [2, 1], \"complete\": false},\n    {\"claim_line\": \"多次考试机会\", \"path\": [3, 4, 5, 6, 7, 8, 9], \"complete\": true},\n    {\"claim_line\": \"健康标准\", \"path\": [10, 11, 12], \"complete\": false}\n  ],\n  \"structural_notes\": [\n    \"历史有效性链只有 claim（2）直接支持 position（1），缺少 mechanism 和 impact，属于光杆 claim。\",\n    \"健康标准链（10→11→12）没有落到任何群体受益/受损的 impact，原文未说明健康标准使谁受益或受损，链条不完整。\",\n    \"多次考试机会链中，组件 8 和 9 同时承担 mechanism 和 impact 角色；按原文，它们是因果链终点且明确指向学生群体，故标为 impact。\",\n    \"组件 7（不引入更多不平等）是对平等性的防御性论证，未直接指向群体利益变化，保留为 mechanism。\"\n  ]\n}"
+    }
+  }
+}

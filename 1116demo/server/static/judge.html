@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMdebate · 评委打分</title>
+<link rel="stylesheet" href="/static/judge.css">
+</head>
+<body>
+<div class="japp">
+  <header class="jhead">
+    <div class="jbrand">AMdebate · 评委</div>
+    <h1>评委打分</h1>
+    <p class="jsub">
+      复用 debate judge 的 16 项评分框架（<code>ScoringRubric</code>）。
+      这里只收集分数与理由：<b>不计算总分、不排名、不判断胜负</b>，最终结果仍由课堂讨论得出。
+    </p>
+    <div class="jmotion" id="jMotion">读取中…</div>
+    <div class="jmeta" id="jMeta"></div>
+    <p class="jwarn" id="jMismatch" hidden></p>
+  </header>
+
+  <nav class="jseats" id="jSeats" aria-label="席位列表"></nav>
+
+  <section class="jpanel" id="jPanel" hidden>
+    <div class="jpanel-head">
+      <h2><span id="jSeatName">—</span><span class="jcount" id="jCount"></span></h2>
+      <div class="jsaved" id="jSaved">未保存</div>
+    </div>
+
+    <div class="jgrid" id="jGrid"></div>
+
+    <label class="jfield">
+      <span>理由（为什么给这些分，尽量引用具体发言）</span>
+      <textarea id="jReason" rows="4"
+        placeholder="例：第二段用数字说了危害，但没给时间范围，所以 Problem Identification 给 6。"></textarea>
+    </label>
+    <label class="jfield">
+      <span>总评（可选）</span>
+      <textarea id="jComment" rows="3"
+        placeholder="整体印象与改进建议。这里不写胜负。"></textarea>
+    </label>
+
+    <div class="jactions">
+      <button class="jprimary" id="jSave" type="button">保存这一席</button>
+      <span class="jstatus" id="jStatus" role="status"></span>
+    </div>
+  </section>
+
+  <section class="jempty" id="jEmpty" hidden>
+    <h2>还没有可打分的席位</h2>
+    <p>等主持人开房并排好轮次表后，这里会列出全部席位。</p>
+    <p><a href="/">回首页</a> · <a href="/enter">身份入口</a> · <a href="/watch">观众页</a> · <a href="/b">B 分析</a></p>
+  </section>
+
+  <footer class="jfoot">
+    <a href="/b">← 回 B 分析</a>
+    <a href="/watch">观众页</a>
+    <span>评分只存在服务器；B 页与观众页都不显示分数。</span>
+  </footer>
+</div>
+<script src="/static/judge.js"></script>
+<script src="/static/back-home.js"></script>
+</body>
+</html>

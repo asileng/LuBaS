@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMdebate · OO1 · S1 对照（预览）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,"Noto Sans SC",sans-serif;background:#1a1a2e;color:#eee;height:100vh;overflow:hidden}
+#top{display:flex;align-items:center;background:#16213e;border-bottom:2px solid #333;padding:0 16px;height:46px;gap:8px;flex-shrink:0}
+#top h1{color:#e94560;font-size:15px;white-space:nowrap;margin-right:8px}
+.tab,.btn{padding:6px 12px;cursor:pointer;font-size:12px;color:#aaa;border:1px solid transparent;background:none;border-radius:4px}
+.tab:hover,.btn:hover{color:#eee;background:#0f3460}
+.tab.active,.btn.active{color:#fff;background:#0f3460;border-color:#e94560}
+#wrap{display:flex;height:calc(100vh - 46px)}
+#stage{flex:1;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 20%,#1f2947,#14182b 70%)}
+#svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#svg.dragging{cursor:grabbing}
+#side{width:320px;background:#16213e;border-left:1px solid #333;padding:12px;overflow-y:auto;flex-shrink:0;font-size:12px}
+#side h2{color:#e94560;font-size:12px;letter-spacing:.08em;margin:14px 0 6px}
+#side h2:first-child{margin-top:0}
+.cardrow{display:flex;flex-wrap:wrap;gap:6px}
+.card{background:#0f3460;border-radius:6px;padding:6px 9px;min-width:72px}
+.card b{display:block;font-size:15px;color:#fff}
+.card span{font-size:10px;color:#8fa3c8}
+.legend{display:flex;align-items:center;margin:4px 0;color:#b9c7e2;font-size:11px}
+.legend .sw{width:20px;height:10px;margin-right:7px;border-radius:2px;flex-shrink:0}
+.legend .ln{width:24px;height:3px;margin-right:7px;flex-shrink:0}
+#detail{background:#0f1b36;border:1px solid #26395f;border-radius:6px;padding:9px;line-height:1.5;min-height:70px}
+#detail .k{color:#8fa3c8}
+.chip{display:inline-block;padding:1px 6px;border-radius:9px;font-size:10px;margin:0 3px 3px 0;background:#0f3460;color:#cfd9ee}
+#merges div.m{border-bottom:1px solid #22304d;padding:5px 0;color:#b9c7e2}
+#merges .src{font-size:10px;color:#6d7fa3}
+.tooltip{position:fixed;background:#0f3460;border:1px solid #e94560;padding:9px 11px;border-radius:6px;font-size:12px;max-width:400px;display:none;pointer-events:none;z-index:200;line-height:1.5;color:#eee;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.muted{color:#6d7fa3}
+.warn{color:#fbbf24}
+.bad{color:#f87171}
+.good{color:#34d399}
+.node-label{fill:#cfd9ee;font-size:10px;pointer-events:none;text-anchor:middle}
+.node-sub{fill:#ff6b6b;font-size:9px;font-weight:bold;pointer-events:none;text-anchor:middle}
+
+</style></head><body>
+<div style="position:fixed;left:0;right:0;top:0;z-index:999;background:#0b3d2e;color:#9ff0c8;font:12px/1.6 Arial,sans-serif;padding:6px 12px;text-align:center">S1 对照预览：数据=零合并 + 话语顺序规则；渲染=已应用 N4（结论在顶部）。<b>未上线</b></div>
+<div style="height:26px"></div>
+<div id="top">
+  <h1>am12 · Argument Graph</h1>
+  <span id="tabs"></span>
+  <a class="btn" href="index.html">总览</a>
+  <a class="btn" href="quadrants.html">四象限</a>
+  <span style="flex:1"></span>
+  <button class="btn active" data-filter="all" onclick="setFilter('all')">全部</button>
+  <button class="btn" data-filter="support" onclick="setFilter('support')">只看支持</button>
+  <button class="btn" data-filter="attack" onclick="setFilter('attack')">只看攻击</button>
+  <button class="btn" id="toggle-implicit" onclick="toggleImplicit()">隐藏隐性</button>
+  <button class="btn" id="toggle-labels" onclick="toggleLabels()">隐藏文字</button>
+</div>
+<div id="wrap">
+  <div id="stage">
+    <svg id="svg"><g id="viewport"></g></svg>
+    <div class="tooltip" id="tip"></div>
+  </div>
+  <div id="side">
+    <h2>概览</h2>
+    <div class="cardrow" id="cards"></div>
+    <div id="degraded" style="margin-top:6px"></div>
+    <h2>图例</h2>
+    <div id="legend"></div>
+    <h2>选中的节点</h2>
+    <div id="detail"><span class="muted">点图上的节点</span></div>
+    <h2>论点链</h2>
+    <div id="chains"></div>
+    <h2>结构缺口</h2>
+    <div id="gaps"></div>
+    <h2>合并组</h2>
+    <div id="merges"></div>
+    <h2>全部组件</h2>
+    <div id="components"></div>
+  </div>
+</div>
+<script>
+const DATA = [{"speaker": "OO1", "side": "opp", "speech_type": "立论", "motion": "The house would reform Gaokao", "degraded": false, "nodes": [{"id": 1, "text": "This debate motion is very unbalanced from the outset because the government bears a very low burden in choosing which education reform the government wants to carry out.", "type": "premise", "explicit": true, "role": "unclassified", "claim_line": "", "stakeholder": "", "gap_note": ""}, {"id": 2, "text": "The government bears a very low burden in choosing which education reform the government wants to carry out.", "type": "premise", "explicit": true, "role": "claim", "claim_line": "动议不平衡", "stakeholder": "", "gap_note": ""}, {"id": 3, "text": "Even though the government has the authority to characterize the reform model, the government cannot be as creative as the government wants when defining what the reform will look like; the government still has to defend why the government has the incentive and the capability to carry out the reform in the manner that the government itself characterizes.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "动议不平衡", "stakeholder": "", "gap_note": ""}, {"id": 4, "text": "Otherwise, the reform plan will exist in a vacuum and will be merely utopian.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "动议不平衡", "stakeholder": "", "gap_note": ""}, {"id": 5, "text": "The opposition must prove three burdens in order to win this debate.", "type": "premise", "explicit": true, "role": "claim", "claim_line": "反方举证责任", "stakeholder": "", "gap_note": ""}, {"id": 6, "text": "The first burden the opposition must prove is why the reform is not feasible.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "反方举证责任", "stakeholder": "", "gap_note": ""}, {"id": 7, "text": "The second burden the opposition must prove is why the reform is not necessary.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "反方举证责任", "stakeholder": "", "gap_note": ""}, {"id": 8, "text": "The third burden the opposition must prove is what the likely trend of the reform is and why that trend will be bad.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "反方举证责任", "stakeholder": "", "gap_note": ""}, {"id": 9, "text": "Education reform is top-down: the government makes changes, and everyone else must make changes accordingly.", "type": "premise", "explicit": true, "role": "claim", "claim_line": "可行性", "stakeholder": "", "gap_note": ""}, {"id": 10, "text": "Therefore, the feasibility of the education reform will be relatively low.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "可行性", "stakeholder": "", "gap_note": ""}, {"id": 11, "text": "China has a very large population and a very complicated education system; when a small change is made, a huge number of people must change accordingly.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "可行性", "stakeholder": "", "gap_note": ""}, {"id": 12, "text": "The Ministry of Education must change policies, school administrations must change textbooks and curricula, students must change accordingly, and tutoring institutions and school administration processes must change as well.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "可行性", "stakeholder": "", "gap_note": ""}, {"id": 13, "text": "This means the reform will be a very long process that takes a lot of time, money, manpower, and resources; all of these constitute a high transition cost.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "可行性", "stakeholder": "", "gap_note": ""}, {"id": 14, "text": "Students will be more stressed because students have spent time preparing for one set of tests that had not been reformed, and then the school changes the whole system and students have to prepare for a new set of systems, which gives students additional stress.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "学生压力", "stakeholder": "", "gap_note": ""}, {"id": 15, "text": "Under the current system, the stress of getting high scores remains the same; when a reform occurs, students have the additional stress of learning, for example, journalism skills and speaking skills.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "学生压力", "stakeholder": "", "gap_note": ""}, {"id": 16, "text": "The education reform will be really, really bad for students themselves.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "学生压力", "stakeholder": "", "gap_note": ""}, {"id": 17, "text": "If the reform is carried out as a trial, for example with Shanghai implementing the reform first, then the reform will probably be unfair to other regions because students in the same year who are admitted to university on the same score basis are treated unfairly.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "学生压力", "stakeholder": "", "gap_note": ""}, {"id": 18, "text": "If the reform is a full reform, for example with all of China changing the system, the reform will be unfair to the next year of students because those students spent all their time preparing for the current test and then the government suddenly changes the test; those students have to start over and adapt to a new set of rules.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "学生压力", "stakeholder": "", "gap_note": ""}, {"id": 19, "text": "Even if the reform is done well and gradually, the first cohort of students that experiences the reform will be like laboratory mice because those students face a lot of uncertainty and confusion.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "学生压力", "stakeholder": "", "gap_note": ""}, {"id": 20, "text": "Added uncertainty is the last thing that anxious students want because students already have enough stress preparing for the gaokao, a very complicated and competitive examination, and students also have additional stress preparing for new reform models.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "学生压力", "stakeholder": "", "gap_note": ""}, {"id": 21, "text": "The biggest problem that the education reform brings is inequality.", "type": "premise", "explicit": true, "role": "claim", "claim_line": "不平等", "stakeholder": "", "gap_note": ""}, {"id": 22, "text": "Rich schools and rich people can adapt faster to the reform because rich schools and rich people have a lot of resources; rich schools and rich people can afford tutors and have many people helping them adapt to the new reform.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "不平等", "stakeholder": "", "gap_note": ""}, {"id": 23, "text": "In poor schools and rural areas, students and teachers only know what the current textbooks look like; poor schools and rural areas do not have the ability to change quickly because their teachers also do not know what the reform will look like.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "不平等", "stakeholder": "", "gap_note": ""}, {"id": 24, "text": "Students with the least resources will be simply excluded from the gaokao system, which is principally wrong because the gaokao system is meant to be the most unified and most standardized system, one that does not look at how rich or poor a student is or how many skills or tutors a student has.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "不平等", "stakeholder": "", "gap_note": ""}, {"id": 25, "text": "Inequality is a very big problem on the opposition side of the debate because rich people can get tutors to predict what the reform will be like next year, while poor people do not have the ability to do that.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "不平等", "stakeholder": "", "gap_note": ""}, {"id": 26, "text": "The opposition proves why the status quo is good enough because even if the current government system is not perfect, the current system is proven to be already suitable in the status quo, and the current system is the least unjust way of facing inequality because the current system focuses only on academic scores.", "type": "premise", "explicit": true, "role": "claim", "claim_line": "现状可取", "stakeholder": "", "gap_note": ""}, {"id": 27, "text": "Students do not have to take extra classes in order to get admitted to a university under the gaokao, in contrast to what is already seen in, for example, U.S. school admissions.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "现状可取", "stakeholder": "", "gap_note": ""}, {"id": 28, "text": "Even if the education reform is beneficial, the benefits of the reform are not enough to outweigh the harms of the reform.", "type": "premise", "explicit": true, "role": "claim", "claim_line": "利弊权衡", "stakeholder": "", "gap_note": ""}, {"id": 29, "text": "Students will still be more stressed on the opposition side of the debate, and therefore stability should be the most important thing for students and stakeholders.", "type": "conclusion", "explicit": true, "role": "position", "claim_line": "", "stakeholder": "", "gap_note": ""}, {"id": 30, "text": "If students will be more stressed under the reform, then stability should be the most important thing for students and stakeholders.", "type": "implicit_premise", "explicit": false, "role": "mechanism", "claim_line": "学生压力", "stakeholder": "", "gap_note": ""}, {"id": 31, "text": "Increased stress on students is a harm that counts against adopting the reform.", "type": "implicit_premise", "explicit": false, "role": "mechanism", "claim_line": "学生压力", "stakeholder": "", "gap_note": ""}], "edges": [{"from": 16, "to": 29, "relation": "support"}, {"from": 20, "to": 29, "relation": "support"}, {"from": 14, "to": 16, "relation": "support"}, {"from": 15, "to": 16, "relation": "support"}, {"from": 17, "to": 16, "relation": "support"}, {"from": 18, "to": 16, "relation": "support"}, {"from": 19, "to": 16, "relation": "support"}, {"from": 1, "to": 2, "relation": "support"}, {"from": 3, "to": 2, "relation": "attack"}, {"from": 4, "to": 3, "relation": "support"}, {"from": 5, "to": 29, "relation": "support"}, {"from": 6, "to": 5, "relation": "support"}, {"from": 7, "to": 5, "relation": "support"}, {"from": 8, "to": 5, "relation": "support"}, {"from": 9, "to": 10, "relation": "support"}, {"from": 10, "to": 6, "relation": "support"}, {"from": 11, "to": 10, "relation": "support"}, {"from": 12, "to": 11, "relation": "support"}, {"from": 13, "to": 12, "relation": "support"}, {"from": 21, "to": 8, "relation": "support"}, {"from": 22, "to": 21, "relation": "support"}, {"from": 23, "to": 21, "relation": "support"}, {"from": 24, "to": 21, "relation": "support"}, {"from": 25, "to": 21, "relation": "support"}, {"from": 26, "to": 7, "relation": "support"}, {"from": 27, "to": 26, "relation": "support"}, {"from": 28, "to": 29, "relation": "support"}, {"from": 30, "to": 29, "relation": "support"}, {"from": 31, "to": 29, "relation": "support"}], "components": [{"id": 1, "role": "major_claim", "text": "This is a very unbalanced motion from the very start because the government has a very low burden in choosing which reform they want to carry out.", "merged_into": null}, {"id": 2, "role": "premise", "text": "The government has a very low burden in choosing which reform they want to carry out.", "merged_into": null}, {"id": 3, "role": "premise", "text": "Even though the government has the fiat to characterize the model, they cannot be as creative as they want when defining what the reform is going to look like; they still have to defend why the government has the incentive and the capability to carry out the matter that they characterize themselves.", "merged_into": null}, {"id": 4, "role": "premise", "text": "Otherwise, everything is going to be in vacuum and just in utopia.", "merged_into": null}, {"id": 5, "role": "claim", "text": "There are three burdens that opposition has to prove in order to win this debate.", "merged_into": null}, {"id": 6, "role": "claim", "text": "Number one, why reform is not feasible.", "merged_into": null}, {"id": 7, "role": "claim", "text": "Number two, why the reform is no necessity.", "merged_into": null}, {"id": 8, "role": "claim", "text": "Number three, what is the likely trend of the reform and why is it going to be bad.", "merged_into": null}, {"id": 9, "role": "premise", "text": "Reform is top down: the government makes changes and everyone needs to make changes accordingly.", "merged_into": null}, {"id": 10, "role": "claim", "text": "Therefore, the feasibility is going to be relatively low.", "merged_into": null}, {"id": 11, "role": "premise", "text": "China has a very large demographic and a very complicated system; when there's a small change, a huge number of people have to change accordingly.", "merged_into": null}, {"id": 12, "role": "premise", "text": "The Ministry of Education changing policies, school administration changing textbooks and curriculum, students changing accordingly, tutoring institutions and school administration processes changing as well.", "merged_into": null}, {"id": 13, "role": "premise", "text": "This means a very long period process is going to take a lot of time, money, manpower, resources—all these are going to be a high transition cost.", "merged_into": null}, {"id": 14, "role": "premise", "text": "Students are going to be more stressed because they have spent time preparing for one set of tests that have not been reformed, and then the school changes the whole system and they have to prepare for a new set of systems, giving them additional stress.", "merged_into": null}, {"id": 15, "role": "premise", "text": "In the true world the stress for getting high scores is going to be the same; when there's a reform you have an additional stress to learn, for example, journalism skills and speaking skills.", "merged_into": null}, {"id": 16, "role": "claim", "text": "This is going to be really, really bad for students themselves.", "merged_into": null}, {"id": 17, "role": "premise", "text": "If it's supposed to be carried out in trial, for example Shanghai doing it first, then it's probably going to be unfair to other regions because students in the same year admitted to university on the same score basis are treated unfairly.", "merged_into": null}, {"id": 18, "role": "premise", "text": "If it's a full reform, for example whole China changing it, it's going to be unfair to the next year of students because they spent all their time preparing for this test and then suddenly you change it; they have to start over and adapt to a new set of rules.", "merged_into": null}, {"id": 19, "role": "premise", "text": "Even if it's done well and gradually, the first cohort that relives the reform is going to be like lab mice because they face a lot of uncertainty and confusion.", "merged_into": null}, {"id": 20, "role": "premise", "text": "This is the last thing that anxious students want because they already have enough stress preparing for the gaokao, a very complicated and competitive thing, and they also have additional stress to prepare for new reform models.", "merged_into": null}, {"id": 21, "role": "claim", "text": "The biggest problem this brings is inequality.", "merged_into": null}, {"id": 22, "role": "premise", "text": "Rich schools and rich people can adapt faster because they have a lot of resources; they can afford tutors and have many people helping them adapt to the new reform.", "merged_into": null}, {"id": 23, "role": "premise", "text": "In poor schools and rural areas, they only know what the textbooks look like; they do not have the ability to change quickly because their teachers also don't know what the reform is going to look like.", "merged_into": null}, {"id": 24, "role": "premise", "text": "Those with the least resources are going to be simply excluded from the gaokao system, which is principally wrong because the gaokao system is meant to be the most unified, the most standardized one that does not look at how rich or poor you are or how many skills or tutors you have.", "merged_into": null}, {"id": 25, "role": "premise", "text": "Inequality is a very big problem on their side of health because rich people can get tutors to predict what the reform is going to be like next year, while poor people do not have the ability to do that.", "merged_into": null}, {"id": 26, "role": "premise", "text": "We prove to you why the status quo is good enough because even if a government system is not perfect, it's proven to be already suitable in the status quo, and it's the least unjust way facing inequality because you only focus on academic scores.", "merged_into": null}, {"id": 27, "role": "premise", "text": "You don't have to go to classes in order to get admitted to a university, which is already seen in, for example, U.S. school admissions.", "merged_into": null}, {"id": 28, "role": "claim", "text": "Even if the reform is going to be beneficial, it's not enough to outweigh the harms.", "merged_into": null}, {"id": 29, "role": "claim", "text": "The students are still going to be more stressed on their side of health, and therefore stability should be the most important thing for students and stakeholders.", "merged_into": null}], "merges": [], "implicit": [{"text": "If students will be more stressed under the reform, then stability should be the most important thing for students and stakeholders.", "role": "implicit_premise", "justification": "The conclusion moves from an empirical claim about increased student stress to a normative claim that stability should be prioritized. This bridging assumption is not stated anywhere in the text but is required for the inference to be valid."}, {"text": "Increased stress on students is a harm that counts against adopting the reform.", "role": "implicit_premise", "justification": "The argument treats added stress as a reason to favor stability, but nowhere explicitly states that student stress is a relevant harm or cost that should weigh against the reform. Without this, the stress evidence would not support the stability conclusion."}], "chains": [{"claim_line": "动议不平衡", "path": [2, 3, 4], "complete": false}, {"claim_line": "反方举证责任", "path": [5, 6, 7, 8], "complete": false}, {"claim_line": "可行性", "path": [9, 10, 11, 12, 13, 6], "complete": false}, {"claim_line": "学生压力", "path": [14, 16, 29], "complete": true}, {"claim_line": "学生压力", "path": [15, 16, 29], "complete": true}, {"claim_line": "学生压力", "path": [17, 16, 29], "complete": true}, {"claim_line": "学生压力", "path": [18, 16, 29], "complete": true}, {"claim_line": "学生压力", "path": [19, 16, 29], "complete": true}, {"claim_line": "学生压力", "path": [20, 29], "complete": true}, {"claim_line": "学生压力", "path": [31, 29], "complete": true}, {"claim_line": "学生压力", "path": [30, 29], "complete": true}, {"claim_line": "不平等", "path": [22, 21, 8], "complete": false}, {"claim_line": "不平等", "path": [23, 21, 8], "complete": false}, {"claim_line": "不平等", "path": [24, 21, 8], "complete": false}, {"claim_line": "不平等", "path": [25, 21, 8], "complete": false}, {"claim_line": "现状可取", "path": [27, 26, 7], "complete": false}, {"claim_line": "利弊权衡", "path": [28, 29], "complete": true}], "gaps": ["动议不平衡链（2→3→4）无 impact，止于对政府举证负担的元层面判断。", "反方举证责任链（5→6/7/8）是元层面框架，无 impact。", "可行性链（9→10→11→12→13→6）终点是反方举证责任，无 impact。", "不平等链（22/23/24/25→21→8）终点是反方第三项举证责任，无 impact；原文虽提及贫困学生被排除，但未在结论中明确受益/受损群体。", "现状可取链（27→26→7）终点是反方第二项举证责任，无 impact。", "claim 2（政府负担低）是光杆 claim：仅由 1 支撑，且 3 攻击 2，无 impact。", "claim 5（反方三项举证责任）是光杆 claim：仅作为框架，无 impact。", "claim 9（改革自上而下）是光杆 claim：仅支撑 10，无 impact。", "claim 21（最大问题是不平等）是光杆 claim：仅支撑 8，无 impact。", "claim 26（现状可取）是光杆 claim：仅支撑 7，无 impact。", "claim 28（利不大于弊）是光杆 claim：仅支撑 29，无独立 impact。"], "meta": {"prompt_version": "46db922c", "llm_calls": 32, "elapsed_sec": 81.85, "steps_ok": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "steps_failed": [], "errors": {}, "asr_corrections": [], "duplicate_unmerged": [{"ids": [1, 2], "containment": 1.0}]}}];
+const PALETTE = ["#2ecc71","#9b59b6","#e67e22","#38bdf8","#f472b6","#a3e635","#fbbf24","#22d3ee","#fb923c","#c084fc"];
+const ROLE_COLOR = {position:"#4a90d9", implicit:"#6b7280", unclassified:"#94a3b8"};
+const ROLE_LABEL = {position:"POSITION", claim:"CLAIM", mechanism:"MECHANISM", impact:"IMPACT", implicit:"IMPLICIT", unclassified:"COMPONENT"};
+let current = 0, filter = "all", hideImplicit = false, hideLabels = false, selected = null, chainHighlight = null;
+let scale = 1, tx = 0, ty = 0;
+const svg = document.getElementById("svg");
+const viewport = document.getElementById("viewport");
+const tip = document.getElementById("tip");
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function wrap(text,n){const words=String(text||"").split(/\s+/);const lines=[];let line="";for(const w of words){if((line+" "+w).trim().length>n&&line){lines.push(line);line=w;}else{line=(line+" "+w).trim();}}if(line)lines.push(line);if(lines.length>4){lines.length=4;lines[3]=lines[3].slice(0,Math.max(0,n-1))+"…";}return lines;}
+
+function claimColors(ds){
+  const map={};let i=0;
+  for(const n of ds.nodes){if(n.claim_line&&!(n.claim_line in map)){map[n.claim_line]=PALETTE[i++%PALETTE.length];}}
+  return map;
+}
+function colorOf(n,colors){
+  if(n.role==="position")return ROLE_COLOR.position;
+  if(n.role==="implicit")return ROLE_COLOR.implicit;
+  if(n.claim_line&&colors[n.claim_line])return colors[n.claim_line];
+  return ROLE_COLOR.unclassified;
+}
+function levels(ds){
+  const incoming={};for(const e of ds.edges){(incoming[e.to]=incoming[e.to]||[]).push(e.from);}
+  const lv={};const main=(ds.nodes.find(n=>n.role==="position")||ds.nodes.find(n=>n.type==="conclusion")||{}).id;
+  if(main==null)return lv;
+  lv[main]=0;const q=[main];
+  while(q.length){const t=q.shift();for(const s of (incoming[t]||[])){const cand=lv[t]+1;if(lv[s]===undefined||cand>lv[s]){lv[s]=cand;q.push(s);}}}
+  for(const n of ds.nodes){if(lv[n.id]===undefined)lv[n.id]=Math.max(1,...Object.values(lv),1);}
+  return lv;
+}
+function shapeFor(n,x,y,color,ds){
+  const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+  const shape=document.createElementNS("http://www.w3.org/2000/svg","g");
+  shape.style.cursor="pointer";
+  shape.addEventListener("click",ev=>{ev.stopPropagation();selectNode(n.id);});
+  shape.addEventListener("mouseenter",ev=>showTip(ev,n));
+  shape.addEventListener("mousemove",ev=>moveTip(ev));
+  shape.addEventListener("mouseleave",hideTip);
+  const half=24;
+  if(n.role==="position"||n.role==="claim"){
+    const r=n.role==="position"?30:23;
+    const p=document.createElementNS("http://www.w3.org/2000/svg","polygon");
+    p.setAttribute("points",`${x},${y-r} ${x+r},${y} ${x},${y+r} ${x-r},${y}`);
+    p.setAttribute("fill",color);p.setAttribute("stroke",selected===n.id?"#fff":"rgba(255,255,255,.55)");
+    p.setAttribute("stroke-width",selected===n.id?"3":"1.6");
+    shape.appendChild(p);
+  } else if(n.role==="impact"){
+    const r=26,pts=[];
+    for(let i=0;i<6;i++){const a=Math.PI/3*i-Math.PI/2;pts.push(`${x+r*Math.cos(a)},${y+r*Math.sin(a)}`);}
+    const p=document.createElementNS("http://www.w3.org/2000/svg","polygon");
+    p.setAttribute("points",pts.join(" "));p.setAttribute("fill",color);
+    p.setAttribute("stroke",selected===n.id?"#fff":"rgba(255,255,255,.55)");p.setAttribute("stroke-width",selected===n.id?"3":"1.6");
+    shape.appendChild(p);
+  } else {
+    const w=n.role==="mechanism"?118:126,h=44;
+    const r=document.createElementNS("http://www.w3.org/2000/svg","rect");
+    r.setAttribute("x",x-w/2);r.setAttribute("y",y-h/2);r.setAttribute("width",w);r.setAttribute("height",h);r.setAttribute("rx",8);
+    const implicit=n.role==="implicit"||!n.explicit;
+    r.setAttribute("fill",implicit?"rgba(107,114,128,.35)":color);
+    r.setAttribute("stroke",selected===n.id?"#fff":(implicit?"#9ca3af":"rgba(255,255,255,.45)"));
+    r.setAttribute("stroke-width",selected===n.id?"3":"1.5");
+    if(implicit)r.setAttribute("stroke-dasharray","6 4");
+    shape.appendChild(r);
+  }
+  g.appendChild(shape);
+  if(!hideLabels){
+    const lines=wrap(n.text,20);
+    const top=y+(n.role==="position"||n.role==="claim"?34:28);
+    lines.forEach((line,i)=>{
+      const t=document.createElementNS("http://www.w3.org/2000/svg","text");
+      t.setAttribute("x",x);t.setAttribute("y",top+i*12);t.setAttribute("class","node-label");
+      if(i===0){
+        const badge=document.createElementNS("http://www.w3.org/2000/svg","tspan");
+        badge.setAttribute("fill","#8fa3c8");badge.setAttribute("font-size","8.5");badge.textContent="#" + n.id + " ";
+        t.appendChild(badge);
+      }
+      t.appendChild(document.createTextNode(line));
+      g.appendChild(t);
+    });
+    if(n.stakeholder){
+      const t=document.createElementNS("http://www.w3.org/2000/svg","text");
+      t.setAttribute("x",x);t.setAttribute("y",top+lines.length*12+3);t.setAttribute("class","node-sub");t.textContent="SH: "+n.stakeholder;g.appendChild(t);
+    }
+  }
+  return g;
+}
+function render(){
+  const ds=DATA[current];const colors=claimColors(ds);const lv=levels(ds);
+  const byLevel={};for(const n of ds.nodes){(byLevel[lv[n.id]]=byLevel[lv[n.id]]||[]).push(n);}
+  const maxLevel=Math.max(0,...Object.keys(byLevel).map(Number));
+  const maxRow=Math.max(1,...Object.values(byLevel).map(a=>a.length));
+  const W=Math.max(1180,maxRow*200),HH=140+(maxLevel+1)*160;
+  const pos={};
+  for(const key of Object.keys(byLevel)){
+    const level=Number(key);const arr=byLevel[level].sort((a,b)=>a.id-b.id);
+    arr.forEach((n,i)=>{pos[n.id]={x:(i+.5)*W/arr.length,y:80+level*160};});
+  }
+  viewport.innerHTML="";
+  const defs=document.createElementNS("http://www.w3.org/2000/svg","defs");
+  defs.innerHTML='<marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#8fa3c8"/></marker><marker id="arr-red" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#e74c3c"/></marker>';
+  viewport.appendChild(defs);
+  const nodes={};for(const n of ds.nodes)nodes[n.id]=n;
+  for(const e of ds.edges){
+    if(filter!=="all"&&e.relation!==filter)continue;
+    const a=pos[e.from],b=pos[e.to];if(!a||!b)continue;
+    const na=nodes[e.from],nb=nodes[e.to];
+    if(hideImplicit&&(na.role==="implicit"||nb.role==="implicit"))continue;
+    const attack=e.relation==="attack";
+    const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+    const x1=a.x,y1=a.y-30,x2=b.x,y2=b.y+30,my=(y1+y2)/2;
+    path.setAttribute("d",`M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`);
+    path.setAttribute("fill","none");path.setAttribute("stroke",attack?"#e74c3c":"#8fa3c8");
+    path.setAttribute("stroke-width",attack?"2.4":"1.8");path.setAttribute("opacity",attack?".95":".65");
+    if(attack)path.setAttribute("stroke-dasharray","7 5");
+    path.setAttribute("marker-end",attack?"url(#arr-red)":"url(#arr)");
+    viewport.appendChild(path);
+  }
+  for(const n of ds.nodes){
+    if(hideImplicit&&n.role==="implicit")continue;
+    const p=pos[n.id];if(!p)continue;
+    if(chainHighlight&&!chainHighlight.includes(n.id))continue;
+    viewport.appendChild(shapeFor(n,p.x,p.y,colorOf(n,colors),ds));
+  }
+  viewport.setAttribute("transform",`translate(${tx},${ty}) scale(${scale})`);
+  renderSide(ds,colors);
+  document.getElementById("tabs").innerHTML=DATA.map((d,i)=>`<button class="tab ${i===current?"active":""}" onclick="setTab(${i})">${esc(d.speaker)} · ${esc(d.speech_type)}</button>`).join("");
+}
+function renderSide(ds,colors){
+  document.getElementById("cards").innerHTML=[
+    ["组件",ds.components.length],["合并",ds.merges.length],["节点",ds.nodes.length],
+    ["边",ds.edges.length],["隐性",ds.implicit.length],["调用",ds.meta.llm_calls]
+  ].map(([k,v])=>`<div class="card"><b>${v}</b><span>${k}</span></div>`).join("");
+  const dg=document.getElementById("degraded");
+  if(ds.degraded){
+    const fails=(ds.meta.steps_failed||[]).join(", ")||"—";
+    dg.innerHTML=`<div class="warn">degraded=true · 失败步骤 ${esc(fails)}</div><div class="muted">有步骤失败或模型结果被拒绝后回退；不是分数。原因在结果 JSON 的 meta.errors 里。</div>`;
+  } else {
+    dg.innerHTML=`<div class="good">全部 12 步完成，无回退</div>`;
+  }
+  const roleLegend=[["position","POSITION / 总论点","#4a90d9"],["claim","CLAIM / 链条起点","#2ecc71"],["mechanism","MECHANISM / 中间环节","#9b59b6"],["impact","IMPACT / 链条终点","#e67e22"],["implicit","IMPLICIT / 隐性前提","#6b7280"]];
+  const lines=ds.edges.some(e=>e.relation==="attack")?[["support","support","#8fa3c8"],["attack","attack","#e74c3c"]]:[["support","support","#8fa3c8"]];
+  document.getElementById("legend").innerHTML=
+    roleLegend.map(([r,l,c])=>`<div class="legend"><span class="sw" style="background:${c}"></span>${l}</div>`).join("")+
+    lines.map(([r,l,c])=>`<div class="legend"><span class="ln" style="background:${c}"></span>${l}</div>`).join("")+
+    Object.entries(colors).map(([k,c])=>`<div class="legend"><span class="sw" style="background:${c}"></span>${esc(k)}</div>`).join("");
+  document.getElementById("chains").innerHTML=ds.chains.length?ds.chains.map((c,i)=>
+    `<div class="legend" style="cursor:pointer" onclick="highlightChain(${i})"><span class="sw" style="background:${colors[c.claim_line]||"#888"}"></span>${esc(c.claim_line)} · ${c.path.map(x=>"#"+x).join(" → ")} ${c.complete?'<span class="good">✓</span>':'<span class="warn">断</span>'}</div>`
+  ).join(""):'<span class="muted">未标注</span>';
+  document.getElementById("gaps").innerHTML=ds.gaps.length?ds.gaps.map(g=>`<div class="muted" style="margin:4px 0">· ${esc(g)}</div>`).join(""):'<span class="muted">无</span>';
+  document.getElementById("merges").innerHTML=ds.merges.map(m=>
+    `<div class="m"><b>${m.ids.map(x=>"#"+x).join(", ")}</b> → #${m.representative}<br>${esc(m.text.slice(0,150))}<div class="src">${esc(m.source)}</div></div>`
+  ).join("")||'<span class="muted">无</span>';
+  document.getElementById("components").innerHTML=ds.components.map(c=>
+    `<div style="margin:3px 0;color:${c.merged_into?"#6d7fa3":"#cfd9ee"}">#${c.id} ${c.merged_into?"→ #"+c.merged_into:""} <span class="chip">${esc(c.role)}</span>${esc(c.text.slice(0,70))}</div>`
+  ).join("");
+  if(selected!=null)selectNode(selected,true);
+}
+function selectNode(id,keep){
+  const ds=DATA[current];const n=ds.nodes.find(x=>x.id===id);if(!n)return;
+  selected=id;
+  const ins=ds.edges.filter(e=>e.to===id),outs=ds.edges.filter(e=>e.from===id);
+  const rel=(e,dir)=>`${dir==="in"?"←":"→"} #${dir==="in"?e.from:e.to} <span class="muted">${e.relation}</span>`;
+  document.getElementById("detail").innerHTML=
+    `<div><b>#${n.id}</b> <span class="chip" style="background:${ROLE_COLOR[n.role]||"#0f3460"};color:#0b1220">${ROLE_LABEL[n.role]||n.role}</span>${n.claim_line?`<span class="chip">${esc(n.claim_line)}</span>`:""}</div>
+     <div style="margin-top:6px;line-height:1.45">${esc(n.text)}</div>
+     ${n.stakeholder?`<div class="node-sub" style="text-align:left;margin-top:5px">Stakeholder: ${esc(n.stakeholder)}</div>`:""}
+     ${n.gap_note?`<div class="warn" style="margin-top:5px">缺口：${esc(n.gap_note)}</div>`:""}
+     <div class="muted" style="margin-top:6px">${ins.map(e=>rel(e,"in")).join(" · ")||"无入边"}</div>
+     <div class="muted">${outs.map(e=>rel(e,"out")).join(" · ")||"无出边"}</div>`;
+  if(!keep)render();
+}
+function highlightChain(i){
+  const c=DATA[current].chains[i];chainHighlight=chainHighlight?null:c.path;selected=null;render();
+  if(chainHighlight){document.getElementById("detail").innerHTML=`<b>链条：${esc(c.claim_line)}</b><div class="muted" style="margin-top:5px">${c.path.map(x=>"#"+x).join(" → ")}</div><div style="margin-top:5px">${c.complete?'<span class="good">完整</span>':'<span class="warn">未落到 impact</span>'}</div>`;}
+}
+function showTip(ev,n){
+  tip.innerHTML=`<b>[${ROLE_LABEL[n.role]||n.role}] #${n.id}</b><br>${esc(n.text)}`+
+    (n.claim_line?`<br><span style="color:#8fa3c8">claim_line: ${esc(n.claim_line)}</span>`:"")+
+    (n.stakeholder?`<br><span style="color:#ff6b6b;font-weight:bold">Stakeholder: ${esc(n.stakeholder)}</span>`:"");
+  tip.style.display="block";moveTip(ev);
+}
+function moveTip(ev){tip.style.left=(ev.clientX+15)+"px";tip.style.top=(ev.clientY-10)+"px";}
+function hideTip(){tip.style.display="none";}
+function setTab(i){current=i;selected=null;chainHighlight=null;scale=1;tx=0;ty=0;render();}
+function setFilter(f){filter=f;document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter===f));render();}
+function toggleImplicit(){hideImplicit=!hideImplicit;document.getElementById("toggle-implicit").classList.toggle("active",hideImplicit);render();}
+function toggleLabels(){hideLabels=!hideLabels;document.getElementById("toggle-labels").classList.toggle("active",hideLabels);render();}
+
+// pan / zoom
+let dragging=false,lastX=0,lastY=0;
+svg.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;svg.classList.add("dragging");});
+svg.addEventListener("pointermove",e=>{if(!dragging)return;tx+=e.clientX-lastX;ty+=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;viewport.setAttribute("transform",`translate(${tx},${ty}) scale(${scale})`);});
+window.addEventListener("pointerup",()=>{dragging=false;svg.classList.remove("dragging");});
+svg.addEventListener("wheel",e=>{e.preventDefault();const f=e.deltaY<0?1.1:.9;const ns=Math.min(3,Math.max(.35,scale*f));const r=svg.getBoundingClientRect();const mx=e.clientX-r.left,my=e.clientY-r.top;tx=mx-(mx-tx)*(ns/scale);ty=my-(my-ty)*(ns/scale);scale=ns;viewport.setAttribute("transform",`translate(${tx},${ty}) scale(${scale})`);},{passive:false});
+window.addEventListener("resize",()=>render());
+render();
+</script></body></html>

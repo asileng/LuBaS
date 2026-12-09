@@ -1,0 +1,449 @@
+{
+  "motion": "The house would reform Gaokao",
+  "seats": {
+    "OG1": {
+      "role": "首相",
+      "side": "gov",
+      "speech_type": "立论"
+    },
+    "OO1": {
+      "role": "反对党领袖",
+      "side": "opp",
+      "speech_type": "立论"
+    },
+    "OG2": {
+      "role": "副首相",
+      "side": "gov",
+      "speech_type": "反驳"
+    },
+    "OO2": {
+      "role": "副领袖",
+      "side": "opp",
+      "speech_type": "反驳"
+    },
+    "CG1": {
+      "role": "政府议员",
+      "side": "gov",
+      "speech_type": "extension"
+    },
+    "CO1": {
+      "role": "反对党议员",
+      "side": "opp",
+      "speech_type": "extension"
+    },
+    "CG2": {
+      "role": "政府党鞭",
+      "side": "gov",
+      "speech_type": "总结"
+    },
+    "CO2": {
+      "role": "反对党党鞭",
+      "side": "opp",
+      "speech_type": "总结"
+    }
+  },
+  "claims": [
+    {
+      "seat": "OG1",
+      "id": 3,
+      "label": "考试无法反映大学所需能力",
+      "text": "The current university admission system cannot reflect the abilities that universities require, so the current university admission system cannot tell universities whether students are prepared for university.",
+      "line": "信息不完整"
+    },
+    {
+      "seat": "OG1",
+      "id": 13,
+      "label": "分数导向教育损害心理健康",
+      "text": "The score-oriented education system puts too much pressure on students and can harm students' mental wellness.",
+      "line": "心理健康压力"
+    },
+    {
+      "seat": "OG1",
+      "id": 14,
+      "label": "信息教学资源不均致选拔不公",
+      "text": "Students have unequal access to information and teaching resources, so the current university admission system cannot serve its purpose of selecting students fairly, identifying students' potential, and preparing students for the future.",
+      "line": "资源不平等"
+    },
+    {
+      "seat": "OG1",
+      "id": 27,
+      "label": "现行信息不全对比方案信息更好",
+      "text": "The current university admission system gives universities incomplete information and encourages students to focus heavily on a single score, whereas our proposed model gives universities better information and gives students a reason to develop abilities that actually matter at university.",
+      "line": "改革方案对比"
+    },
+    {
+      "seat": "OO1",
+      "id": 1,
+      "label": "政府选择改革负担低致动议失衡",
+      "text": "The proposed motion is highly unbalanced from the outset because the government bears a very low burden in choosing which reform it wants to carry out.",
+      "line": "动议不平衡"
+    },
+    {
+      "seat": "OO1",
+      "id": 6,
+      "label": "反方须证不可行不必要及趋势坏",
+      "text": "The opposition must prove three burdens to win this debate: first, why the reform is not feasible; second, why the reform is not a necessity; and third, what the likely trend of the reform is and why that trend will be bad.",
+      "line": "反对方举证责任"
+    },
+    {
+      "seat": "OO1",
+      "id": 10,
+      "label": "自上而下转型成本高",
+      "text": "Reform is top-down: the government makes changes and everyone must change accordingly, so feasibility is relatively low. China has a very large demographic and a complicated system, so a small change requires a huge number of people to change—including the Ministry of Education, school administratio",
+      "line": "改革不可行"
+    },
+    {
+      "seat": "OO1",
+      "id": 19,
+      "label": "试点全面渐进均产生不公平",
+      "text": "Whether the reform is implemented as a trial, which is unfair to other regions admitting students on the same score; as a full reform, which is unfair to the next cohort of students who must start over under new rules; or gradually, in which the first cohort becomes lab mice facing uncertainty and c",
+      "line": "改革不公平"
+    },
+    {
+      "seat": "OO1",
+      "id": 28,
+      "label": "现行高考只看分数是最不坏方式",
+      "text": "We prove the status quo is good enough: even if a government system is not perfect, the government system is proven suitable and is the least unjust way to face inequality, since students only focus on academic scores and need not attend classes to be admitted to university, as seen in U.S. admissio",
+      "line": "现状足够好"
+    },
+    {
+      "seat": "OG2",
+      "id": 1,
+      "label": "高考改革非新制度而是小修",
+      "text": "The proposed changes to the Gaokao are not a new Gaokao system; they are small reforms to the existing Gaokao system.",
+      "line": "改革性质"
+    },
+    {
+      "seat": "OG2",
+      "id": 4,
+      "label": "降分与双减助弱势入学",
+      "text": "More equality-oriented policies, such as the double reduction policy, may be released to reduce the gap between rich and poor students. China already has low score lines for students from remote areas and a policy called yu-ke-chen-shu for students from ethnic minorities, which help disadvantaged st",
+      "line": "公平政策"
+    },
+    {
+      "seat": "OG2",
+      "id": 9,
+      "label": "身心健康是改革首要优先",
+      "text": "Health and physical and mental well-being must be the top priority in Gaokao reform and are more fundamental than other concerns such as ecology.",
+      "line": "健康优先"
+    },
+    {
+      "seat": "OG2",
+      "id": 15,
+      "label": "总分决定一切致选科功利",
+      "text": "As long as the final total Gaokao score decides everything, every form of assessment will be directed toward getting a higher score. Many students choose their subjects because they can get a higher score in those subjects or because choosing abundant physics and chemistry gives them more choices, n",
+      "line": "人才选拔"
+    },
+    {
+      "seat": "OO2",
+      "id": 3,
+      "label": "自由选科与小评分制相互矛盾",
+      "text": "The government's proposed free subject choice policy is completely opposed to the government's proposed small grading system.",
+      "line": "政策一致性"
+    },
+    {
+      "seat": "OO2",
+      "id": 4,
+      "label": "物理选考过低危及国家战略",
+      "text": "Free subject choice should be totally reformed rather than granting students unlimited freedom in choosing subjects: before 2015, fewer than 20% of students in Shanghai chose physics, and such low uptake of physics cannot meet a country's development needs, especially China's goals in advanced techn",
+      "line": "国家发展战略"
+    },
+    {
+      "seat": "OO2",
+      "id": 9,
+      "label": "学生需较长时间发现真正兴趣",
+      "text": "The government's view that universities need students who really like and really want to study their field is too realistic, because most students need a longer process to find what they are truly passionate about.",
+      "line": "学生兴趣发展"
+    },
+    {
+      "seat": "CG1",
+      "id": 3,
+      "label": "高考虽最公平但仍不够公平",
+      "text": "The Gaokao may be the most equal system currently conceivable, but the Gaokao is still not equal enough for everyone because the Gaokao causes a lot of problems.",
+      "line": "改革必要性"
+    },
+    {
+      "seat": "CG1",
+      "id": 5,
+      "label": "第一个问题关乎大学选人",
+      "text": "The first problem with the Gaokao concerns how universities choose people.",
+      "line": "区域不平等"
+    },
+    {
+      "seat": "CG1",
+      "id": 8,
+      "label": "区域不平等无法完全消除",
+      "text": "The regional inequality in the Gaokao cannot be totally eliminated.",
+      "line": "区域不平等"
+    },
+    {
+      "seat": "CG1",
+      "id": 9,
+      "label": "第二个问题关乎学生健康",
+      "text": "The second problem with the Gaokao concerns students' health.",
+      "line": "学生健康"
+    },
+    {
+      "seat": "CG1",
+      "id": 10,
+      "label": "健康最重要因社会需持续运转",
+      "text": "The Gaokao has emphasized that students' health is basically the most important thing, because society has to sustain itself; a group of geniuses who can build rockets but all die in their 30s is of no use to society.",
+      "line": "学生健康"
+    },
+    {
+      "seat": "CG1",
+      "id": 11,
+      "label": "高考造成的健康问题不可逆",
+      "text": "The health problems caused by the Gaokao and by the structure that the Gaokao brings along are irreversible for students.",
+      "line": "学生健康"
+    },
+    {
+      "seat": "CG1",
+      "id": 2,
+      "label": "高考强调国家发展与计划选才",
+      "text": "The current Gaokao has emphasized national development and the selection of people who are suitable for the national plan and for majors that the country really needs.",
+      "line": "国家计划强制"
+    },
+    {
+      "seat": "CO1",
+      "id": 11,
+      "label": "历史有效即最平等方法",
+      "text": "A method of evaluation that has worked within the test of history is (or tends to be) the most equal method of evaluation.",
+      "line": "历史检验的平等性"
+    },
+    {
+      "seat": "CG2",
+      "id": 1,
+      "label": "现行高考标准不实用需改",
+      "text": "The current Gaokao testing standard is not practical, so the Gaokao testing standard needs to be changed.",
+      "line": "考试标准不实用"
+    },
+    {
+      "seat": "CG2",
+      "id": 5,
+      "label": "中国发展需要新型人才",
+      "text": "The development of China actually requires new talented people.",
+      "line": "国家发展需要新型人才"
+    },
+    {
+      "seat": "CG2",
+      "id": 12,
+      "label": "发达与欠发达地区学生已不平等",
+      "text": "Students in developed areas and students in developing areas are already unequal under the Gaokao system, and the Gaokao system's procedural fairness is being eroded.",
+      "line": "程序公平已被侵蚀"
+    },
+    {
+      "seat": "CG2",
+      "id": 15,
+      "label": "可行性即时间资源人力代价",
+      "text": "To talk about feasibility means to talk about the sacrifice of time, the sacrifice of resources, and the sacrifice of people.",
+      "line": "可行性即代价"
+    },
+    {
+      "seat": "CO2",
+      "id": 4,
+      "label": "政府假设大学想选有能力学生",
+      "text": "The government assumes that universities want to select students who are very capable and suitable for college life.",
+      "line": "选拔目的"
+    },
+    {
+      "seat": "CO2",
+      "id": 11,
+      "label": "教育目的与选拔机制被混淆",
+      "text": "We have confused the purpose of education with the mechanism of selection: education is for knowledge and critical thinking, but the Gaokao is only a selection mechanism, and Chinese high schools are now largely structured around standard examinations.",
+      "line": "教育目的混淆"
+    }
+  ],
+  "relations": [
+    {
+      "from_seat": "OO1",
+      "from_id": 28,
+      "to_seat": "OG1",
+      "to_id": 14,
+      "type": "attack",
+      "note": "称现状虽不完美但最不坏，反驳资源不公即需改革",
+      "quote": "the government system is proven suitable and is the least unjust way to face inequality"
+    },
+    {
+      "from_seat": "OO1",
+      "from_id": 10,
+      "to_seat": "OG1",
+      "to_id": 27,
+      "type": "attack",
+      "note": "指自上而下改革成本高，质疑改革方案可行性",
+      "quote": "Reform is top-down: the government makes changes and everyone must change accordingly, so feasibility is relatively low"
+    },
+    {
+      "from_seat": "OO1",
+      "from_id": 19,
+      "to_seat": "OG1",
+      "to_id": 27,
+      "type": "attack",
+      "note": "指试点、全面、渐进三种实施都产生不公平",
+      "quote": "Whether the reform is implemented as a trial, which is unfair to other regions"
+    },
+    {
+      "from_seat": "OG2",
+      "from_id": 15,
+      "to_seat": "OG1",
+      "to_id": 3,
+      "type": "extend",
+      "note": "延伸称总分决定一切使所有考核都功利化",
+      "quote": "As long as the final total Gaokao score decides everything, every form of assessment will be directed toward getting a higher score"
+    },
+    {
+      "from_seat": "OG2",
+      "from_id": 1,
+      "to_seat": "OO1",
+      "to_id": 10,
+      "type": "answer",
+      "note": "称改革只是小修而非新制度，降低转型成本",
+      "quote": "they are small reforms to the existing Gaokao system"
+    },
+    {
+      "from_seat": "OG2",
+      "from_id": 4,
+      "to_seat": "OO1",
+      "to_id": 28,
+      "type": "answer",
+      "note": "举降分与少数民族政策说明已有公平措施",
+      "quote": "China already has low score lines for students from remote areas"
+    },
+    {
+      "from_seat": "OO2",
+      "from_id": 9,
+      "to_seat": "OG1",
+      "to_id": 3,
+      "type": "attack",
+      "note": "称学生需更长时间发现兴趣，反驳按兴趣选人可行",
+      "quote": "most students need a longer process to find what they are truly passionate about"
+    },
+    {
+      "from_seat": "OO2",
+      "from_id": 3,
+      "to_seat": "OG2",
+      "to_id": 1,
+      "type": "attack",
+      "note": "指自由选科与小评分制互相矛盾，质疑方案一致性",
+      "quote": "The government's proposed free subject choice policy is completely opposed to the government's proposed small grading system"
+    },
+    {
+      "from_seat": "OO2",
+      "from_id": 4,
+      "to_seat": "OG2",
+      "to_id": 15,
+      "type": "attack",
+      "note": "举上海物理选考不足两成，反驳自由选科合理",
+      "quote": "before 2015, fewer than 20% of students in Shanghai chose physics"
+    },
+    {
+      "from_seat": "CG1",
+      "from_id": 8,
+      "to_seat": "OG1",
+      "to_id": 14,
+      "type": "concede",
+      "note": "承认区域不平等无法完全消除，转向其他问题",
+      "quote": "The regional inequality in the Gaokao cannot be totally eliminated"
+    },
+    {
+      "from_seat": "CG1",
+      "from_id": 10,
+      "to_seat": "OG1",
+      "to_id": 13,
+      "type": "extend",
+      "note": "接心理健康点，延伸为社会需持续运转故健康最重要",
+      "quote": "a group of geniuses who can build rockets but all die in their 30s is of no use to society"
+    },
+    {
+      "from_seat": "CG1",
+      "from_id": 11,
+      "to_seat": "OG1",
+      "to_id": 13,
+      "type": "extend",
+      "note": "延伸称高考造成的健康问题对学生不可逆",
+      "quote": "The health problems caused by the Gaokao and by the structure that the Gaokao brings along are irreversible"
+    },
+    {
+      "from_seat": "CG1",
+      "from_id": 3,
+      "to_seat": "OO1",
+      "to_id": 28,
+      "type": "concede",
+      "note": "承认高考最公平，但称仍不够公平需改革",
+      "quote": "The Gaokao may be the most equal system currently conceivable, but the Gaokao is still not equal enough"
+    },
+    {
+      "from_seat": "CG1",
+      "from_id": 2,
+      "to_seat": "OO2",
+      "to_id": 4,
+      "type": "extend",
+      "note": "借国家需求点，称现行高考本就强调国家计划选才",
+      "quote": "The current Gaokao has emphasized national development and the selection of people who are suitable for the national plan"
+    },
+    {
+      "from_seat": "CO1",
+      "from_id": 11,
+      "to_seat": "OO1",
+      "to_id": 28,
+      "type": "extend",
+      "note": "借现状足够好，延伸为历史检验的方法最平等",
+      "quote": "A method of evaluation that has worked within the test of history is (or tends to be) the most equal method of evaluation"
+    },
+    {
+      "from_seat": "CG2",
+      "from_id": 1,
+      "to_seat": "OO1",
+      "to_id": 28,
+      "type": "attack",
+      "note": "指现行考试标准不实用，反驳现状足够好",
+      "quote": "The current Gaokao testing standard is not practical, so the Gaokao testing standard needs to be changed"
+    },
+    {
+      "from_seat": "CG2",
+      "from_id": 15,
+      "to_seat": "OO1",
+      "to_id": 10,
+      "type": "answer",
+      "note": "重新定义可行性为时间资源人力代价，回应成本论",
+      "quote": "To talk about feasibility means to talk about the sacrifice of time, the sacrifice of resources, and the sacrifice of people"
+    },
+    {
+      "from_seat": "CG2",
+      "from_id": 5,
+      "to_seat": "OO2",
+      "to_id": 4,
+      "type": "extend",
+      "note": "接国家发展需求，延伸为中国需要新型人才",
+      "quote": "The development of China actually requires new talented people"
+    },
+    {
+      "from_seat": "CG2",
+      "from_id": 12,
+      "to_seat": "CG1",
+      "to_id": 8,
+      "type": "attack",
+      "note": "称发达与欠发达地区已不平等，程序公平被侵蚀",
+      "quote": "Students in developed areas and students in developing areas are already unequal under the Gaokao system"
+    },
+    {
+      "from_seat": "CO2",
+      "from_id": 4,
+      "to_seat": "OG1",
+      "to_id": 3,
+      "type": "attack",
+      "note": "指政府假设大学想选有能力学生，质疑其前提",
+      "quote": "The government assumes that universities want to select students who are very capable and suitable for college life"
+    },
+    {
+      "from_seat": "CO2",
+      "from_id": 11,
+      "to_seat": "OG1",
+      "to_id": 27,
+      "type": "attack",
+      "note": "指混淆教育目的与选拔机制，反驳改革方案逻辑",
+      "quote": "We have confused the purpose of education with the mechanism of selection"
+    }
+  ],
+  "dropped": 0
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMdebate · 房间档案</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/host.css">
+<style>
+  .ar-card{background:#16213e;border:1px solid #26395f;border-radius:10px;padding:14px 16px;margin:10px 0}
+  .ar-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  .ar-id{font-family:monospace;letter-spacing:.08em;color:#e94560;font-weight:700}
+  .ar-stats{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#8fa3c8;margin:6px 0}
+  .ar-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .ar-turn{border-top:1px solid #26395f;padding:12px 0}
+  .ar-turn h3{margin:0 0 6px;font-size:15px}
+  .ar-text{white-space:pre-wrap;word-break:break-word;background:#0f1b36;border:1px solid #26395f;
+    border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.6;color:#c9d6ef}
+  .ar-kv{font-size:12px;color:#8fa3c8;margin:6px 0}
+  .ar-item{border-left:2px solid #e94560;padding:4px 10px;margin:6px 0;font-size:13px}
+  .ar-fix{color:#34d399}
+  .ar-empty{padding:18px;color:#8fa3c8;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap h-wrap">
+  <header class="h-head">
+    <div class="h-head-main">
+      <div class="brand">AMdebate · 房间档案</div>
+      <h1 class="h-title">房间<span>档案</span></h1>
+      <div class="hint">
+        <a href="/host">← 主持人页</a> ·
+        <a href="/">首页</a> ·
+        <a href="/enter">身份入口</a> ·
+        <button class="tiny" id="refreshBtn">刷新</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="listBox" class="panel">
+    <div class="panel-title">已归档的房间 <span class="hint" id="listCount"></span></div>
+    <div id="roomList"><div class="ar-empty">读取中…</div></div>
+    <p class="hint">每次开房、切房、改状态都会自动归档；退出当前房间不会丢数据。</p>
+  </section>
+
+  <section id="detailBox" class="hidden">
+    <div class="panel">
+      <div class="panel-title">
+        <span id="arTitle">房间</span>
+        <span class="hint" id="arMeta"></span>
+      </div>
+      <div class="ar-actions">
+        <button class="primary" id="loadBtn">载入为当前房间（可回设置页重排）</button>
+        <a class="hint" href="/rooms">← 返回房间列表</a>
+      </div>
+      <p class="hint">载入不会删除档案中的任何数据；已移除的段落仍留在本页底部。</p>
+    </div>
+    <div id="arTurns"></div>
+    <div class="panel" id="detachedBox">
+      <div class="panel-title">已移除的段落（数据保留）</div>
+      <div id="arDetached"></div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/static/archive.js"></script>
+<script src="/static/back-home.js"></script>
+</body>
+</html>

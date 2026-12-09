@@ -1,0 +1,75 @@
+{
+  "prompt_version": "labels-v2-zh-en",
+  "conclusion_id": 4,
+  "nodes": {
+    "1": {
+      "label": "现行高考标准不实用需改",
+      "label_en": "Current Gaokao Standard Impractical",
+      "crei": "C",
+      "why": "提出标准不实用并主张改变"
+    },
+    "2": {
+      "label": "增加考试机会缓解压力促公平",
+      "label_en": "More Chances Ease Pressure Fairness",
+      "crei": "R",
+      "why": "解释增加机会如何缓解压力与公平"
+    },
+    "4": {
+      "label": "呼吁更多高考制度改革",
+      "label_en": "Call For More Gaokao Reforms",
+      "crei": "C",
+      "why": "发言者明确提出的改革主张"
+    },
+    "5": {
+      "label": "中国发展需要新型人才",
+      "label_en": "China Needs New Talents",
+      "crei": "C",
+      "why": "国家发展需要新人才的分论点"
+    },
+    "6": {
+      "label": "改革高考有益学生身心减负",
+      "label_en": "Reform Benefits Student Wellbeing",
+      "crei": "R",
+      "why": "解释改革如何改善身心与减负"
+    },
+    "11": {
+      "label": "反方称高考最公平助寒门",
+      "label_en": "Opposition Claims Gaokao Fairest",
+      "crei": "R",
+      "why": "转述反方公平性论证"
+    },
+    "12": {
+      "label": "发达与欠发达地区学生已不平等",
+      "label_en": "Regional Students Already Unequal",
+      "crei": "C",
+      "why": "主张程序公平正被侵蚀"
+    },
+    "15": {
+      "label": "可行性即时间资源人力代价",
+      "label_en": "Feasibility Means Sacrifices",
+      "crei": "R",
+      "why": "界定可行性为三类牺牲"
+    },
+    "16": {
+      "label": "标准不实用则应推动改革",
+      "label_en": "Impractical Standard Justifies Reform",
+      "crei": "R",
+      "why": "由标准问题推出改革主张"
+    },
+    "17": {
+      "label": "改革有益学生则支持改革",
+      "label_en": "Student Benefits Support Reform",
+      "crei": "R",
+      "why": "由学生受益推出支持改革"
+    }
+  },
+  "line_en": {
+    "考试标准不实用": "Impractical Standard",
+    "国家发展需要新型人才": "New Talent Needs",
+    "学生身心健康与减负": "Student Wellbeing",
+    "程序公平已被侵蚀": "Eroded Fairness",
+    "可行性即代价": "Feasibility Costs"
+  },
+  "problems": [],
+  "line_missing": []
+}

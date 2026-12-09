@@ -1,0 +1,1532 @@
+{
+  "speaker": "CG1",
+  "side": "gov",
+  "speech_type": "extension",
+  "motion": "This house regrets the emphasis on sacrificing when determining the moral value of actions.",
+  "structure": {
+    "step1_argumentative_components": [
+      {
+        "id": 1,
+        "text": "The worst crimes in the history of humanity are committed, not out of evil, but out of arrogance.",
+        "role": "major_claim",
+        "note": "Overarching thesis framing the entire speech: arrogance, not evil, is the root of the worst harms.",
+        "explicit": true
+      },
+      {
+        "id": 2,
+        "text": "Arrogance-driven harm occurs when a parent forces a child to toil and attend extracurricular courses without rest, or when an abusive coach tells you to be grateful for what he has sacrificed for you.",
+        "role": "premise",
+        "note": "Example illustrating arrogance-driven harm; supports the major claim.",
+        "explicit": true
+      },
+      {
+        "id": 3,
+        "text": "It is when the abusive coach tells you to be grateful for what he has sacrificed for you.",
+        "role": "premise",
+        "note": "Second example of arrogance-driven harm; supports the major claim.",
+        "explicit": true
+      },
+      {
+        "id": 4,
+        "text": "Morality and law are separate spheres: when coercive power exists, there is no need for morality.",
+        "role": "claim",
+        "note": "Framing claim establishing that coercion and morality operate independently.",
+        "explicit": true
+      },
+      {
+        "id": 5,
+        "text": "When coercive power exists, there is no need for morality.",
+        "role": "premise",
+        "note": "Reason supporting the separation of morality and law.",
+        "explicit": true
+      },
+      {
+        "id": 6,
+        "text": "The separation of morality and law is shown symmetrically: conscription occurs because the state has coercive power and violence to suppress disobedience; oppression of minorities through legal structures occurs because wealthy individuals with automatic media control have no economic incentive to allocate resources to them; and the state has the capacity for indoctrination through how history is constructed in textbooks, so control operates not only through morality.",
+        "role": "premise",
+        "note": "First reason for the separation claim: state coercion replaces moral suasion.",
+        "explicit": true
+      },
+      {
+        "id": 7,
+        "text": "Oppression of minority through legal structures occurs symmetrically because there is no economic incentive for wealthy individuals with automatic control over media to allocate resources to them.",
+        "role": "premise",
+        "note": "Second reason for the separation claim: legal/economic coercion substitutes for morality.",
+        "explicit": true
+      },
+      {
+        "id": 8,
+        "text": "The state crucially has the capacity for indoctrination, so it's not just through the venue of morality. It's also through the venue of how history is constructed, with written in the text books.",
+        "role": "premise",
+        "note": "Third reason for the separation claim: indoctrination is another non-moral mechanism of control.",
+        "explicit": true
+      },
+      {
+        "id": 9,
+        "text": "The opening government's national identity formation argument is quite nonsensical. The opposing side has contradictory characterizations: the opening opposition says in the opening opposition's first speech that it is natural to want to sacrifice but says in the opening opposition's second speech that it is natural to be selfish and not sacrifice; the opening government says in the prime minister's speech that the minority is forced to sacrifice but says in the deputy prime minister's speech that the elite is told to sacrifice and is glorified. The opposing side must pick one characterization.",
+        "role": "other",
+        "note": "Dismissive aside attacking the opposing framing; not a standalone argumentative component.",
+        "explicit": true
+      },
+      {
+        "id": 10,
+        "text": "Morality shapes our decisions in daily life, social interactions, and personal choices because these spheres are not subjugated to state coercion; the family and friends are most proximate—you live and converse with them daily—so their opinions and perceptions are what you care about and what define the morality you hold for yourself.",
+        "role": "claim",
+        "note": "Positive account of where morality operates, complementing the separation framing.",
+        "explicit": true
+      },
+      {
+        "id": 11,
+        "text": "Because the family is most proximate, because friends are most proximate, because you everyday die with them and have conversations with them, these are the people whose opinion and perception of you, you care about, these are the people who define morality that you view for yourself.",
+        "role": "premise",
+        "note": "Supports the claim that morality operates in proximate, non-coercive spheres.",
+        "explicit": true
+      },
+      {
+        "id": 12,
+        "text": "Sacrifice happens on the margins—not just life versus death—so war is not the most important impact in this realm, especially since it is unclear whether more war has good or bad consequences overall.",
+        "role": "claim",
+        "note": "Framing claim that sacrifice is about everyday marginal trade-offs, not extreme life-or-death cases.",
+        "explicit": true
+      },
+      {
+        "id": 13,
+        "text": "It's unclear if more war has good or bad consequences overall for the world, as the opening deadlock has pointed out.",
+        "role": "premise",
+        "note": "Supports the marginal-sacrifice framing by undermining the war-centric view.",
+        "explicit": true
+      },
+      {
+        "id": 14,
+        "text": "Marginal sacrifice includes mothers sacrificing themselves to care for children and take them to the best extracurricular classes; people choosing to be teachers and being told they are nobly sacrificing themselves; and people donating to a particular organization or working for a charity being shielded from accountability because they are told they are noble and moral.",
+        "role": "premise",
+        "note": "Example of marginal sacrifice illustrating the framing claim.",
+        "explicit": true
+      },
+      {
+        "id": 15,
+        "text": "It is people choosing to be teachers, being told that they're sacrificing themselves and they're for noble.",
+        "role": "premise",
+        "note": "Example of marginal sacrifice illustrating the framing claim.",
+        "explicit": true
+      },
+      {
+        "id": 16,
+        "text": "It is people that donate to one particular organization or work for one particular charity, being automatically shielded from accountability because they're told that they're noble and that they are moral.",
+        "role": "premise",
+        "note": "Example of marginal sacrifice that also introduces the accountability-shielding theme.",
+        "explicit": true
+      },
+      {
+        "id": 17,
+        "text": "It is unlikely that the most vulnerable are forced to sacrifice due to this narrative: they are already controlled through state infrastructures; they lack capacity to act, so little is pragmatically demanded of them; basic empathy leads most people to recognize that those living the worst lives should not be asked to sacrifice further; and poor people prioritize self-preservation and putting food on the table over moral standing to the public, which is a privileged and elitist consideration.",
+        "role": "claim",
+        "note": "Claim about who is targeted by the sacrifice narrative: not the most vulnerable.",
+        "explicit": true
+      },
+      {
+        "id": 18,
+        "text": "Those that are most vulnerable are already controlled either way, through state infrastructures.",
+        "role": "premise",
+        "note": "First reason supporting the claim that the vulnerable are not the target of the sacrifice narrative.",
+        "explicit": true
+      },
+      {
+        "id": 19,
+        "text": "There is no capacity for those that are most vulnerable to act, so it is unlikely that people demand much from them on a pragmatic basis.",
+        "role": "premise",
+        "note": "Second reason supporting the claim about the vulnerable.",
+        "explicit": true
+      },
+      {
+        "id": 20,
+        "text": "People have basic empathy... it is likely that the majority of people recognize that those who live the worst and poorest lives should not be demanded to sacrifice even further.",
+        "role": "premise",
+        "note": "Third reason supporting the claim about the vulnerable.",
+        "explicit": true
+      },
+      {
+        "id": 21,
+        "text": "Oftentimes you as poor people living in poverty do not care when self-preservation is a priority, when putting food on the table is a priority rather than how moral you are to the general public, which is a very privileged and elitist consideration.",
+        "role": "premise",
+        "note": "Fourth reason supporting the claim about the vulnerable.",
+        "explicit": true
+      },
+      {
+        "id": 22,
+        "text": "The opposing side has contradictory characterizations: OO says at OO it is natural to want to sacrifice but at DLO that it is natural to be selfish and not sacrifice; opening government says at PM the minority is forced to sacrifice but at DPM the elite is told to sacrifice and glorified. They must pick one characterization.",
+        "role": "premise",
+        "note": "Attacks the opposing side's internal consistency to bolster the speaker's characterization.",
+        "explicit": true
+      },
+      {
+        "id": 23,
+        "text": "The likely counterfactual is that those with privilege and power are told sacrifice makes them noble and morally good; engaging OO's best case—where privileged white people are told sacrifice is noble—we can show why that is actively harmful.",
+        "role": "claim",
+        "note": "Central claim: the sacrifice narrative targets the privileged and powerful, not the vulnerable.",
+        "explicit": true
+      },
+      {
+        "id": 24,
+        "text": "Opening government also has a conflict in characterization: at PM they say the elite, at DPM they say the elite is told to sacrifice and therefore they are glorified; at PM they say the minority is forced to sacrifice. So they also have to pick one characterization.",
+        "role": "premise",
+        "note": "Attacks the opposing side's inconsistent characterization to support the speaker's counterfactual.",
+        "explicit": true
+      },
+      {
+        "id": 25,
+        "text": "This characterization deals with OO's best case, that is to say in the best case when those with privilege and power, the white privileged people, are told that sacrifice is noble. So why don't you flip OO's case and prove to you why that is actively harmful?",
+        "role": "other",
+        "note": "Methodological framing: engages the opponent's best case and announces the harm argument.",
+        "explicit": true
+      },
+      {
+        "id": 26,
+        "text": "Privileged individuals are likely to intervene in others' affairs in the name of sacrifice because: it is intensely satisfying and makes them feel like a savior; as social animals they want respect and to tell others of their good deeds; it gives moral superiority and reinforces ego; they expect reciprocity (e.g., children must repay sacrifices); and socially constructed meaning makes purely self-interested life feel empty, motivating helping others in the name of sacrifice.",
+        "role": "claim",
+        "note": "Claim introducing the extension on why privileged intervention is likely.",
+        "explicit": true
+      },
+      {
+        "id": 27,
+        "text": "Taking time off your own interests and intervening in the affairs of others in an attempt to help them makes you feel moral and noble because that is precisely what the narrative is. It makes you feel like the savior. So first it is intensely satisfying.",
+        "role": "premise",
+        "note": "First reason for the intervention claim: psychological satisfaction of saviorhood.",
+        "explicit": true
+      },
+      {
+        "id": 28,
+        "text": "Humans are social animals. They want the respect of others. They want to tell other people about this good thing they have done. Therefore people have the automatic incentive to intervene in the affairs of others.",
+        "role": "premise",
+        "note": "Second reason for the intervention claim: social reward and status.",
+        "explicit": true
+      },
+      {
+        "id": 29,
+        "text": "It often gives you a sense of moral superiority. The fact that you are helping someone who needs to be helped means that they are vulnerable and you are superior. It reinforces your ego and proves you are strong and powerful.",
+        "role": "premise",
+        "note": "Third reason for the intervention claim: ego reinforcement and moral superiority.",
+        "explicit": true
+      },
+      {
+        "id": 30,
+        "text": "There is the expectation of reciprocity. At the point where you helped your child a lot, you sacrificed a lot for your child, the moral narrative is your child has to buy into that morality and therefore give you better conditions for the rest of your life. And you want that.",
+        "role": "premise",
+        "note": "Fourth reason for the intervention claim: expectation of reciprocal benefit.",
+        "explicit": true
+      },
+      {
+        "id": 31,
+        "text": "Meaning is constructed socially. Oftentimes you do care about how other people view you. You feel like it is empty if you are just helping yourself. The emptiness of being alone in catering to selfish interests motivates people to care about other people to help them in the name of sacrifice.",
+        "role": "premise",
+        "note": "Fifth reason for the intervention claim: socially constructed meaning and fear of emptiness.",
+        "explicit": true
+      },
+      {
+        "id": 32,
+        "text": "There is no contradiction. People are naturally selfish. Yet materially, the distance is privileged, the painful action that is sacrificed. So we get social support for empathy and fulfillment.",
+        "role": "other",
+        "note": "Defensive clarification reconciling natural selfishness with the sacrifice narrative; supports the coherence of the case.",
+        "explicit": true
+      },
+      {
+        "id": 33,
+        "text": "Privileged intervention is likely to be bad because it takes away the autonomy of the least privileged, who understand their own interests best, whereas interveners lack knowledge of their circumstances and assume they need the same things—compounded by generational gaps, different environments, and different positions of power and interests.",
+        "role": "claim",
+        "note": "Claim introducing the harm analysis of privileged intervention.",
+        "explicit": true
+      },
+      {
+        "id": 34,
+        "text": "It takes away from the autonomy of those that are least privileged. People that understand themselves and their own interests best versus you, who have no knowledge of their circumstances, who assume that they need the same thing that you do.",
+        "role": "premise",
+        "note": "First harm: erosion of autonomy of the least privileged.",
+        "explicit": true
+      },
+      {
+        "id": 35,
+        "text": "You are often born in different times, so you have a generational gap. You are born in different environments, you occupy different positions of power and have very different interests.",
+        "role": "premise",
+        "note": "Supports the autonomy-harm premise by explaining the epistemic gap between interveners and recipients.",
+        "explicit": true
+      },
+      {
+        "id": 36,
+        "text": "Intervention is worse than inaction: it traumatizes children told they are never good enough and sent to endless classes without rest, denying their ability to explore life as they wish; while there is a moral obligation to prevent harm rather than create happiness and a legal obligation to do the minimum for kids, the opposing moral obligation often creates massive harms children experience.",
+        "role": "premise",
+        "note": "Comparative harm: intervention produces trauma and denies exploration, worse than inaction.",
+        "explicit": true
+      },
+      {
+        "id": 37,
+        "text": "On our side, maybe you don't create happiness. But there is a moral obligation to prevent harm rather than create happiness. There is a legal obligation to do the minimum for your kids. But on their side, that moral obligation is not the only thing that is left to do. The moral obligation often creates massive harms that children experience.",
+        "role": "premise",
+        "note": "Supports the comparative harm claim: preventing harm is obligatory, creating happiness is not; the opposing moral obligation generates harm.",
+        "explicit": true
+      },
+      {
+        "id": 38,
+        "text": "The sacrifice narrative shields actors from accountability because people emphasize that you sacrificed rather than the consequences of your actions—so a really bad abusive teacher who sacrificed time and energy is shielded from blame.",
+        "role": "premise",
+        "note": "Second harm: the sacrifice narrative shields actors from accountability.",
+        "explicit": true
+      },
+      {
+        "id": 39,
+        "text": "If you are a really bad abusive teacher, but you sacrificed all your time and energy to teach, then you are shielded from blame.",
+        "role": "premise",
+        "note": "Illustrative example supporting the accountability-shielding premise.",
+        "explicit": true
+      },
+      {
+        "id": 40,
+        "text": "Accountability shielding has two consequences: individuals have no incentive to do good, only to do what makes them feel best; and institutions such as charities, churches, and schools face much less accountability.",
+        "role": "premise",
+        "note": "Consequence of accountability shielding: perverse individual incentives.",
+        "explicit": true
+      },
+      {
+        "id": 41,
+        "text": "Secondly, charities, churches, schools, all these institutions face much less accountability on their side.",
+        "role": "premise",
+        "note": "Consequence of accountability shielding: reduced institutional accountability.",
+        "explicit": true
+      }
+    ],
+    "step2_merge_components": [
+      {
+        "merge_ids": [
+          2,
+          3
+        ],
+        "merged_text": "Arrogance-driven harm occurs when a parent forces a child to toil and attend extracurricular courses without rest, or when an abusive coach tells you to be grateful for what he has sacrificed for you.",
+        "justification": "Both are parallel examples elaborating the same point (arrogance-driven harm) within the same line of reasoning supporting the major claim.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          4,
+          5
+        ],
+        "merged_text": "Morality and law are separate spheres: when coercive power exists, there is no need for morality.",
+        "justification": "Component 5 is the direct reason/elaboration of the separation claim in 4; they form a coherent reasoning chain.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          6,
+          7,
+          8
+        ],
+        "merged_text": "The separation of morality and law is shown symmetrically: conscription occurs because the state has coercive power and violence to suppress disobedience; oppression of minorities through legal structures occurs because wealthy individuals with automatic media control have no economic incentive to allocate resources to them; and the state has the capacity for indoctrination through how history is constructed in textbooks, so control operates not only through morality.",
+        "justification": "All three are parallel reasons supporting the same separation claim (4-5), elaborating the same point within one line of reasoning.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          10,
+          11
+        ],
+        "merged_text": "Morality shapes our decisions in daily life, social interactions, and personal choices because these spheres are not subjugated to state coercion; the family and friends are most proximate—you live and converse with them daily—so their opinions and perceptions are what you care about and what define the morality you hold for yourself.",
+        "justification": "Component 11 is the supporting premise/elaboration of the claim in 10; they form a coherent reasoning chain.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          12,
+          13
+        ],
+        "merged_text": "Sacrifice happens on the margins—not just life versus death—so war is not the most important impact in this realm, especially since it is unclear whether more war has good or bad consequences overall.",
+        "justification": "Component 13 supports and elaborates the marginal-sacrifice framing claim in 12.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          14,
+          15,
+          16
+        ],
+        "merged_text": "Marginal sacrifice includes mothers sacrificing themselves to care for children and take them to the best extracurricular classes; people choosing to be teachers and being told they are nobly sacrificing themselves; and people donating to a particular organization or working for a charity being shielded from accountability because they are told they are noble and moral.",
+        "justification": "All three are parallel examples illustrating the same marginal-sacrifice framing claim.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          17,
+          18,
+          19,
+          20,
+          21
+        ],
+        "merged_text": "It is unlikely that the most vulnerable are forced to sacrifice due to this narrative: they are already controlled through state infrastructures; they lack capacity to act, so little is pragmatically demanded of them; basic empathy leads most people to recognize that those living the worst lives should not be asked to sacrifice further; and poor people prioritize self-preservation and putting food on the table over moral standing to the public, which is a privileged and elitist consideration.",
+        "justification": "Components 18-21 are parallel reasons supporting the claim in 17; they elaborate the same point within one line of reasoning.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          22,
+          24
+        ],
+        "merged_text": "The opposing side has contradictory characterizations: OO says at OO it is natural to want to sacrifice but at DLO that it is natural to be selfish and not sacrifice; opening government says at PM the minority is forced to sacrifice but at DPM the elite is told to sacrifice and glorified. They must pick one characterization.",
+        "justification": "Both are parallel internal-consistency attacks on the opposing side's characterization, serving the same argumentative function.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          23,
+          25
+        ],
+        "merged_text": "The likely counterfactual is that those with privilege and power are told sacrifice makes them noble and morally good; engaging OO's best case—where privileged white people are told sacrifice is noble—we can show why that is actively harmful.",
+        "justification": "Component 25 is methodological framing that directly sets up and elaborates the counterfactual claim in 23.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "merged_text": "Privileged individuals are likely to intervene in others' affairs in the name of sacrifice because: it is intensely satisfying and makes them feel like a savior; as social animals they want respect and to tell others of their good deeds; it gives moral superiority and reinforces ego; they expect reciprocity (e.g., children must repay sacrifices); and socially constructed meaning makes purely self-interested life feel empty, motivating helping others in the name of sacrifice.",
+        "justification": "Components 27-31 are parallel reasons supporting the intervention claim in 26; they elaborate the same point within one line of reasoning.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          33,
+          34,
+          35
+        ],
+        "merged_text": "Privileged intervention is likely to be bad because it takes away the autonomy of the least privileged, who understand their own interests best, whereas interveners lack knowledge of their circumstances and assume they need the same things—compounded by generational gaps, different environments, and different positions of power and interests.",
+        "justification": "Component 35 supports and elaborates the autonomy-harm premise in 34, which supports the harm claim in 33; they form a coherent reasoning chain.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          36,
+          37
+        ],
+        "merged_text": "Intervention is worse than inaction: it traumatizes children told they are never good enough and sent to endless classes without rest, denying their ability to explore life as they wish; while there is a moral obligation to prevent harm rather than create happiness and a legal obligation to do the minimum for kids, the opposing moral obligation often creates massive harms children experience.",
+        "justification": "Component 37 supports and elaborates the comparative harm claim in 36.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          38,
+          39
+        ],
+        "merged_text": "The sacrifice narrative shields actors from accountability because people emphasize that you sacrificed rather than the consequences of your actions—so a really bad abusive teacher who sacrificed time and energy is shielded from blame.",
+        "justification": "Component 39 is an illustrative example supporting the accountability-shielding premise in 38.",
+        "source": "model"
+      },
+      {
+        "merge_ids": [
+          40,
+          41
+        ],
+        "merged_text": "Accountability shielding has two consequences: individuals have no incentive to do good, only to do what makes them feel best; and institutions such as charities, churches, and schools face much less accountability.",
+        "justification": "Components 40 and 41 are parallel enumerated consequences of the same accountability-shielding point.",
+        "source": "model"
+      }
+    ],
+    "step3_component_rewriting": [
+      {
+        "id": 1,
+        "original": "The worst crimes in the history of humanity are committed, not out of evil, but out of arrogance.",
+        "rewritten": "The worst crimes in the history of humanity are committed out of arrogance rather than out of evil."
+      },
+      {
+        "id": 2,
+        "original": "Arrogance-driven harm occurs when a parent forces a child to toil and attend extracurricular courses without rest, or when an abusive coach tells you to be grateful for what he has sacrificed for you.",
+        "rewritten": "Arrogance-driven harm occurs when a parent forces a child to toil and attend extracurricular courses without rest, and arrogance-driven harm also occurs when an abusive coach tells a student to be grateful for what the coach has sacrificed for that student."
+      },
+      {
+        "id": 4,
+        "original": "Morality and law are separate spheres: when coercive power exists, there is no need for morality.",
+        "rewritten": "Morality and law are separate spheres: when coercive power exists, there is no need for morality."
+      },
+      {
+        "id": 6,
+        "original": "The separation of morality and law is shown symmetrically: conscription occurs because the state has coercive power and violence to suppress disobedience; oppression of minorities through legal structures occurs because wealthy individuals with automatic media control have no economic incentive to allocate resources to them; and the state has the capacity for indoctrination through how history is constructed in textbooks, so control operates not only through morality.",
+        "rewritten": "The separation of morality and law is shown symmetrically in three ways: conscription occurs because the state has coercive power and violence to suppress disobedience; oppression of minorities through legal structures occurs because wealthy individuals with automatic media control have no economic incentive to allocate resources to those minorities; and the state has the capacity for indoctrination through how history is constructed in textbooks, so state control operates not only through morality."
+      },
+      {
+        "id": 9,
+        "original": "This nationality, like national identity formation thing from opening half, is quite nonsense.",
+        "rewritten": "The opening government's national identity formation argument is quite nonsensical."
+      },
+      {
+        "id": 10,
+        "original": "Morality shapes our decisions in daily life, social interactions, and personal choices because these spheres are not subjugated to state coercion; the family and friends are most proximate—you live and converse with them daily—so their opinions and perceptions are what you care about and what define the morality you hold for yourself.",
+        "rewritten": "Morality shapes people's decisions in daily life, social interactions, and personal choices because these spheres are not subjugated to state coercion; family members and friends are the most proximate people—individuals live and converse with family members and friends daily—so the opinions and perceptions of family members and friends are what individuals care about and what define the morality each individual holds for themselves."
+      },
+      {
+        "id": 12,
+        "original": "Sacrifice happens on the margins—not just life versus death—so war is not the most important impact in this realm, especially since it is unclear whether more war has good or bad consequences overall.",
+        "rewritten": "Sacrifice happens on the margins rather than only in life-versus-death cases, so war is not the most important impact in the realm of sacrifice, especially since it is unclear whether more war has good or bad consequences overall."
+      },
+      {
+        "id": 14,
+        "original": "Marginal sacrifice includes mothers sacrificing themselves to care for children and take them to the best extracurricular classes; people choosing to be teachers and being told they are nobly sacrificing themselves; and people donating to a particular organization or working for a charity being shielded from accountability because they are told they are noble and moral.",
+        "rewritten": "Marginal sacrifice includes mothers sacrificing themselves to care for their children and take their children to the best extracurricular classes; marginal sacrifice also includes people choosing to be teachers and being told that those teachers are nobly sacrificing themselves; and marginal sacrifice also includes people donating to a particular organization or working for a charity being shielded from accountability because those people are told that they are noble and moral."
+      },
+      {
+        "id": 17,
+        "original": "It is unlikely that the most vulnerable are forced to sacrifice due to this narrative: they are already controlled through state infrastructures; they lack capacity to act, so little is pragmatically demanded of them; basic empathy leads most people to recognize that those living the worst lives should not be asked to sacrifice further; and poor people prioritize self-preservation and putting food on the table over moral standing to the public, which is a privileged and elitist consideration.",
+        "rewritten": "It is unlikely that the most vulnerable people are forced to sacrifice due to the sacrifice narrative, for four reasons: the most vulnerable people are already controlled through state infrastructures; the most vulnerable people lack the capacity to act, so little is pragmatically demanded of the most vulnerable people; basic empathy leads most people to recognize that those living the worst lives should not be asked to sacrifice further; and poor people prioritize self-preservation and putting food on the table over moral standing to the public, and moral standing to the public is a privileged and elitist consideration."
+      },
+      {
+        "id": 22,
+        "original": "The opposing side has contradictory characterizations: OO says at OO it is natural to want to sacrifice but at DLO that it is natural to be selfish and not sacrifice; opening government says at PM the minority is forced to sacrifice but at DPM the elite is told to sacrifice and glorified. They must pick one characterization.",
+        "rewritten": "The opposing side has contradictory characterizations: the opening opposition says in the opening opposition's first speech that it is natural to want to sacrifice but says in the opening opposition's second speech that it is natural to be selfish and not sacrifice; the opening government says in the prime minister's speech that the minority is forced to sacrifice but says in the deputy prime minister's speech that the elite is told to sacrifice and is glorified. The opposing side must pick one characterization."
+      },
+      {
+        "id": 23,
+        "original": "The likely counterfactual is that those with privilege and power are told sacrifice makes them noble and morally good; engaging OO's best case—where privileged white people are told sacrifice is noble—we can show why that is actively harmful.",
+        "rewritten": "The likely counterfactual is that people with privilege and power are told that sacrifice makes those privileged and powerful people noble and morally good; by engaging the opening opposition's best case—in which privileged white people are told that sacrifice is noble—this speech can show why that narrative is actively harmful."
+      },
+      {
+        "id": 26,
+        "original": "Privileged individuals are likely to intervene in others' affairs in the name of sacrifice because: it is intensely satisfying and makes them feel like a savior; as social animals they want respect and to tell others of their good deeds; it gives moral superiority and reinforces ego; they expect reciprocity (e.g., children must repay sacrifices); and socially constructed meaning makes purely self-interested life feel empty, motivating helping others in the name of sacrifice.",
+        "rewritten": "Privileged individuals are likely to intervene in other people's affairs in the name of sacrifice for five reasons: intervening in other people's affairs in the name of sacrifice is intensely satisfying and makes privileged individuals feel like a savior; privileged individuals, as social animals, want respect and want to tell other people about their good deeds; intervening in other people's affairs in the name of sacrifice gives privileged individuals a sense of moral superiority and reinforces their ego; privileged individuals expect reciprocity, for example, privileged individuals expect that children must repay the sacrifices made for those children; and socially constructed meaning makes a purely self-interested life feel empty, which motivates privileged individuals to help other people in the name of sacrifice."
+      },
+      {
+        "id": 32,
+        "original": "There is no contradiction. People are naturally selfish. Yet materially, the distance is privileged, the painful action that is sacrificed. So we get social support for empathy and fulfillment.",
+        "rewritten": "There is no contradiction between people being naturally selfish and the sacrifice narrative targeting the privileged: people are naturally selfish, yet materially the privileged are the ones who perform the painful action that is sacrificed, so the privileged receive social support, empathy, and fulfillment."
+      },
+      {
+        "id": 33,
+        "original": "Privileged intervention is likely to be bad because it takes away the autonomy of the least privileged, who understand their own interests best, whereas interveners lack knowledge of their circumstances and assume they need the same things—compounded by generational gaps, different environments, and different positions of power and interests.",
+        "rewritten": "Privileged intervention is likely to be bad because privileged intervention takes away the autonomy of the least privileged people, and the least privileged people understand their own interests best, whereas privileged interveners lack knowledge of the least privileged people's circumstances and assume that the least privileged people need the same things that the privileged interveners need—and this problem is compounded by generational gaps, different environments, and different positions of power and interests between privileged interveners and the least privileged people."
+      },
+      {
+        "id": 36,
+        "original": "Intervention is worse than inaction: it traumatizes children told they are never good enough and sent to endless classes without rest, denying their ability to explore life as they wish; while there is a moral obligation to prevent harm rather than create happiness and a legal obligation to do the minimum for kids, the opposing moral obligation often creates massive harms children experience.",
+        "rewritten": "Privileged intervention is worse than inaction: privileged intervention traumatizes children who are told that those children are never good enough and who are sent to endless classes without rest, and privileged intervention denies those children the ability to explore life as those children wish; while there is a moral obligation to prevent harm rather than to create happiness and a legal obligation to do the minimum for children, the opposing side's moral obligation often creates massive harms that children experience."
+      },
+      {
+        "id": 38,
+        "original": "The sacrifice narrative shields actors from accountability because people emphasize that you sacrificed rather than the consequences of your actions—so a really bad abusive teacher who sacrificed time and energy is shielded from blame.",
+        "rewritten": "The sacrifice narrative shields actors from accountability because people emphasize that an actor sacrificed rather than emphasizing the consequences of the actor's actions—so a really bad abusive teacher who sacrificed time and energy is shielded from blame."
+      },
+      {
+        "id": 40,
+        "original": "Accountability shielding has two consequences: individuals have no incentive to do good, only to do what makes them feel best; and institutions such as charities, churches, and schools face much less accountability.",
+        "rewritten": "Accountability shielding has two consequences: individuals have no incentive to do good and individuals have only the incentive to do what makes those individuals feel best; and institutions such as charities, churches, and schools face much less accountability."
+      }
+    ],
+    "step4_conclusion_identification": {
+      "main_conclusion_id": 1,
+      "explanation": "The central thesis of the speech is that the worst crimes in human history stem from arrogance rather than evil. The other components—examples of arrogance-driven harm (2), the separation of morality and law (4, 6), the account of where morality operates (10), the framing of sacrifice as marginal (12, 14), the claim that the sacrifice narrative targets the privileged rather than the vulnerable (17, 23), the analysis of why privileged intervention is likely (26) and harmful (33, 36, 38, 40), and the attacks on the opposing side's consistency (22)—all ultimately serve to illustrate and support this overarching claim about arrogance as the root of the worst harms."
+    },
+    "step5_premise_relations": [
+      {
+        "target_id": 1,
+        "target_text": "The worst crimes in the history of humanity are committed out of arrogance rather than out of evil.",
+        "supports": [
+          2
+        ],
+        "attacks": []
+      },
+      {
+        "target_id": 2,
+        "target_text": "Arrogance-driven harm occurs when a parent forces a child to toil and attend extracurricular courses without rest, and arrogance-driven harm also occurs when an abusive coach tells a student to be grateful for what the coach has sacrificed for that student.",
+        "supports": [],
+        "attacks": []
+      }
+    ],
+    "step6_unvisited_premises": {
+      "unvisited_ids": [
+        4,
+        6,
+        9,
+        10,
+        12,
+        14,
+        17,
+        23,
+        26,
+        32,
+        33,
+        36,
+        38,
+        40
+      ],
+      "attachments": [
+        {
+          "component_id": 4,
+          "target_id": 1,
+          "relation": "support"
+        },
+        {
+          "component_id": 6,
+          "target_id": 4,
+          "relation": "support"
+        },
+        {
+          "component_id": 10,
+          "target_id": 4,
+          "relation": "support"
+        },
+        {
+          "component_id": 12,
+          "target_id": 1,
+          "relation": "support"
+        },
+        {
+          "component_id": 14,
+          "target_id": 12,
+          "relation": "support"
+        },
+        {
+          "component_id": 17,
+          "target_id": 23,
+          "relation": "support"
+        },
+        {
+          "component_id": 9,
+          "target_id": 23,
+          "relation": "support"
+        },
+        {
+          "component_id": 23,
+          "target_id": 1,
+          "relation": "support"
+        },
+        {
+          "component_id": 26,
+          "target_id": 23,
+          "relation": "support"
+        },
+        {
+          "component_id": 32,
+          "target_id": 23,
+          "relation": "support"
+        },
+        {
+          "component_id": 33,
+          "target_id": 26,
+          "relation": "attack"
+        },
+        {
+          "component_id": 36,
+          "target_id": 33,
+          "relation": "support"
+        },
+        {
+          "component_id": 38,
+          "target_id": 26,
+          "relation": "attack"
+        },
+        {
+          "component_id": 40,
+          "target_id": 38,
+          "relation": "support"
+        }
+      ],
+      "merges": [
+        {
+          "merge_ids": [
+            9,
+            22
+          ],
+          "merged_text": "The opening government's national identity formation argument is quite nonsensical. The opposing side has contradictory characterizations: the opening opposition says in the opening opposition's first speech that it is natural to want to sacrifice but says in the opening opposition's second speech that it is natural to be selfish and not sacrifice; the opening government says in the prime minister's speech that the minority is forced to sacrifice but says in the deputy prime minister's speech that the elite is told to sacrifice and is glorified. The opposing side must pick one characterization."
+        }
+      ]
+    },
+    "step7_linked_convergent": [
+      {
+        "conclusion_id": 1,
+        "premise_ids": [
+          2
+        ],
+        "type": "convergent",
+        "justification": "This premise provides examples of arrogance-driven harm (parent forcing a child to toil; abusive coach demanding gratitude) that independently illustrate how harm stems from arrogance, supporting the conclusion without needing the other premises."
+      },
+      {
+        "conclusion_id": 1,
+        "premise_ids": [
+          4
+        ],
+        "type": "convergent",
+        "justification": "This premise offers a separate conceptual point about morality and law being distinct and coercion removing the need for morality, which independently supports the idea that arrogance (not evil) drives the worst crimes by shifting the moral framing."
+      },
+      {
+        "conclusion_id": 1,
+        "premise_ids": [
+          12
+        ],
+        "type": "convergent",
+        "justification": "This premise independently argues that sacrifice occurs on the margins and war's overall consequences are unclear, supporting the broader claim about arrogance rather than evil by reframing where significant harm lies."
+      },
+      {
+        "conclusion_id": 1,
+        "premise_ids": [
+          23
+        ],
+        "type": "convergent",
+        "justification": "This premise independently develops the counterfactual about privileged people being told sacrifice is noble and why that narrative is harmful, supporting the conclusion on its own."
+      },
+      {
+        "conclusion_id": 4,
+        "premise_ids": [
+          6
+        ],
+        "type": "convergent",
+        "justification": "Premise 6 independently supports the conclusion by illustrating that law operates through coercive power, violence, economic control, and indoctrination rather than morality, showing the separation of morality and law. It does not require premise 10 to function as support."
+      },
+      {
+        "conclusion_id": 4,
+        "premise_ids": [
+          10
+        ],
+        "type": "convergent",
+        "justification": "Premise 10 independently supports the conclusion by showing that morality operates in non-coercive spheres (family, friends, daily life) where state coercion does not govern, thereby reinforcing that morality and law are separate. It stands alone as a distinct line of support."
+      },
+      {
+        "conclusion_id": 12,
+        "premise_ids": [
+          14
+        ],
+        "type": "convergent",
+        "justification": "Premise 14 provides examples of marginal sacrifice (mothers, teachers, donors/charity workers) that independently support the conclusion that sacrifice occurs on the margins rather than only in life-versus-death cases. Since it is a single premise, it functions as a standalone support for that part of the conclusion; removing it would leave that claim unsupported, but there are no other premises to be jointly needed with it."
+      },
+      {
+        "conclusion_id": 23,
+        "premise_ids": [
+          9
+        ],
+        "type": "convergent",
+        "justification": "Premise 9 independently supports the conclusion by pointing out contradictions in the opposing side's characterizations, which undermines their case and thereby supports the conclusion that engaging the opening opposition's best case can show the narrative is harmful."
+      },
+      {
+        "conclusion_id": 23,
+        "premise_ids": [
+          17
+        ],
+        "type": "convergent",
+        "justification": "Premise 17 independently supports the conclusion by arguing that the sacrifice narrative does not target the most vulnerable, which helps show that the narrative is harmful in a different way (targeting the privileged) and thus supports the conclusion."
+      },
+      {
+        "conclusion_id": 23,
+        "premise_ids": [
+          26
+        ],
+        "type": "convergent",
+        "justification": "Premise 26 independently supports the conclusion by explaining why privileged individuals intervene in others' affairs in the name of sacrifice, which illustrates the harmful narrative and thus supports the conclusion."
+      },
+      {
+        "conclusion_id": 23,
+        "premise_ids": [
+          32
+        ],
+        "type": "convergent",
+        "justification": "Premise 32 independently supports the conclusion by resolving an apparent contradiction and showing that the sacrifice narrative targets the privileged, which is part of the harmful narrative described in the conclusion."
+      },
+      {
+        "conclusion_id": 26,
+        "premise_ids": [
+          33,
+          38
+        ],
+        "type": "convergent",
+        "justification": "Premise 33 independently supports the conclusion by explaining that privileged intervention harms the least privileged through loss of autonomy and lack of knowledge. Premise 38 independently supports the conclusion by explaining that the sacrifice narrative shields actors from accountability. Each premise provides a separate, standalone reason for the conclusion; removing one does not invalidate the other."
+      },
+      {
+        "conclusion_id": 33,
+        "premise_ids": [
+          36
+        ],
+        "type": "convergent",
+        "justification": "Only one premise is provided, so it cannot be linked with any other premise. Premise 36 independently supports the conclusion by arguing that privileged intervention is worse than inaction due to trauma, denial of exploration, and the harms created by the opposing side's moral obligation. Removing it would not invalidate any other premise because there are no other premises; it stands as a standalone reason supporting the conclusion."
+      },
+      {
+        "conclusion_id": 38,
+        "premise_ids": [
+          40
+        ],
+        "type": "convergent",
+        "justification": "Only one premise is provided, so it cannot be linked with another premise. On its own, premise 40 describes consequences of accountability shielding and offers independent support for the conclusion that the sacrifice narrative shields actors from accountability; removing it would not invalidate any other premise because there are no other premises."
+      }
+    ],
+    "step8_implicit_premises": [
+      {
+        "text": "The examples of a parent forcing a child to toil without rest and an abusive coach demanding gratitude for sacrifice are instances of arrogance-driven harm that are representative of the worst crimes in human history.",
+        "role": "implicit_premise",
+        "justification": "The stated premise only identifies these as examples of arrogance-driven harm; for them to support the conclusion that the worst crimes are committed out of arrogance, an unstated bridge is needed that these examples are sufficiently representative of the worst crimes."
+      },
+      {
+        "text": "Arrogance is a distinct motive from evil, such that harms committed out of arrogance are not themselves committed out of evil.",
+        "role": "implicit_premise",
+        "justification": "The conclusion contrasts arrogance with evil as the cause of the worst crimes; without assuming arrogance and evil are mutually exclusive motives, the examples of arrogance-driven harm would not establish that the worst crimes are not committed out of evil."
+      }
+    ],
+    "step9_rebuttal_undercut": [
+      {
+        "attacker_id": 33,
+        "attacked_id": 26,
+        "type": "undercut",
+        "explanation": "The attacker does not deny that privileged individuals are likely to intervene for the five listed reasons (satisfaction, respect, moral superiority, reciprocity, meaning). Instead, it accepts that privileged intervention occurs but blocks the inference that this intervention is good or justified by offering an alternative explanation: privileged intervention is likely to be bad because it takes away autonomy, ignores the least privileged people's superior understanding of their own interests, and is compounded by generational gaps, environmental differences, and power imbalances. Thus, the attack undercuts the support link from 26 to 23 by showing that the motives for intervention do not make the intervention beneficial."
+      },
+      {
+        "attacker_id": 38,
+        "attacked_id": 26,
+        "type": "undercut",
+        "explanation": "The attacker does not deny that privileged individuals intervene for the five listed reasons; instead, they accept that sacrifice narratives motivate intervention but argue that this framing blocks accountability by shifting emphasis from consequences to sacrifice. This challenges the inference from the reasons to the claimed outcome (likely that such intervention is beneficial or justified) by offering an alternative explanation of the narrative's function, rather than denying the truth of the reasons themselves."
+      }
+    ],
+    "step10_argumentative_graph": {
+      "nodes": [
+        {
+          "id": 1,
+          "text": "The worst crimes in the history of humanity are committed out of arrogance rather than out of evil.",
+          "type": "conclusion",
+          "explicit": true
+        },
+        {
+          "id": 2,
+          "text": "Arrogance-driven harm occurs when a parent forces a child to toil and attend extracurricular courses without rest, and arrogance-driven harm also occurs when an abusive coach tells a student to be grateful for what the coach has sacrificed for that student.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 4,
+          "text": "Morality and law are separate spheres: when coercive power exists, there is no need for morality.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 6,
+          "text": "The separation of morality and law is shown symmetrically in three ways: conscription occurs because the state has coercive power and violence to suppress disobedience; oppression of minorities through legal structures occurs because wealthy individuals with automatic media control have no economic incentive to allocate resources to those minorities; and the state has the capacity for indoctrination through how history is constructed in textbooks, so state control operates not only through morality.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 9,
+          "text": "The opening government's national identity formation argument is quite nonsensical. The opposing side has contradictory characterizations: the opening opposition says in the opening opposition's first speech that it is natural to want to sacrifice but says in the opening opposition's second speech that it is natural to be selfish and not sacrifice; the opening government says in the prime minister's speech that the minority is forced to sacrifice but says in the deputy prime minister's speech that the elite is told to sacrifice and is glorified. The opposing side must pick one characterization.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 10,
+          "text": "Morality shapes people's decisions in daily life, social interactions, and personal choices because these spheres are not subjugated to state coercion; family members and friends are the most proximate people—individuals live and converse with family members and friends daily—so the opinions and perceptions of family members and friends are what individuals care about and what define the morality each individual holds for themselves.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 12,
+          "text": "Sacrifice happens on the margins rather than only in life-versus-death cases, so war is not the most important impact in the realm of sacrifice, especially since it is unclear whether more war has good or bad consequences overall.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 14,
+          "text": "Marginal sacrifice includes mothers sacrificing themselves to care for their children and take their children to the best extracurricular classes; marginal sacrifice also includes people choosing to be teachers and being told that those teachers are nobly sacrificing themselves; and marginal sacrifice also includes people donating to a particular organization or working for a charity being shielded from accountability because those people are told that they are noble and moral.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 17,
+          "text": "It is unlikely that the most vulnerable people are forced to sacrifice due to the sacrifice narrative, for four reasons: the most vulnerable people are already controlled through state infrastructures; the most vulnerable people lack the capacity to act, so little is pragmatically demanded of the most vulnerable people; basic empathy leads most people to recognize that those living the worst lives should not be asked to sacrifice further; and poor people prioritize self-preservation and putting food on the table over moral standing to the public, and moral standing to the public is a privileged and elitist consideration.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 23,
+          "text": "The likely counterfactual is that people with privilege and power are told that sacrifice makes those privileged and powerful people noble and morally good; by engaging the opening opposition's best case—in which privileged white people are told that sacrifice is noble—this speech can show why that narrative is actively harmful.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 26,
+          "text": "Privileged individuals are likely to intervene in other people's affairs in the name of sacrifice for five reasons: intervening in other people's affairs in the name of sacrifice is intensely satisfying and makes privileged individuals feel like a savior; privileged individuals, as social animals, want respect and want to tell other people about their good deeds; intervening in other people's affairs in the name of sacrifice gives privileged individuals a sense of moral superiority and reinforces their ego; privileged individuals expect reciprocity, for example, privileged individuals expect that children must repay the sacrifices made for those children; and socially constructed meaning makes a purely self-interested life feel empty, which motivates privileged individuals to help other people in the name of sacrifice.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 32,
+          "text": "There is no contradiction between people being naturally selfish and the sacrifice narrative targeting the privileged: people are naturally selfish, yet materially the privileged are the ones who perform the painful action that is sacrificed, so the privileged receive social support, empathy, and fulfillment.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 33,
+          "text": "Privileged intervention is likely to be bad because privileged intervention takes away the autonomy of the least privileged people, and the least privileged people understand their own interests best, whereas privileged interveners lack knowledge of the least privileged people's circumstances and assume that the least privileged people need the same things that the privileged interveners need—and this problem is compounded by generational gaps, different environments, and different positions of power and interests between privileged interveners and the least privileged people.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 36,
+          "text": "Privileged intervention is worse than inaction: privileged intervention traumatizes children who are told that those children are never good enough and who are sent to endless classes without rest, and privileged intervention denies those children the ability to explore life as those children wish; while there is a moral obligation to prevent harm rather than to create happiness and a legal obligation to do the minimum for children, the opposing side's moral obligation often creates massive harms that children experience.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 38,
+          "text": "The sacrifice narrative shields actors from accountability because people emphasize that an actor sacrificed rather than emphasizing the consequences of the actor's actions—so a really bad abusive teacher who sacrificed time and energy is shielded from blame.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 40,
+          "text": "Accountability shielding has two consequences: individuals have no incentive to do good and individuals have only the incentive to do what makes those individuals feel best; and institutions such as charities, churches, and schools face much less accountability.",
+          "type": "premise",
+          "explicit": true
+        },
+        {
+          "id": 41,
+          "text": "The examples of a parent forcing a child to toil without rest and an abusive coach demanding gratitude for sacrifice are instances of arrogance-driven harm that are representative of the worst crimes in human history.",
+          "type": "implicit_premise",
+          "explicit": false
+        },
+        {
+          "id": 42,
+          "text": "Arrogance is a distinct motive from evil, such that harms committed out of arrogance are not themselves committed out of evil.",
+          "type": "implicit_premise",
+          "explicit": false
+        }
+      ],
+      "edges": [
+        {
+          "from": 2,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 4,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 6,
+          "to": 4,
+          "relation": "support"
+        },
+        {
+          "from": 10,
+          "to": 4,
+          "relation": "support"
+        },
+        {
+          "from": 12,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 14,
+          "to": 12,
+          "relation": "support"
+        },
+        {
+          "from": 17,
+          "to": 23,
+          "relation": "support"
+        },
+        {
+          "from": 9,
+          "to": 23,
+          "relation": "support"
+        },
+        {
+          "from": 23,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 26,
+          "to": 23,
+          "relation": "support"
+        },
+        {
+          "from": 32,
+          "to": 23,
+          "relation": "support"
+        },
+        {
+          "from": 33,
+          "to": 26,
+          "relation": "attack"
+        },
+        {
+          "from": 36,
+          "to": 33,
+          "relation": "support"
+        },
+        {
+          "from": 38,
+          "to": 26,
+          "relation": "attack"
+        },
+        {
+          "from": 40,
+          "to": 38,
+          "relation": "support"
+        },
+        {
+          "from": 41,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 42,
+          "to": 1,
+          "relation": "support"
+        }
+      ]
+    },
+    "step11_transitive_reduction": {
+      "reduced_edges": [
+        {
+          "from": 2,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 4,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 6,
+          "to": 4,
+          "relation": "support"
+        },
+        {
+          "from": 10,
+          "to": 4,
+          "relation": "support"
+        },
+        {
+          "from": 12,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 14,
+          "to": 12,
+          "relation": "support"
+        },
+        {
+          "from": 17,
+          "to": 23,
+          "relation": "support"
+        },
+        {
+          "from": 9,
+          "to": 23,
+          "relation": "support"
+        },
+        {
+          "from": 23,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 26,
+          "to": 23,
+          "relation": "support"
+        },
+        {
+          "from": 32,
+          "to": 23,
+          "relation": "support"
+        },
+        {
+          "from": 33,
+          "to": 26,
+          "relation": "attack"
+        },
+        {
+          "from": 36,
+          "to": 33,
+          "relation": "support"
+        },
+        {
+          "from": 38,
+          "to": 26,
+          "relation": "attack"
+        },
+        {
+          "from": 40,
+          "to": 38,
+          "relation": "support"
+        },
+        {
+          "from": 41,
+          "to": 1,
+          "relation": "support"
+        },
+        {
+          "from": 42,
+          "to": 1,
+          "relation": "support"
+        }
+      ],
+      "removed_edges": []
+    },
+    "step12_diagram_description": {
+      "diagram_nodes": [
+        {
+          "id": 1,
+          "label": "The worst crimes in the history of humanity are committed out of arrogance rather than out of evil.",
+          "color": "blue"
+        },
+        {
+          "id": 2,
+          "label": "Arrogance-driven harm occurs when a parent forces a child to toil and attend extracurricular courses without rest, and arrogance-driven harm also occurs when an abusive coach tells a student to be grateful for what the coach has sacrificed for that student.",
+          "color": "black"
+        },
+        {
+          "id": 4,
+          "label": "Morality and law are separate spheres: when coercive power exists, there is no need for morality.",
+          "color": "black"
+        },
+        {
+          "id": 6,
+          "label": "The separation of morality and law is shown symmetrically in three ways: conscription occurs because the state has coercive power and violence to suppress disobedience; oppression of minorities through legal structures occurs because wealthy individuals with automatic media control have no economic incentive to allocate resources to those minorities; and the state has the capacity for indoctrination through how history is constructed in textbooks, so state control operates not only through morality.",
+          "color": "black"
+        },
+        {
+          "id": 9,
+          "label": "The opening government's national identity formation argument is quite nonsensical. The opposing side has contradictory characterizations: the opening opposition says in the opening opposition's first speech that it is natural to want to sacrifice but says in the opening opposition's second speech that it is natural to be selfish and not sacrifice; the opening government says in the prime minister's speech that the minority is forced to sacrifice but says in the deputy prime minister's speech that the elite is told to sacrifice and is glorified. The opposing side must pick one characterization.",
+          "color": "black"
+        },
+        {
+          "id": 10,
+          "label": "Morality shapes people's decisions in daily life, social interactions, and personal choices because these spheres are not subjugated to state coercion; family members and friends are the most proximate people—individuals live and converse with family members and friends daily—so the opinions and perceptions of family members and friends are what individuals care about and what define the morality each individual holds for themselves.",
+          "color": "black"
+        },
+        {
+          "id": 12,
+          "label": "Sacrifice happens on the margins rather than only in life-versus-death cases, so war is not the most important impact in the realm of sacrifice, especially since it is unclear whether more war has good or bad consequences overall.",
+          "color": "black"
+        },
+        {
+          "id": 14,
+          "label": "Marginal sacrifice includes mothers sacrificing themselves to care for their children and take their children to the best extracurricular classes; marginal sacrifice also includes people choosing to be teachers and being told that those teachers are nobly sacrificing themselves; and marginal sacrifice also includes people donating to a particular organization or working for a charity being shielded from accountability because those people are told that they are noble and moral.",
+          "color": "black"
+        },
+        {
+          "id": 17,
+          "label": "It is unlikely that the most vulnerable people are forced to sacrifice due to the sacrifice narrative, for four reasons: the most vulnerable people are already controlled through state infrastructures; the most vulnerable people lack the capacity to act, so little is pragmatically demanded of the most vulnerable people; basic empathy leads most people to recognize that those living the worst lives should not be asked to sacrifice further; and poor people prioritize self-preservation and putting food on the table over moral standing to the public, and moral standing to the public is a privileged and elitist consideration.",
+          "color": "black"
+        },
+        {
+          "id": 23,
+          "label": "The likely counterfactual is that people with privilege and power are told that sacrifice makes those privileged and powerful people noble and morally good; by engaging the opening opposition's best case—in which privileged white people are told that sacrifice is noble—this speech can show why that narrative is actively harmful.",
+          "color": "black"
+        },
+        {
+          "id": 26,
+          "label": "Privileged individuals are likely to intervene in other people's affairs in the name of sacrifice for five reasons: intervening in other people's affairs in the name of sacrifice is intensely satisfying and makes privileged individuals feel like a savior; privileged individuals, as social animals, want respect and want to tell other people about their good deeds; intervening in other people's affairs in the name of sacrifice gives privileged individuals a sense of moral superiority and reinforces their ego; privileged individuals expect reciprocity, for example, privileged individuals expect that children must repay the sacrifices made for those children; and socially constructed meaning makes a purely self-interested life feel empty, which motivates privileged individuals to help other people in the name of sacrifice.",
+          "color": "black"
+        },
+        {
+          "id": 32,
+          "label": "There is no contradiction between people being naturally selfish and the sacrifice narrative targeting the privileged: people are naturally selfish, yet materially the privileged are the ones who perform the painful action that is sacrificed, so the privileged receive social support, empathy, and fulfillment.",
+          "color": "black"
+        },
+        {
+          "id": 33,
+          "label": "Privileged intervention is likely to be bad because privileged intervention takes away the autonomy of the least privileged people, and the least privileged people understand their own interests best, whereas privileged interveners lack knowledge of the least privileged people's circumstances and assume that the least privileged people need the same things that the privileged interveners need—and this problem is compounded by generational gaps, different environments, and different positions of power and interests between privileged interveners and the least privileged people.",
+          "color": "black"
+        },
+        {
+          "id": 36,
+          "label": "Privileged intervention is worse than inaction: privileged intervention traumatizes children who are told that those children are never good enough and who are sent to endless classes without rest, and privileged intervention denies those children the ability to explore life as those children wish; while there is a moral obligation to prevent harm rather than to create happiness and a legal obligation to do the minimum for children, the opposing side's moral obligation often creates massive harms that children experience.",
+          "color": "black"
+        },
+        {
+          "id": 38,
+          "label": "The sacrifice narrative shields actors from accountability because people emphasize that an actor sacrificed rather than emphasizing the consequences of the actor's actions—so a really bad abusive teacher who sacrificed time and energy is shielded from blame.",
+          "color": "black"
+        },
+        {
+          "id": 40,
+          "label": "Accountability shielding has two consequences: individuals have no incentive to do good and individuals have only the incentive to do what makes those individuals feel best; and institutions such as charities, churches, and schools face much less accountability.",
+          "color": "black"
+        },
+        {
+          "id": 41,
+          "label": "The examples of a parent forcing a child to toil without rest and an abusive coach demanding gratitude for sacrifice are instances of arrogance-driven harm that are representative of the worst crimes in human history.",
+          "color": "gray"
+        },
+        {
+          "id": 42,
+          "label": "Arrogance is a distinct motive from evil, such that harms committed out of arrogance are not themselves committed out of evil.",
+          "color": "gray"
+        }
+      ],
+      "diagram_edges": [
+        {
+          "from": 2,
+          "to": 1,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 4,
+          "to": 1,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 6,
+          "to": 4,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 10,
+          "to": 4,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 12,
+          "to": 1,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 14,
+          "to": 12,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 17,
+          "to": 23,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 9,
+          "to": 23,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 23,
+          "to": 1,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 26,
+          "to": 23,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 32,
+          "to": 23,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 33,
+          "to": 26,
+          "color": "red",
+          "style": "solid"
+        },
+        {
+          "from": 36,
+          "to": 33,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 38,
+          "to": 26,
+          "color": "red",
+          "style": "solid"
+        },
+        {
+          "from": 40,
+          "to": 38,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 41,
+          "to": 1,
+          "color": "black",
+          "style": "solid"
+        },
+        {
+          "from": 42,
+          "to": 1,
+          "color": "black",
+          "style": "solid"
+        }
+      ],
+      "legend": {
+        "black_node": "explicit premise",
+        "gray_node": "implicit premise",
+        "blue_node": "main conclusion",
+        "black_edge": "support",
+        "red_edge": "attack"
+      }
+    },
+    "roles": {
+      "position": {
+        "id": 1,
+        "text": "The worst crimes in the history of humanity are committed out of arrogance rather than out of evil."
+      },
+      "claims": [
+        {
+          "id": 4,
+          "text": "Morality and law are separate spheres: when coercive power exists, there is no need for morality.",
+          "claim_line": "道德与法律分离",
+          "gap_note": ""
+        },
+        {
+          "id": 12,
+          "text": "Sacrifice happens on the margins rather than only in life-versus-death cases, so war is not the most important impact in the realm of sacrifice.",
+          "claim_line": "牺牲的边际性",
+          "gap_note": ""
+        },
+        {
+          "id": 23,
+          "text": "The likely counterfactual is that people with privilege and power are told that sacrifice makes those privileged and powerful people noble and morally good.",
+          "claim_line": "特权者被灌输牺牲叙事",
+          "gap_note": ""
+        },
+        {
+          "id": 26,
+          "text": "Privileged individuals are likely to intervene in other people's affairs in the name of sacrifice for five reasons: it is intensely satisfying and makes them feel like a savior; as social animals they want respect and want to tell others about their good deeds; it gives them a sense of moral superiority and reinforces their ego; they expect reciprocity; and socially constructed meaning makes a purely self-interested life feel empty.",
+          "claim_line": "特权者干预动机",
+          "gap_note": ""
+        },
+        {
+          "id": 33,
+          "text": "Privileged intervention is likely to be bad because it takes away the autonomy of the least privileged people, who understand their own interests best, whereas privileged interveners lack knowledge of their circumstances and assume they need the same things—compounded by generational gaps, different environments, and different positions of power and interests.",
+          "claim_line": "特权干预损害自主",
+          "gap_note": ""
+        },
+        {
+          "id": 38,
+          "text": "The sacrifice narrative shields actors from accountability because people emphasize that an actor sacrificed rather than emphasizing the consequences of the actor's actions—so a really bad abusive teacher who sacrificed time and energy is shielded from blame.",
+          "claim_line": "牺牲叙事豁免问责",
+          "gap_note": ""
+        }
+      ],
+      "mechanisms": [
+        {
+          "id": 2,
+          "text": "Arrogance-driven harm occurs when a parent forces a child to toil and attend extracurricular courses without rest, and when an abusive coach tells a student to be grateful for what the coach has sacrificed.",
+          "claim_line": "傲慢之恶"
+        },
+        {
+          "id": 6,
+          "text": "The separation of morality and law is shown symmetrically in three ways: conscription occurs because the state has coercive power and violence to suppress disobedience; oppression of minorities through legal structures occurs because wealthy individuals with automatic media control have no economic incentive to allocate resources to those minorities; and the state has the capacity for indoctrination through how history is constructed in textbooks.",
+          "claim_line": "道德与法律分离"
+        },
+        {
+          "id": 10,
+          "text": "Morality shapes people's decisions in daily life, social interactions, and personal choices because these spheres are not subjugated to state coercion; family members and friends are the most proximate people, so their opinions and perceptions define the morality each individual holds for themselves.",
+          "claim_line": "道德与法律分离"
+        },
+        {
+          "id": 14,
+          "text": "Marginal sacrifice includes mothers sacrificing themselves to care for their children and take them to the best extracurricular classes; people choosing to be teachers and being told they are nobly sacrificing themselves; and people donating to a particular organization or working for a charity being shielded from accountability because they are told they are noble and moral.",
+          "claim_line": "牺牲的边际性"
+        },
+        {
+          "id": 17,
+          "text": "It is unlikely that the most vulnerable people are forced to sacrifice due to the sacrifice narrative, for four reasons: they are already controlled through state infrastructures; they lack the capacity to act, so little is pragmatically demanded of them; basic empathy leads most people to recognize that those living the worst lives should not be asked to sacrifice further; and poor people prioritize self-preservation and putting food on the table over moral standing to the public, which is a privileged and elitist consideration.",
+          "claim_line": "特权者被灌输牺牲叙事"
+        },
+        {
+          "id": 9,
+          "text": "The opening government's national identity formation argument is quite nonsensical. The opposing side has contradictory characterizations: the opening opposition says it is natural to want to sacrifice but also says it is natural to be selfish and not sacrifice; the opening government says the minority is forced to sacrifice but also says the elite is told to sacrifice and is glorified. The opposing side must pick one characterization.",
+          "claim_line": "特权者被灌输牺牲叙事"
+        },
+        {
+          "id": 32,
+          "text": "There is no contradiction between people being naturally selfish and the sacrifice narrative targeting the privileged: people are naturally selfish, yet materially the privileged are the ones who perform the painful action that is sacrificed, so the privileged receive social support, empathy, and fulfillment.",
+          "claim_line": "特权者被灌输牺牲叙事"
+        },
+        {
+          "id": 36,
+          "text": "Privileged intervention is worse than inaction: it traumatizes children who are told they are never good enough and sent to endless classes without rest, and denies children the ability to explore life as they wish; while there is a moral obligation to prevent harm rather than create happiness and a legal obligation to do the minimum for children, the opposing side's moral obligation often creates massive harms that children experience.",
+          "claim_line": "特权干预损害自主"
+        },
+        {
+          "id": 40,
+          "text": "Accountability shielding has two consequences: individuals have no incentive to do good and only the incentive to do what makes them feel best; and institutions such as charities, churches, and schools face much less accountability.",
+          "claim_line": "牺牲叙事豁免问责"
+        }
+      ],
+      "impacts": [
+        {
+          "id": 41,
+          "text": "The examples of a parent forcing a child to toil without rest and an abusive coach demanding gratitude for sacrifice are instances of arrogance-driven harm that are representative of the worst crimes in human history.",
+          "claim_line": "傲慢之恶",
+          "stakeholder": "被强迫劳作、被要求感恩的儿童与学生",
+          "evidence_from_original": "It is when the parent forces the child to toil and go to excercular courses without rest. It is when the abusive coach tells you to be grateful for what he has sacrificed for you."
+        },
+        {
+          "id": 42,
+          "text": "Arrogance is a distinct motive from evil, such that harms committed out of arrogance are not themselves committed out of evil.",
+          "claim_line": "傲慢之恶",
+          "stakeholder": "被傲慢驱动的施害者所伤害的受害者",
+          "evidence_from_original": "the worst crimes in the history of humanity are committed, not out of evil, but out of arrogance."
+        }
+      ],
+      "chains": [
+        {
+          "claim_line": "傲慢之恶",
+          "path": [
+            2,
+            41,
+            42,
+            1
+          ],
+          "complete": true
+        },
+        {
+          "claim_line": "道德与法律分离",
+          "path": [
+            6,
+            4,
+            1
+          ],
+          "complete": false
+        },
+        {
+          "claim_line": "道德与法律分离",
+          "path": [
+            10,
+            4,
+            1
+          ],
+          "complete": false
+        },
+        {
+          "claim_line": "牺牲的边际性",
+          "path": [
+            14,
+            12,
+            1
+          ],
+          "complete": false
+        },
+        {
+          "claim_line": "特权者被灌输牺牲叙事",
+          "path": [
+            17,
+            23,
+            1
+          ],
+          "complete": false
+        },
+        {
+          "claim_line": "特权者被灌输牺牲叙事",
+          "path": [
+            9,
+            23,
+            1
+          ],
+          "complete": false
+        },
+        {
+          "claim_line": "特权者被灌输牺牲叙事",
+          "path": [
+            26,
+            23,
+            1
+          ],
+          "complete": false
+        },
+        {
+          "claim_line": "特权者被灌输牺牲叙事",
+          "path": [
+            32,
+            23,
+            1
+          ],
+          "complete": false
+        },
+        {
+          "claim_line": "特权干预损害自主",
+          "path": [
+            33,
+            26,
+            23,
+            1
+          ],
+          "complete": false
+        },
+        {
+          "claim_line": "特权干预损害自主",
+          "path": [
+            36,
+            33,
+            26,
+            23,
+            1
+          ],
+          "complete": false
+        },
+        {
+          "claim_line": "牺牲叙事豁免问责",
+          "path": [
+            40,
+            38,
+            26,
+            23,
+            1
+          ],
+          "complete": false
+        }
+      ],
+      "gaps": [
+        "主结论 id=1 被标为 position，不参与 claim_line。",
+        "id=4、12、23、26、33、38 均为核心判断，标为 claim；其中 id=4 和 id=12 入度低但语义独立，不降级为 mechanism。",
+        "id=41 和 id=42 是隐式前提，承担 impact 角色（明确指向儿童/学生等群体受损），但原文未直接展开群体利益分析，stakeholder 判定基于原文举例。",
+        "多条链（道德与法律分离、牺牲的边际性、特权者被灌输牺牲叙事、特权干预损害自主、牺牲叙事豁免问责）最终指向 position id=1，但中间缺少明确的 impact 组件，链条不完整。",
+        "id=9 是攻击对方矛盾的前提，同时支持 id=23，归入“特权者被灌输牺牲叙事”链。",
+        "id=33 和 id=38 在 Step5 中被标为 attack 关系指向 id=26，但语义上它们是独立 claim，分别构成“特权干预损害自主”和“牺牲叙事豁免问责”两条链的起点。",
+        "光杆 claim：id=4 和 id=12 虽有支持关系指向 position，但自身缺乏 mechanism→impact 的完整下游，属于未充分展开的核心判断。"
+      ]
+    }
+  },
+  "items": [],
+  "degraded": true,
+  "meta": {
+    "pipeline": "am12-v1",
+    "model": "deepseek-chat",
+    "prompt_version": "46db922c",
+    "steps_ok": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12
+    ],
+    "steps_failed": [
+      11
+    ],
+    "errors": {
+      "step11": "step11 改变了图的可达性"
+    },
+    "llm_calls": 21,
+    "elapsed_sec": 87.8,
+    "cache_hit": false,
+    "prompt_source": "/home/lulu444/LuBP/argument-mining-pipeline/argument_mining.py",
+    "duplicate_unmerged": [],
+    "asr_corrections": [],
+    "raw_text_sha256": "18cb3e3e2aee"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "prompt_version": "labels-v2-zh-en",
+  "conclusion_id": 2,
+  "nodes": {
+    "1": {
+      "label": "选拔备考还是选拔应试",
+      "label_en": "Preparedness or Exam Skill",
+      "crei": "C",
+      "why": "质疑现行制度选拔目标"
+    },
+    "2": {
+      "label": "现行制度无法完全选拔备考者",
+      "label_en": "System Fails Preparedness Goal",
+      "crei": "C",
+      "why": "总结性结论主张"
+    },
+    "3": {
+      "label": "考试无法反映大学所需能力",
+      "label_en": "Exams Miss Required Abilities",
+      "crei": "R",
+      "why": "由能力不匹配推出信息不足"
+    },
+    "4": {
+      "label": "大学需应用能力高考只考笔试",
+      "label_en": "Gaokao Only Tests Writing",
+      "crei": "R",
+      "why": "解释能力错配机制"
+    },
+    "6": {
+      "label": "英语专业高分低听说拖累课堂",
+      "label_en": "English Majors Weak Listening",
+      "crei": "E",
+      "why": "具体学科例子说明错配"
+    },
+    "10": {
+      "label": "其他专业同样存在能力错配",
+      "label_en": "Mismatch Extends Other Fields",
+      "crei": "R",
+      "why": "由英语例推广到其他专业"
+    },
+    "11": {
+      "label": "AI时代需独立思考和实际应用",
+      "label_en": "AI Era Needs Independent Thinking",
+      "crei": "R",
+      "why": "解释为何应用能力更重要"
+    },
+    "13": {
+      "label": "分数导向教育损害心理健康",
+      "label_en": "Score Pressure Harms Wellness",
+      "crei": "C",
+      "why": "独立分论点主张"
+    },
+    "14": {
+      "label": "信息教学资源不均致选拔不公",
+      "label_en": "Unequal Resources Undermine Fairness",
+      "crei": "R",
+      "why": "由资源不均推出制度不公"
+    },
+    "15": {
+      "label": "最重要问题是信息不足",
+      "label_en": "Information Gap Is Key Problem",
+      "crei": "C",
+      "why": "比较后判定最重要问题"
+    },
+    "16": {
+      "label": "高考为主加专业相关短评估",
+      "label_en": "Gaokao Plus Targeted Assessment",
+      "crei": "C",
+      "why": "提出具体改革方案"
+    },
+    "18": {
+      "label": "加评估助大学匹配学生备考",
+      "label_en": "Better Info Better Matching",
+      "crei": "R",
+      "why": "解释加评估的因果好处"
+    },
+    "20": {
+      "label": "大学看实践技能学生就练实践",
+      "label_en": "Signals Drive Student Skills",
+      "crei": "R",
+      "why": "解释信号激励学生发展技能"
+    },
+    "21": {
+      "label": "加评估不建新系统成本低",
+      "label_en": "Adds Layer Not New System",
+      "crei": "R",
+      "why": "回应成本质疑的机制推理"
+    },
+    "23": {
+      "label": "多维度评估降低一考定终身压力",
+      "label_en": "Multi-Aspect Assessment Reduces Pressure",
+      "crei": "R",
+      "why": "回应压力质疑的机制推理"
+    },
+    "27": {
+      "label": "现行信息不全对比方案信息更好",
+      "label_en": "Current vs Proposed Comparison",
+      "crei": "C",
+      "why": "对比两方案优劣的主张"
+    },
+    "28": {
+      "label": "四缺陷并存则无法完全达标",
+      "label_en": "Four Failures Block Full Goal",
+      "crei": "R",
+      "why": "由四缺陷推出无法达标"
+    },
+    "29": {
+      "label": "达标需反映能力信息充分公平",
+      "label_en": "Goal Requires Four Conditions",
+      "crei": "R",
+      "why": "界定达标所需条件"
+    }
+  },
+  "line_en": {
+    "信息不完整": "Incomplete Information",
+    "心理健康压力": "Mental Health Pressure",
+    "资源不平等": "Resource Inequality",
+    "改革方案对比": "Reform Comparison"
+  },
+  "problems": [],
+  "line_missing": []
+}

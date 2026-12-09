@@ -1,0 +1,204 @@
+{
+  "source": "docs/cases/oo1-s1-discourse.json",
+  "prompt_version": "labels-v1",
+  "conclusion_id": 29,
+  "nodes": {
+    "1": {
+      "label": "动议初始即不平衡",
+      "crei": "C",
+      "why": "可反驳的总体判断",
+      "label_en": "Motion unbalanced from the start"
+    },
+    "2": {
+      "label": "政府选择改革负担很低",
+      "crei": "C",
+      "why": "可被反驳的分论点",
+      "label_en": "Low burden on government"
+    },
+    "3": {
+      "label": "政府须论证改革动机与能力",
+      "crei": "R",
+      "why": "解释政府仍受举证约束",
+      "label_en": "Must justify motive and capacity"
+    },
+    "4": {
+      "label": "否则改革方案空想化",
+      "crei": "R",
+      "why": "由前提出发的推论",
+      "label_en": "Otherwise reform is utopian"
+    },
+    "5": {
+      "label": "反方须证三项举证责任",
+      "crei": "C",
+      "why": "设定反方论证义务的主张",
+      "label_en": "Opposition must prove three burdens"
+    },
+    "6": {
+      "label": "反方须证改革不可行",
+      "crei": "C",
+      "why": "列举举证责任之一",
+      "label_en": "Must prove infeasibility"
+    },
+    "7": {
+      "label": "反方须证改革不必要",
+      "crei": "C",
+      "why": "列举举证责任之一",
+      "label_en": "Must prove it unnecessary"
+    },
+    "8": {
+      "label": "反方须证趋势及其危害",
+      "crei": "C",
+      "why": "列举举证责任之一",
+      "label_en": "Must prove trend and harm"
+    },
+    "9": {
+      "label": "教育改革是自上而下推行",
+      "crei": "R",
+      "why": "提供可行性推理的机制前提",
+      "label_en": "Reform is top-down"
+    },
+    "10": {
+      "label": "改革可行性相对较低",
+      "crei": "C",
+      "why": "由机制推出的结论",
+      "label_en": "Feasibility is low"
+    },
+    "11": {
+      "label": "人口多教育系统复杂",
+      "crei": "E",
+      "why": "可核查的中国国情事实",
+      "label_en": "Large population, complex system"
+    },
+    "12": {
+      "label": "多层级主体均须相应改变",
+      "crei": "R",
+      "why": "机制步骤：多层级主体都要相应改变，属于推理不是外部证据",
+      "label_en": "Every layer must change"
+    },
+    "13": {
+      "label": "改革周期长转型成本高",
+      "crei": "R",
+      "why": "由多主体变动推出成本",
+      "label_en": "Long cycle, high transition cost"
+    },
+    "14": {
+      "label": "学生须重备新考试增压力",
+      "crei": "R",
+      "why": "解释改革如何增加学生压力",
+      "label_en": "Students must retrain for new tests"
+    },
+    "15": {
+      "label": "改革叠加新技能学习压力",
+      "crei": "R",
+      "why": "解释压力叠加机制",
+      "label_en": "Plus new skills to learn"
+    },
+    "16": {
+      "label": "改革对学生本身很不利",
+      "crei": "C",
+      "why": "可反驳的负面结论",
+      "label_en": "Reform harms students"
+    },
+    "17": {
+      "label": "试点改革对同年考生不公",
+      "crei": "I",
+      "why": "落到学生群体的不公平后果",
+      "label_en": "Pilot unfair to same cohort"
+    },
+    "18": {
+      "label": "全面改革对下届考生不公",
+      "crei": "I",
+      "why": "落到学生群体的不公平后果",
+      "label_en": "Full reform unfair to next cohort"
+    },
+    "19": {
+      "label": "首批改革学生如实验鼠",
+      "crei": "I",
+      "why": "落到首批学生的后果",
+      "label_en": "First cohort as lab rats"
+    },
+    "20": {
+      "label": "焦虑学生最不需额外不确定",
+      "crei": "R",
+      "why": "解释不确定性为何加重压力",
+      "label_en": "Anxious students need certainty"
+    },
+    "21": {
+      "label": "改革最大问题是不平等",
+      "crei": "C",
+      "why": "可反驳的核心判断",
+      "label_en": "Biggest problem: inequality"
+    },
+    "22": {
+      "label": "富校富人资源多适应快",
+      "crei": "R",
+      "why": "解释资源差异导致适应差异",
+      "label_en": "Rich schools adapt faster"
+    },
+    "23": {
+      "label": "穷校农村缺能力难快变",
+      "crei": "R",
+      "why": "解释资源匮乏导致适应慢",
+      "label_en": "Poor rural schools cannot"
+    },
+    "24": {
+      "label": "最缺资源学生被排除高考",
+      "crei": "I",
+      "why": "落到弱势学生的后果",
+      "label_en": "Poorest shut out of gaokao"
+    },
+    "25": {
+      "label": "富人可请家教预测改革",
+      "crei": "R",
+      "why": "解释不平等加剧的机制",
+      "label_en": "Rich can buy tutoring"
+    },
+    "26": {
+      "label": "现状虽不完美却最不不公",
+      "crei": "C",
+      "why": "可反驳的现状辩护结论",
+      "label_en": "Status quo is least unfair"
+    },
+    "27": {
+      "label": "高考无需额外补课即可升学",
+      "crei": "E",
+      "why": "可核查的制度对比事实",
+      "label_en": "Gaokao needs no extra tutoring"
+    },
+    "28": {
+      "label": "改革收益不抵其害",
+      "crei": "C",
+      "why": "可反驳的利弊权衡结论",
+      "label_en": "Benefits don't outweigh harms"
+    },
+    "29": {
+      "label": "稳定应成为学生首要考量",
+      "crei": "C",
+      "why": "全篇主结论",
+      "label_en": "Stability should come first"
+    },
+    "30": {
+      "label": "压力增大则稳定优先",
+      "crei": "R",
+      "why": "由压力推出稳定优先的推理",
+      "label_en": "More stress, stability first"
+    },
+    "31": {
+      "label": "学生压力增大构成改革之害",
+      "crei": "I",
+      "why": "作为利弊权衡中的具体危害",
+      "label_en": "Rising stress is the harm"
+    }
+  },
+  "problems": [],
+  "line_en": {
+    "动议不平衡": "Unbalanced motion",
+    "反方举证责任": "Three burdens",
+    "可行性": "Feasibility",
+    "不平等": "Inequality",
+    "现状可取": "Status quo holds",
+    "利弊权衡": "Cost-benefit",
+    "学生压力": "Student stress",
+    "开场": "Opening"
+  }
+}

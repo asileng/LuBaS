@@ -1,0 +1,43 @@
+{
+  "prompt_version": "labels-v2-zh-en",
+  "conclusion_id": 1,
+  "nodes": {
+    "1": {
+      "label": "考试是历史检验的最平等方法",
+      "label_en": "Exams Are Historically Equal",
+      "crei": "C",
+      "why": "结论主张考试平等性"
+    },
+    "3": {
+      "label": "上海春考两次机会可择高分",
+      "label_en": "Shanghai Spring Exam Two Chances",
+      "crei": "E",
+      "why": "上海春考实例证据"
+    },
+    "10": {
+      "label": "健康保险低者期末扣分",
+      "label_en": "Deduct Points for Low Health Insurance",
+      "crei": "C",
+      "why": "主张引入健康标准扣分"
+    },
+    "11": {
+      "label": "历史有效即最平等方法",
+      "label_en": "Historical Effectiveness Means Equality",
+      "crei": "R",
+      "why": "解释历史检验为何平等"
+    },
+    "12": {
+      "label": "多次机会不破坏考试平等性",
+      "label_en": "Multiple Chances Preserve Exam Equality",
+      "crei": "R",
+      "why": "推理多次机会与平等兼容"
+    }
+  },
+  "line_en": {
+    "历史检验的平等性": "Historical Equality",
+    "多次考试机会": "Multiple Exam Chances",
+    "健康标准": "Health Criteria"
+  },
+  "problems": [],
+  "line_missing": []
+}

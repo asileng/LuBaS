@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>论点挖掘 DAG - 汉画研究</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            color: #e0e0e0;
+            padding: 30px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        h1 {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            background: linear-gradient(90deg, #00d2ff, #7b2ff7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle { text-align: center; color: #888; margin-bottom: 25px; font-size: 0.85rem; }
+        
+        .stats { display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; }
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 12px 20px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .stat-num { font-size: 1.6rem; font-weight: bold; color: #7dd3fc; }
+        .stat-label { font-size: 0.7rem; color: #888; margin-top: 2px; }
+        
+        .dag-wrap {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        #dag { width: 100%; height: 650px; }
+        .node-group { cursor: pointer; }
+        .node-group:hover .node-bg { filter: brightness(1.4); }
+        .node-bg { transition: filter 0.2s; }
+        
+        #tip {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            background: #1a1a2e;
+            border: 1px solid rgba(100,200,255,0.4);
+            border-radius: 10px;
+            padding: 16px;
+            width: 380px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+            pointer-events: none;
+        }
+        #tip.show { display: block; }
+        .tip-head {
+            display: flex; align-items: center; gap: 8px;
+            margin-bottom: 10px; padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .tip-id { background: rgba(100,200,255,0.2); padding: 2px 8px; border-radius: 8px; font-size: 0.7rem; color: #7dd3fc; }
+        .tip-type { padding: 2px 8px; border-radius: 8px; font-size: 0.65rem; font-weight: bold; }
+        .tip-type.major_claim { background: rgba(59,130,246,0.3); color: #93c5fd; }
+        .tip-type.claim { background: rgba(168,85,247,0.3); color: #d8b4fe; }
+        .tip-type.premise { background: rgba(34,197,94,0.3); color: #86efac; }
+        .tip-label { font-size: 0.65rem; color: #7dd3fc; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; margin-top: 8px; }
+        .tip-text { font-size: 0.8rem; line-height: 1.5; color: #ccc; }
+        .tip-src { background: rgba(251,191,36,0.1); border-left: 3px solid #fbbf24; padding: 6px 10px; border-radius: 0 6px 6px 0; font-size: 0.75rem; color: #fde68a; font-style: italic; margin-top: 6px; }
+        .tip-ents { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+        .ent { display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border-radius: 8px; font-size: 0.65rem; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); }
+        .ent-t { font-size: 0.55rem; padding: 1px 3px; border-radius: 3px; font-weight: bold; }
+        .ent-PERSON { background: rgba(236,72,153,0.3); color: #f9a8d4; }
+        .ent-ORG { background: rgba(139,92,246,0.3); color: #c4b5fd; }
+        .ent-WORK { background: rgba(245,158,11,0.3); color: #fcd34d; }
+        .ent-PLACE { background: rgba(16,185,129,0.3); color: #6ee7b7; }
+        .ent-TERM { background: rgba(59,130,246,0.3); color: #93c5fd; }
+        .ent-TIME { background: rgba(107,114,128,0.3); color: #d1d5db; }
+        
+        .legend { display: flex; justify-content: center; gap: 20px; margin-top: 20px; flex-wrap: wrap; }
+        .leg { display: flex; align-items: center; gap: 5px; font-size: 0.75rem; color: #aaa; }
+        .leg-c { width: 14px; height: 14px; border-radius: 3px; }
+        
+        /* 表格 */
+        .table-wrap {
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            padding: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            overflow-x: auto;
+            margin-bottom: 25px;
+        }
+        .table-wrap h2 { font-size: 1.1rem; color: #7dd3fc; margin-bottom: 15px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+        th {
+            background: rgba(100,200,255,0.15);
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: bold;
+            color: #7dd3fc;
+            border-bottom: 2px solid rgba(100,200,255,0.3);
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            vertical-align: top;
+            line-height: 1.4;
+        }
+        tr:hover td { background: rgba(255,255,255,0.05); }
+        .id-badge {
+            display: inline-block;
+            background: rgba(100,200,255,0.2);
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            color: #7dd3fc;
+            font-weight: bold;
+        }
+        .type-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.65rem;
+            font-weight: bold;
+        }
+        .type-major_claim { background: rgba(59,130,246,0.3); color: #93c5fd; }
+        .type-claim { background: rgba(168,85,247,0.3); color: #d8b4fe; }
+        .type-premise { background: rgba(34,197,94,0.3); color: #86efac; }
+        .source-text {
+            background: rgba(251,191,36,0.08);
+            border-left: 2px solid #fbbf24;
+            padding: 6px 10px;
+            border-radius: 0 4px 4px 0;
+            font-size: 0.75rem;
+            color: #fde68a;
+            font-style: italic;
+        }
+        .ent-tags { display: flex; flex-wrap: wrap; gap: 3px; }
+        .ent-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            padding: 2px 5px;
+            border-radius: 5px;
+            font-size: 0.6rem;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .ent-type {
+            font-size: 0.5rem;
+            padding: 1px 3px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        .rel-from, .rel-to {
+            display: inline-block;
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            background: rgba(100,200,255,0.15);
+            color: #7dd3fc;
+        }
+        .rel-type {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-size: 0.65rem;
+            font-weight: bold;
+        }
+        .rel-support { background: rgba(34,197,94,0.3); color: #86efac; }
+        .rel-attack { background: rgba(239,68,68,0.3); color: #fca5a5; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>论点挖掘 DAG</h1>
+        <p class="subtitle">汉画研究文本 | paragraph_eg.txt</p>
+        
+        <div class="stats">
+            <div class="stat-card"><div class="stat-num">8</div><div class="stat-label">论证组件</div></div>
+            <div class="stat-card"><div class="stat-num">7</div><div class="stat-label">论证关系</div></div>
+            <div class="stat-card"><div class="stat-num">12</div><div class="stat-label">命名实体</div></div>
+        </div>
+        
+        <div class="dag-wrap">
+            <svg id="dag" viewBox="0 0 1200 650">
+                <defs>
+                    <marker id="ah-g" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                        <polygon points="0 0,10 3.5,0 7" fill="#4ade80"/>
+                    </marker>
+                    <marker id="ah-r" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                        <polygon points="0 0,10 3.5,0 7" fill="#f87171"/>
+                    </marker>
+                    <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/>
+                        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                </defs>
+                
+                <!-- 边 -->
+                <line x1="600" y1="195" x2="600" y2="140" stroke="#4ade80" stroke-width="2" marker-end="url(#ah-g)"/>
+                <path d="M380,370 Q490,300 575,255" stroke="#4ade80" stroke-width="2" fill="none" marker-end="url(#ah-g)"/>
+                <path d="M820,370 Q710,300 625,255" stroke="#4ade80" stroke-width="2" fill="none" marker-end="url(#ah-g)"/>
+                <line x1="850" y1="505" x2="850" y2="435" stroke="#4ade80" stroke-width="2" marker-end="url(#ah-g)"/>
+                <line x1="370" y1="545" x2="510" y2="545" stroke="#4ade80" stroke-width="2" marker-end="url(#ah-g)"/>
+                <path d="M640,530 Q730,520 800,540" stroke="#4ade80" stroke-width="2" fill="none" marker-end="url(#ah-g)"/>
+                <path d="M270,260 Q420,260 545,260" stroke="#f87171" stroke-width="2" fill="none" marker-end="url(#ah-r)"/>
+                
+                <!-- 边标签 -->
+                <text x="590" y="170" font-size="10" fill="#4ade80" text-anchor="middle">支持</text>
+                <text x="460" y="310" font-size="10" fill="#4ade80" text-anchor="middle">支持</text>
+                <text x="740" y="310" font-size="10" fill="#4ade80" text-anchor="middle">支持</text>
+                <text x="860" y="470" font-size="10" fill="#4ade80" text-anchor="middle">支持</text>
+                <text x="440" y="535" font-size="10" fill="#4ade80" text-anchor="middle">支持</text>
+                <text x="720" y="525" font-size="10" fill="#4ade80" text-anchor="middle">支持</text>
+                <text x="400" y="250" font-size="10" fill="#f87171" text-anchor="middle">反驳</text>
+                
+                <!-- 节点8: 主结论 -->
+                <g class="node-group" data-id="8">
+                    <polygon class="node-bg" points="600,40 670,90 600,140 530,90" fill="#3b82f6" stroke="#60a5fa" stroke-width="2" filter="url(#glow)"/>
+                    <text x="600" y="87" text-anchor="middle" fill="white" font-size="13">观看动机决定理解</text>
+                    <text x="600" y="155" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="10">[8] major_claim</text>
+                </g>
+                
+                <!-- 节点5: 论点 -->
+                <g class="node-group" data-id="5">
+                    <polygon class="node-bg" points="600,210 660,260 600,310 540,260" fill="#a855f7" stroke="#c084fc" stroke-width="2"/>
+                    <text x="600" y="257" text-anchor="middle" fill="white" font-size="12">一幅画可包含多个题材</text>
+                    <text x="600" y="325" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="10">[5] claim</text>
+                </g>
+                
+                <!-- 节点6 -->
+                <g class="node-group" data-id="6">
+                    <rect class="node-bg" x="260" y="350" width="200" height="55" rx="8" fill="#22c55e" stroke="#4ade80" stroke-width="2"/>
+                    <text x="360" y="375" text-anchor="middle" fill="white" font-size="11">取决于观看者的动机</text>
+                    <text x="360" y="425" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="10">[6] premise</text>
+                </g>
+                
+                <!-- 节点4 -->
+                <g class="node-group" data-id="4">
+                    <rect class="node-bg" x="750" y="350" width="200" height="55" rx="8" fill="#22c55e" stroke="#4ade80" stroke-width="2"/>
+                    <text x="850" y="375" text-anchor="middle" fill="white" font-size="11">视角切换产生不同理解</text>
+                    <text x="850" y="425" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="10">[4] premise</text>
+                </g>
+                
+                <!-- 节点3 -->
+                <g class="node-group" data-id="3">
+                    <rect class="node-bg" x="740" y="510" width="220" height="55" rx="8" fill="#22c55e" stroke="#4ade80" stroke-width="2"/>
+                    <text x="850" y="535" text-anchor="middle" fill="white" font-size="11">形相学：不相关形象构成统一画面</text>
+                    <text x="850" y="585" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="10">[3] premise</text>
+                </g>
+                
+                <!-- 节点1 -->
+                <g class="node-group" data-id="1">
+                    <rect class="node-bg" x="190" y="510" width="230" height="65" rx="8" fill="#22c55e" stroke="#4ade80" stroke-width="2"/>
+                    <text x="305" y="538" text-anchor="middle" fill="white" font-size="10">汉画桥包含战争、渡河、打渔</text>
+                    <text x="305" y="555" text-anchor="middle" fill="white" font-size="10">等多种不相关元素</text>
+                    <text x="305" y="595" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="10">[1] premise</text>
+                </g>
+                
+                <!-- 节点2 -->
+                <g class="node-group" data-id="2">
+                    <rect class="node-bg" x="460" y="520" width="200" height="50" rx="8" fill="#22c55e" stroke="#4ade80" stroke-width="2"/>
+                    <text x="560" y="548" text-anchor="middle" fill="white" font-size="11">渡河、捉鱼与打仗无关联</text>
+                    <text x="560" y="590" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="10">[2] premise</text>
+                </g>
+                
+                <!-- 节点7 (反驳) -->
+                <g class="node-group" data-id="7">
+                    <rect class="node-bg" x="150" y="235" width="210" height="55" rx="8" fill="#ef4444" stroke="#f87171" stroke-width="2"/>
+                    <text x="255" y="260" text-anchor="middle" fill="white" font-size="11">过去错误认知：一幅画一个题材</text>
+                    <text x="255" y="310" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="10">[7] rebuttal</text>
+                </g>
+            </svg>
+            
+            <div class="legend">
+                <div class="leg"><div class="leg-c" style="background:#3b82f6"></div>主结论</div>
+                <div class="leg"><div class="leg-c" style="background:#a855f7"></div>论点</div>
+                <div class="leg"><div class="leg-c" style="background:#22c55e"></div>论据</div>
+                <div class="leg"><div class="leg-c" style="background:#ef4444"></div>反驳</div>
+                <div class="leg"><svg width="20" height="8"><line x1="0" y1="4" x2="18" y2="4" stroke="#4ade80" stroke-width="2"/></svg>支持</div>
+                <div class="leg"><svg width="20" height="8"><line x1="0" y1="4" x2="18" y2="4" stroke="#f87171" stroke-width="2"/></svg>攻击</div>
+            </div>
+        </div>
+        
+        <!-- 组件表 -->
+        <div class="table-wrap">
+            <h2>论证组件（8个命题）</h2>
+            <table>
+                <thead><tr><th>ID</th><th>类型</th><th>完整文本</th><th>原文出处</th><th>命名实体</th></tr></thead>
+                <tbody id="comp-tbody"></tbody>
+            </table>
+        </div>
+        
+        <!-- 关系表 -->
+        <div class="table-wrap">
+            <h2>论证关系（7条）</h2>
+            <table>
+                <thead><tr><th>起点</th><th>→</th><th>终点</th><th>类型</th></tr></thead>
+                <tbody id="rel-tbody"></tbody>
+            </table>
+        </div>
+        
+        <div id="tip">
+            <div class="tip-head">
+                <span class="tip-id" id="t-id"></span>
+                <span class="tip-type" id="t-type"></span>
+            </div>
+            <div class="tip-label">完整文本</div>
+            <div class="tip-text" id="t-text"></div>
+            <div class="tip-label">原文出处</div>
+            <div class="tip-src" id="t-src"></div>
+            <div class="tip-label">命名实体</div>
+            <div class="tip-ents" id="t-ents"></div>
+        </div>
+    </div>
+    
+    <script>
+    const COMPONENTS = [
+        {id:"8",type:"major_claim",text:"你怎么看，带着什么动机看，就能看出什么。",src:"你怎么看，带着什么动机看，就能看出什么。",ents:[{t:"TERM",n:"动机"}]},
+        {id:"5",type:"claim",text:"在一幅画中，本来就会出现不同的题材在一个画面中同时出现，但它们各自可变为自我的题材。",src:"所以在一幅画中，本来就会出现不同的题材在一个画面中同时出现，但它们各自可变为自我的题材",ents:[{t:"TERM",n:"题材"},{t:"TERM",n:"画面"}]},
+        {id:"6",type:"premise",text:"这就取决于制作个体和接受个体的动机。",src:"这就取决于制作个体和接受个体的动机",ents:[{t:"TERM",n:"制作个体"},{t:"TERM",n:"接受个体"}]},
+        {id:"4",type:"premise",text:"切换角度，根据不同的主题（母题），就可看到不同的主题（题目）。",src:"切换角度，根据不同的主题（母题），就可看到不同的主题（题目）",ents:[{t:"TERM",n:"母题"},{t:"TERM",n:"题目"}]},
+        {id:"3",type:"premise",text:"形相学理论指出"图画"由不相关性主题的各组"形象"构成统一画面。",src:"这就涉及形相学的一个理论，即"图画"，不相关性主题的各组"形象"构成统一画面",ents:[{t:"TERM",n:"形相学"},{t:"TERM",n:"图画"},{t:"TERM",n:"形象"}]},
+        {id:"2",type:"premise",text:"渡河、捉鱼与打仗并无关系。",src:"渡河、捉鱼与打仗并无关系",ents:[{t:"TERM",n:"渡河"},{t:"TERM",n:"捉鱼"},{t:"TERM",n:"打仗"}]},
+        {id:"1",type:"premise",text:"汉代墓葬门楣上经常画一座桥，上面画有胡汉对攻的战争场景，桥底又画有一行老人在渡河，此外还有多人正在打渔。",src:"汉代墓葬门楣上经常画一座桥，上面画有胡汉对攻的战争场景，有时直接标明的榜题为"胡汉战争"。但同时在桥底又画有一行老人在渡河，此外还有多人正在打渔。",ents:[{t:"TIME",n:"汉代"},{t:"WORK",n:"胡汉战争"},{t:"PLACE",n:"墓葬门楣"},{t:"ORG",n:"胡汉"}]},
+        {id:"7",type:"premise",text:"过去我们并不认为如此。我们以为，一幅画就是一个题材。",src:"但过去我们并不认为如此。我们以为，一幅画就是一个题材。",ents:[{t:"TERM",n:"一幅画一个题材"}]}
+    ];
+    
+    const RELATIONS = [
+        {from:"5",to:"8",type:"support"},{from:"6",to:"5",type:"support"},{from:"4",to:"5",type:"support"},
+        {from:"3",to:"4",type:"support"},{from:"1",to:"2",type:"support"},{from:"2",to:"3",type:"support"},
+        {from:"7",to:"5",type:"attack"}
+    ];
+    
+    // 渲染组件表
+    const compTbody = document.getElementById('comp-tbody');
+    COMPONENTS.forEach(c => {
+        const tr = document.createElement('tr');
+        const entHtml = c.ents.map(e => '<span class="ent-tag"><span class="ent-type ent-'+e.t+'">'+e.t+'</span>'+e.n+'</span>').join('');
+        tr.innerHTML = `<td><span class="id-badge">${c.id}</span></td><td><span class="type-badge type-${c.type}">${c.type}</span></td><td>${c.text}</td><td><div class="source-text">${c.src}</div></td><td><div class="ent-tags">${entHtml||'无'}</div></td>`;
+        compTbody.appendChild(tr);
+    });
+    
+    // 渲染关系表
+    const relTbody = document.getElementById('rel-tbody');
+    RELATIONS.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td><span class="rel-from">${r.from}</span></td><td style="text-align:center">→</td><td><span class="rel-to">${r.to}</span></td><td><span class="rel-type rel-${r.type}">${r.type==='support'?'支持':'攻击'}</span></td>`;
+        relTbody.appendChild(tr);
+    });
+    
+    // Tooltip
+    const DATA = {};
+    COMPONENTS.forEach(c => DATA[c.id] = c);
+    
+    const tip = document.getElementById('tip');
+    const tId = document.getElementById('t-id');
+    const tType = document.getElementById('t-type');
+    const tText = document.getElementById('t-text');
+    const tSrc = document.getElementById('t-src');
+    const tEnts = document.getElementById('t-ents');
+    
+    document.querySelectorAll('.node-group').forEach(g => {
+        g.addEventListener('mouseover', function(e) {
+            const id = this.dataset.id;
+            const d = DATA[id];
+            if (!d) return;
+            tId.textContent = 'ID: ' + id;
+            tType.textContent = d.type;
+            tType.className = 'tip-type ' + d.type;
+            tText.textContent = d.text;
+            tSrc.textContent = d.src;
+            tEnts.innerHTML = '';
+            d.ents.forEach(ent => {
+                const el = document.createElement('span');
+                el.className = 'ent';
+                el.innerHTML = '<span class="ent-t ent-'+ent.t+'">'+ent.t+'</span>'+ent.n;
+                tEnts.appendChild(el);
+            });
+            tip.classList.add('show');
+            moveTip(e);
+        });
+        g.addEventListener('mousemove', moveTip);
+        g.addEventListener('mouseout', () => tip.classList.remove('show'));
+    });
+    
+    function moveTip(e) {
+        let x = e.clientX + 15, y = e.clientY - 10;
+        if (x + 390 > window.innerWidth) x = e.clientX - 400;
+        if (x < 5) x = 5;
+        if (y + 300 > window.innerHeight) y = window.innerHeight - 310;
+        if (y < 5) y = 5;
+        tip.style.left = x + 'px';
+        tip.style.top = y + 'px';
+    }
+    </script>
+</body>
+</html>

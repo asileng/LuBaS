@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMdebate · 试音</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="join-wrap">
+  <header class="top">
+    <div>
+      <div class="brand">AMdebate · 试音</div>
+      <h1><span id="who">麦克风</span></h1>
+      <div class="motion">只在本机播放，不上传、不转写。</div>
+    </div>
+  </header>
+
+  <section class="panel">
+    <button class="primary rec-btn" id="micBtn">启用麦克风</button>
+    <div class="level"><i id="level"></i></div>
+    <div class="timer" id="clock">--:--</div>
+    <div class="status" id="status">先启用麦克风，说两句话看电平。</div>
+
+    <button class="primary" id="recBtn" disabled style="width:100%;margin-top:10px">录 3 秒试听</button>
+    <audio id="playback" controls class="hidden" style="width:100%;margin-top:12px"></audio>
+
+    <div class="row" style="margin-top:12px">
+      <button id="againBtn" class="hidden">重录</button>
+      <button class="primary hidden" id="okBtn">听起来正常，返回</button>
+    </div>
+
+    <p class="hint">建议说一句完整的话（例如“This is my microphone test”），确认音量条在动、回放清楚。</p>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/static/mic.js"></script>
+<script src="/static/back-home.js"></script>
+</body>
+</html>

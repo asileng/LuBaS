@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你的这场辩论 · OO1 复盘</title>
+<style>
+  :root{
+    --ink:#1f2732; --muted:#68717d; --faint:#8f959d;
+    --paper:#fcfaf5; --line:#ddd6c9; --line-soft:#ece6da;
+    --blue:#2f5d8a; --blue-soft:#edf2f7;
+    --amber:#9a6420; --amber-soft:#faf2e4;
+    --green:#2f7d6d; --green-soft:#eaf3f0;
+    --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#e8e4db;color:var(--ink);font:13.6px/1.95 var(--sans);
+       -webkit-font-smoothing:antialiased;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .sheet{width:210mm;min-height:297mm;padding:17mm 17mm 14mm;margin:0 auto 18px;background:var(--paper);
+         box-shadow:0 3px 22px rgba(20,25,35,.10);position:relative}
+  h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.35;margin:0}
+  h1{font-size:31px;letter-spacing:.5px}
+  h2{font-size:20px;margin-bottom:2px}
+  h3{font-size:14.5px;margin:16px 0 4px}
+  p{margin:7px 0}
+  .muted{color:var(--muted)}
+  .small{font-size:11.5px;line-height:1.7}
+  .tiny{font-size:10.5px;line-height:1.65}
+  .runhead{display:flex;justify-content:space-between;align-items:baseline;
+           border-bottom:1px solid var(--line);padding-bottom:5px;margin-bottom:14px;
+           color:var(--faint);font-size:10px;letter-spacing:.08em}
+  .kicker{font-size:10px;letter-spacing:2.2px;color:var(--blue);font-weight:700;text-transform:uppercase}
+  .sub{font-family:var(--serif);font-size:17px;color:var(--muted);margin-top:6px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;padding:9px 0;
+        border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+        font-size:10.5px;color:var(--muted)}
+  .meta b{color:var(--ink);font-weight:600}
+  .lead{font-family:var(--serif);font-size:17.5px;line-height:1.85;margin:18px 0 8px}
+  .lead b{color:var(--blue)}
+
+  .pull{font-family:var(--serif);font-size:18px;line-height:1.75;color:var(--ink);
+        border-left:3px solid var(--blue);padding:2px 0 2px 15px;margin:16px 0}
+  .pull span{display:block;font-family:var(--sans);font-size:10px;color:var(--faint);margin-top:5px;letter-spacing:.04em}
+  .quote{background:#fff;border:1px solid var(--line);border-radius:3px;padding:9px 12px;margin:10px 0;
+         font-size:12px;line-height:1.7}
+  .quote .who{display:block;font-size:9.5px;color:var(--faint);margin-top:4px;letter-spacing:.03em}
+  .note{background:var(--amber-soft);border-left:3px solid var(--amber);padding:10px 13px;margin:13px 0;border-radius:0 3px 3px 0}
+  .note b{font-family:var(--serif)}
+  .note.blue{background:var(--blue-soft);border-color:var(--blue)}
+  .note.green{background:var(--green-soft);border-color:var(--green)}
+  .num{font-family:var(--serif);font-size:22px;color:var(--blue);line-height:1}
+  .steps{margin:6px 0 0;padding-left:20px}
+  .steps li{margin:7px 0;padding-left:3px}
+  .steps li b{font-family:var(--serif)}
+  .graph{width:100%;display:block;border:1px solid var(--line);background:#fff;margin-top:8px}
+  .cap{font-size:10px;color:var(--muted);line-height:1.6;margin-top:6px}
+  .end{font-family:var(--serif);font-size:16px;line-height:1.9;margin-top:18px}
+  .foot{position:absolute;left:17mm;right:17mm;bottom:8mm;display:flex;justify-content:space-between;
+        color:var(--faint);font-size:9px;border-top:1px solid var(--line-soft);padding-top:4px}
+  .inline{background:#fff;border-bottom:1px solid var(--line);padding:0 2px}
+  @media screen and (max-width:820px){
+    .sheet{width:auto;min-height:0;margin:0 0 14px;padding:24px 20px 42px}
+    h1{font-size:25px}.lead{font-size:16px}
+  }
+  @media print{
+    @page{size:A4;margin:0}
+    body{background:#fff}
+    .sheet{width:auto;min-height:0;height:297mm;margin:0;padding:17mm 17mm 14mm;box-shadow:none;
+           page-break-after:always;overflow:hidden}
+    .sheet:last-child{page-break-after:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<section class="sheet">
+  <div class="runhead"><span>YOUR DEBATE · OO1</span><span>2026-11-25</span></div>
+
+  <div class="kicker">A note on your speech</div>
+  <h1>你的这场辩论</h1>
+  <div class="sub">OO1 · 反对党领袖 · “The house would reform Gaokao”</div>
+
+  <div class="meta">
+    <span><b>7:00</b> 发言</span>
+    <span><b>1,075</b> 词</span>
+    <span><b>31</b> 个论证节点</span>
+    <span><b>6</b> 条论点线</span>
+    <span><b>17</b> 条链 · <b>6</b> 条完整</span>
+    <span><b>5</b> 个 impact</span>
+  </div>
+
+  <p class="lead first">你先用一句话把动议推开：“这个动议从一开始就不平衡。”然后你给反方列了三项任务：证明改革不可行、不必要、趋势会坏。接下来，你把最多的时间放在学生身上：换考试、重备考、压力叠加、试点不公、首批学生像实验鼠。最后，你用一句“即使改革有好处，好处也不足以压过坏处”收住，把结论落在“稳定”上。</p>
+
+  <p>这条路径是清楚的。你不是在堆点，而是在搭一个反方案：先立框架，再逐条展开，最后收束。下面我会沿着你实际说过的顺序，告诉你哪些地方已经站住了，哪些地方还差一句话。它不给你打分，也不判断你赢没赢；它只把你这七分钟里已经做出来的东西，摊开给你看。</p>
+
+  <div class="pull">如果只记一句话：你的“学生压力”线已经是一条完整的论证；你的另外两条线，还差最后一步。<span>本场复盘 · 核心判断</span></div>
+
+  <h3>先记住三件事</h3>
+  <ol class="steps">
+    <li><b>你最强的一条线，是学生压力。</b>从“换考试”到“重备考”，再到“学生受损”，最后进主结论 #29。它有具体的人、有机制、有后果。</li>
+    <li><b>你的可行性线和不平等线，都停在了“反方要证明什么”。</b>它们接到了 #6/#8 两个 burden 节点，而不是“所以谁受损”。这不是你没讲，是最后一步没接上。</li>
+    <li><b>你几乎没有点名回应首相。</b>你回应了，但回应藏在你的建构里；裁判要自己把两句话对上。</li>
+  </ol>
+
+  <div class="note blue">
+    <b>怎么读这份复盘：</b>第 2 页是这张论证图的读法；第 3 页讲你的论证线和辩题理解；第 4 页讲你怎么接对方、职责完成得怎么样；第 5 页讲语言，以及下一场只做三件事。<b>本 PDF 只放静态论证图；网页版可点击节点，查看完整版论点展开和交锋图。交锋图不在 PDF 中渲染。</b>
+  </div>
+
+  <div class="foot"><span>你的这场辩论 · OO1</span><span>01 / 05</span></div>
+</section>
+
+<!-- ================= PAGE 2: GRAPH ================= -->
+<section class="sheet">
+  <div class="runhead"><span>YOUR DEBATE · OO1</span><span>先看这张图</span></div>
+
+  <h2>先看这张图</h2>
+  <p class="muted" style="margin-top:2px">这张图是你这场发言的骨架。从上往下，是你说话的先后；从左往右，是一条论点内部的推理。</p>
+
+  <img class="graph" src="assets/oo1-graph.svg" alt="OO1 论证推进图">
+  <div class="cap">
+    蓝色 <b>C</b> = 主张；绿色 <b>R</b> = 推理；黄色 <b>E</b> = 证据；红色 <b>I</b> = 影响。箭头指向被支持或被攻击的节点；虚线是攻击；灰色是旁支。最下面是主结论 #29。交锋图不在本 PDF；见网页版。
+  </div>
+
+  <p style="margin-top:12px">看图时，注意三处。</p>
+
+  <p><b>第一处，02 学生压力线。</b>它从 #14/#15/#17/#18/#19 汇到 #16，再进 #29。这是全图唯一一条既有多个 impact、又直接进主结论的线。你在这一条上花的力气最多，图上也最完整。</p>
+
+  <p><b>第二处，01 可行性线和 03 不平等线。</b>它们都走了很长，但最后接到了 #6 和 #8——这两个节点不是 impact，是“反方须证什么”。所以图上看起来像断线。尤其是不平等线：你其实在 #24 说了“最缺资源的学生会被排除在高考之外”，这是一个 impact，但它被接回了 #21 和 #8，没有接到结论。</p>
+
+  <p><b>第三处，05 利弊权衡。</b>整张图里只有 #28 一个节点，22 个词。它是你全场唯一一次明确的比较。它很重要，但它太短了，短到没有告诉裁判“在哪个轴上比较”。</p>
+
+  <div class="note">
+    <b>看图的一个小提醒：</b>不要用节点多少来判断论证好坏。这张图是 31 个节点，是因为分析把句子切得比较细；换一种切法，可能是 12 个节点。图的价值在“链有没有接上”，不在“点有多少”。
+  </div>
+
+  <div class="foot"><span>你的这场辩论 · OO1</span><span>02 / 05</span></div>
+</section>
+
+<!-- ================= PAGE 3 ================= -->
+<section class="sheet">
+  <div class="runhead"><span>YOUR DEBATE · OO1</span><span>你的论证线</span></div>
+
+  <h2>你的论证线：一条已经站住，两条还差一步</h2>
+
+  <p>先说站住的那条。你的学生压力线，从“换考试”开始，走到“学生要重新准备”，再走到“压力叠加”，最后落到“学生受损”。你在 #19 说，首批经历改革的学生会像实验室里的老鼠，因为要面对很多不确定和混乱。这句话有具体的人（首批学生）、有机制（换考试 → 重备考）、有后果（不确定、混乱），而且它最后进了主结论 #29。这是一条完整的论证。</p>
+
+  <div class="quote">“Even if the reform is done well and gradually, the first cohort of students that experiences the reform will be like laboratory mice because those students face a lot of uncertainty and confusion.”<span class="who">#19 · 学生压力线</span></div>
+
+  <p>再说差一步的两条。可行性线从“改革是自上而下”走到“多层级都要变”，再到“周期长、成本高”。你在 #13 把成本讲得很清楚：时间、钱、人力、资源。但你没有说这个成本落在谁身上、有多大、多久。所以图上它接到了 #6“反方须证改革不可行”，而不是一个 impact。读者会问：所以呢？改革难，难对谁意味着什么？</p>
+
+  <p>不平等线更可惜。#24 已经是一个 impact：“最缺资源的学生会被排除在高考之外。”这句话有你想要的具体群体，也有后果。但图上它接到 #21“最大问题是不平等”，再接到 #8“反方须证趋势及其危害”。于是这条线被标成“断”。这不是你没讲，是你没把它接到结论上。</p>
+
+  <div class="note">
+    <b>你可以试一下：</b>给 #13 补一句 impact，按五个空写——谁、多少人、多严重、多快、可不可逆。然后把 #24 直接接到 #29，或者在 #21 后面加一句：“所以改革会让最弱势的学生失学，这构成反对改革的独立理由。”下一场，每条线的最后一句都问一遍这五个空。
+  </div>
+
+  <h2 style="margin-top:22px">你在争什么：辩题理解</h2>
+
+  <p>这场动议是“是否改革高考”，但你的主结论是“稳定应该成为学生最重要的考量”。这两者之间需要一步桥：为什么稳定比改革收益更重要？你在 #30 说了这一步——“如果改革让学生更焦虑，那么稳定就应成为最重要的事。”但你没有论证它。它像一个默认的前提：压力变大，稳定就自动优先。对手最该攻击的，就是这一步。</p>
+
+  <p>你还设了三个 burden：不可行、不必要、趋势会坏。三个都说得很清楚，但三个都是你宣布的，没有回到动议文本：动议问的是什么？为什么这三项能决定胜负？在 BP 里，burden 要么由动议蕴含，要么由具体分析建立；只说“你有三个 burden”，本身不构成 burden。</p>
+
+  <p>你对“改革”的具体内容也没有定义。你区分了三种实施方式——试点、全面、渐进——但没有说“改革”指哪一类改革：是改考试科目，还是改录取方式，还是改命题内容？你提到了 8 类 stakeholder，这是好的；但“大学”只出现 2 次，“高考”在转写里还被听成了 godfather 和 golf。你对“谁受影响”很清楚，对“改什么”还不够清楚。</p>
+
+  <div class="note">
+    <b>你可以试一下：</b>开场加一句定义——“By reform I mean X, not Y.”然后每个 burden 对应动议的一个条款：“The motion asks whether…, so we must prove…”最后在主结论前加一句政策句：“Therefore we should not adopt this reform.”三句话，就能把“稳定”接回“高考”。
+  </div>
+
+  <div class="foot"><span>你的这场辩论 · OO1</span><span>03 / 05</span></div>
+</section>
+
+<!-- ================= PAGE 4 ================= -->
+<section class="sheet">
+  <div class="runhead"><span>YOUR DEBATE · OO1</span><span>你有没有接住对方</span></div>
+
+  <h2>你有没有接住对方</h2>
+
+  <p>首相的立论有四件事：现行制度选不出大学真正需要的人；分数导向伤害学生心理健康；资源不平等；以及“我们的方案能提供更多信息”。你回应了其中三件：心理健康、不平等、方案对比。“信息不完整”这一条，你没有回应。</p>
+
+  <p>但你的回应有一个共同点：它们都是隐含的，没有一次点名。你没有说“你刚才说……”，也没有引用他的原句。裁判要自己把你的话和他的话对上。</p>
+
+  <p>举一个很漂亮的例子。首相在 #23 预判了反对党的攻击：“看更多维度会降低压力。”你直接说：“改革会让学生更难受。”这是对同一件事的相反判断——一个标准的 clash。但你没有说“你刚才说多维度会降低压力”，所以这个 clash 在场上没有那么响。</p>
+
+  <div class="quote">首相 #23：“…looking at more than one aspect of ability will reduce the pressure…”<br>你 #16：“The education reform will be really, really bad for students themselves.”<span class="who">同一个命题，两个相反判断</span></div>
+
+  <p>再举一个。首相说现行制度资源不平等；你说改革会加剧不平等。这也是 clash，而且是一个 turn 的方向：对方说现状不平等，你说改革更不平等。但同样，你没有点名。你有 4 次可识别的回应，0 次明确引用；回应相关的话大约 190 词，占 17.7%。这不是说你没回应，而是说你的回应藏在建构里。</p>
+
+  <div class="note">
+    <b>你可以试一下：</b>开头 60–90 秒，用“They said X; we respond Y”点名回应首相的两个 claim。每次回应前先想类型：deny（否认）、undercut（抽掉前提）、turn（反用论据）、weigh（承认但比较上更小）。你这场用了 clash 和 weigh，下一场可以再加一个 undercut。
+  </div>
+
+  <h2 style="margin-top:22px">你的职责：OO1 该做的事</h2>
+
+  <p>OO1 的第一件事是接住首相，第二件事是立起反方框架，第三件事是给 OO2 留一条能延伸的线。</p>
+
+  <p>你做了后两件：三项 burden、五条线、五个 impact、清晰的路线图 #5。第一件只做了一半：你回应了 3/4 个 claim，但没有明确引用。为 OO2 留线也做了一半：你留下了不平等和现状两条线，但没有明确说“这条留给我们的第二辩手”。</p>
+
+  <p>时间分配上，你把 20% 给了程序性开场，33% 给了学生压力，21% 给了不平等，12% 给了可行性，9.5% 给了现状，只有 2.4% 给了权衡。把最多时间给最强的一条线，是合理的；但真正决定裁判怎么判的权衡只拿到 2.4%，这会让最后一段少一个“所以判谁”的依据。</p>
+
+  <div class="note">
+    <b>你可以试一下：</b>把程序性话语压到 15% 以内；把回应放在前 90 秒；在结尾明确交接一条线——“We leave the inequality extension to our second speaker.” 这三件事都不需要重新写稿，只需要挪一下顺序。
+  </div>
+
+  <div class="foot"><span>你的这场辩论 · OO1</span><span>04 / 05</span></div>
+</section>
+
+<!-- ================= PAGE 5 ================= -->
+<section class="sheet">
+  <div class="runhead"><span>YOUR DEBATE · OO1</span><span>语言与下一场</span></div>
+
+  <h2>语言：你想得很清楚，但有些话可以更省力</h2>
+
+  <p>你这场说了 1,075 个词，用了 309 个不同的词型，TTR 是 0.287，MTLD 是 49.2。平均句长 27.6 个词，近似从句/句 3.62。这些数字说明你能说长句、能展开、能处理“即使……也……”这样的假设。这是很多学生做不到的。</p>
+
+  <p>但你的口头习惯也很明显：“going to be” 22 次，“for example” 20 次，“very” 13 次，“I think” 6 次，“right?” 7 次。它们不是语法错误，只是让听众多等了一会儿。你还有 3 处明显的自我修正，比如“to look like, to look like”。在口语里这很正常；在 7 分钟的立论里，它们会占掉一点本来可以讲机制的时间。</p>
+
+  <p>语法和用法我标了 7 处，都是小地方：“why the reform is no necessity”说成“not necessary”会更自然；“pose on you”换成“impose on you”；“the people … is”改成“are”；“start over again and preparing”改成“and prepare”。这些都不影响理解，但改掉会让句子更干净。</p>
+
+  <p>贴切度上，最典型的是“their world / our world”。你用了很多次，但没有定义。听的人不知道你说的是对方的模型，还是现实世界。另一个是“really, really bad”——它表达的是态度，不是后果；换成“creates additional stress for students”，就把态度变成了可观察的影响。</p>
+
+  <div class="note">
+    <b>你可以试一下：</b>录一段 3 分钟的回答，把“going to be / for example / very”三类各减半（目标 ≤10 / ≤8 / ≤6 次）；举例前加一句“The mechanism is…”，举例后加一句“which means…”；把上面 7 处标注逐句改写，保持原意。
+  </div>
+
+  <h2 style="margin-top:22px">下一场，只做三件事</h2>
+
+  <ol class="steps">
+    <li><b>给每条线补一句 impact。</b>按“谁 / 多少人 / 多严重 / 多快 / 可不可逆”五个空写。先改可行性线的 #13，再把不平等线的 #24 接到 #29。<span class="muted">怎么算做到：6 条线都能指出一个具名群体 + 一个量级词。</span></li>
+    <li><b>开头 90 秒，点名回应首相的两个 claim。</b>用“They said X; we respond Y”。<span class="muted">怎么算做到：明确引用 ≥2 次，覆盖 4/4 个主 claim。</span></li>
+    <li><b>结尾用“Even if they win X, we win on ___ because ___”给 #28 加两条轴。</b>至少写 magnitude 和 reversibility，并对双方各说一句。<span class="muted">怎么算做到：一次比较里有两条轴，能回答“为什么这个轴更重要”。</span></li>
+  </ol>
+
+  <p class="end">你不需要把这场推翻。你已经有骨架、有最强的一条线、有一个清楚的结尾动作。下一场只是在这三处各补一句话：每条线补一个 impact，开头补两句回应，结尾补两条比较。把这三件事做完，再回来看这张图，它会不一样。</p>
+
+  <div class="note green">
+    <b>最后说明：</b>这份复盘不给你打分，也不判断你赢没赢。它只记录你这七分钟里说过的话，以及还可以往哪里走一步。发音、口音、台风不在本版范围；如果你需要，我们可以另外用音频做一次。
+  </div>
+
+  <div class="foot"><span>你的这场辩论 · OO1</span><span>05 / 05</span></div>
+</section>
+
+</body>
+</html>

@@ -1,5 +1,12 @@
 .venv/
 .claude/
+.clawhub/
 __pycache__/
 *.pyc
 .DS_Store
+
+# 本地工具缓存 / 运行时数据
+1116demo/.ruff_cache/
+1116demo/nohup.out
+1116demo/server/data/events.jsonl
+1116demo/server/data/results/

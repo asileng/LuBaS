@@ -1,0 +1,69 @@
+{
+  "prompt_version": "labels-v2-zh-en",
+  "conclusion_id": 7,
+  "nodes": {
+    "1": {
+      "label": "小评分制加重学生心理压力",
+      "label_en": "Small Grading Worsens Pressure",
+      "crei": "C",
+      "why": "结论：新评分制可能加重压力"
+    },
+    "3": {
+      "label": "自由选科与小评分制相互矛盾",
+      "label_en": "Free Choice Contradicts Small Grading",
+      "crei": "C",
+      "why": "主张两政策完全对立"
+    },
+    "4": {
+      "label": "物理选考过低危及国家战略",
+      "label_en": "Low Physics Uptake Threatens Strategy",
+      "crei": "R",
+      "why": "由选考数据推出需保障基础技术人才"
+    },
+    "7": {
+      "label": "保留高考并内部改革试题",
+      "label_en": "Keep Gaokao Reform Test Internally",
+      "crei": "C",
+      "why": "结论：不换系统而改试题"
+    },
+    "9": {
+      "label": "学生需较长时间发现真正兴趣",
+      "label_en": "Students Need Time to Find Passion",
+      "crei": "R",
+      "why": "解释为何大学要求过于现实"
+    },
+    "12": {
+      "label": "新增系统使弱势学生更落后",
+      "label_en": "Extra System Leaves Disadvantaged Behind",
+      "crei": "I",
+      "why": "落到弱势学生资源不足的后果"
+    },
+    "13": {
+      "label": "内部改革可行且无新系统风险",
+      "label_en": "Internal Reform Feasible Without Risks",
+      "crei": "C",
+      "why": "主张内部改革是可行替代"
+    },
+    "14": {
+      "label": "试题内部改革可解决现有问题",
+      "label_en": "Test Reform Solves Existing Problems",
+      "crei": "R",
+      "why": "机制：改试题而非换系统"
+    },
+    "15": {
+      "label": "保留高考优于新增系统",
+      "label_en": "Keep Gaokao Better Than Adding System",
+      "crei": "C",
+      "why": "比较性结论：保留更优"
+    }
+  },
+  "line_en": {
+    "压力与公平": "Pressure and Fairness",
+    "政策一致性": "Policy Consistency",
+    "国家发展战略": "National Development Strategy",
+    "学生兴趣发展": "Student Interest Development",
+    "内部改革可行性": "Internal Reform Feasibility"
+  },
+  "problems": [],
+  "line_missing": []
+}

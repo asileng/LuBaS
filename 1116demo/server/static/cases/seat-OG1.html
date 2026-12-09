@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OG1 · 首相 · 立论</title>
+<style>
+  :root{--bg:#0e131e;--panel:#131a27;--line:#242e42;--text:#e8eef8;--dim:#8494ae;--edge:#4a5a78;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,"Noto Sans SC","PingFang SC",Arial,sans-serif}
+  header{padding:12px 20px 10px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+  .ttl{flex:1 1 360px}
+  .brand{font-size:10px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+  h1{font-size:17px;margin-top:3px}
+  .sub{color:var(--dim);font-size:11.5px;margin-top:3px;line-height:1.5}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--dim)}
+  .lg i{display:inline-block;width:15px;height:15px;border-radius:3px;color:#08101c;font-style:normal;
+        font-size:10px;text-align:center;line-height:15px;margin-right:4px;font-weight:700}
+  .lg b{color:var(--text)}
+  .toggle{border:1px solid var(--line);background:#161e2d;color:var(--dim);font-size:11.5px;
+          padding:5px 9px;cursor:pointer;font-family:inherit}
+  .toggle:hover{color:var(--text);border-color:#3a4a68}
+  #stage{display:flex;align-items:flex-start}
+  #canvas{flex:1;min-width:0;overflow-x:auto;position:relative}
+  svg{width:100%;height:auto;display:block}
+  #stage.fit{height:calc(100vh - 108px)}
+  #stage.fit #canvas{height:100%;overflow:hidden}
+  #stage.fit svg{height:100%}
+  .edge{fill:none;stroke:var(--edge);stroke-width:1.3;opacity:.55}
+  .edge.stub{opacity:.46;stroke-width:1;stroke-dasharray:3 4}
+  .edge.down{opacity:.26;stroke-width:1;stroke-dasharray:2 6}
+  .junction{fill:#4a5a78;opacity:.6}
+  .edge.attack{stroke:#9d8282;stroke-width:1.4;opacity:.8}
+  .card .bg{fill:#19202f;stroke:#2f3b52;stroke-width:1}
+  .card.dim .bg{fill:#141a26;stroke:#26303f}
+  .card.dim .lbl{fill:#93a2b8}
+  .card{cursor:pointer}
+  .card:hover .bg{stroke:#5b8def}
+  .card.sel .bg{stroke:#6aa9ff;stroke-width:2}
+  .card.sel .lbl{fill:#fff}
+  .chipT{fill:#08101c;font-size:10px;font-weight:700;text-anchor:middle;font-family:inherit}
+  .lbl{fill:#dde6f4;font-size:12px;font-family:inherit}
+  .nid{fill:#4d5d78;font-size:8.5px;text-anchor:end;font-family:inherit}
+  .idx{fill:#47566f;font-size:9.5px;letter-spacing:.08em;font-family:inherit;
+        font-variant-numeric:tabular-nums}
+  .name{fill:#ccd8ea;font-size:13px;font-weight:600;font-family:inherit;letter-spacing:.01em}
+  .sub{fill:#5a6a85;font-size:9.5px;font-family:inherit;letter-spacing:.01em}
+  .gutter{stroke:#1a2333;stroke-width:1}
+  .le{display:none}
+  body.en .le{display:inline}
+  body.en .lz{display:none}
+  .lbl.en{font-size:10.5px}
+  body.en .name{font-size:11.5px;letter-spacing:0}
+  body.en .sub{font-size:9px}
+  body.en .barlbl{font-size:12px}
+  .laneline{stroke:#1e2839;stroke-width:1}
+  .foldbox rect{fill:#121924;fill-opacity:.55;stroke:#26314a;stroke-width:1;stroke-dasharray:4 5}
+  .foldbox text{fill:#5d6d89;font-size:9px;font-family:inherit}
+  .laneline.side{stroke-dasharray:5 6;stroke:#1a2333}
+  .bar .bg{fill:#1a2334;stroke:#35486b;stroke-width:1.2}
+  .bar.roadmap .bg{fill:#161d2a;stroke:#2b3a54;stroke-width:1}
+  .bar.roadmap .barlbl{font-size:12.5px;color:#cfdbef}
+  .barlbl{fill:#fff;font-size:13px;font-weight:700;font-family:inherit}
+  .barhint{fill:#78899f;font-size:10.5px;font-family:inherit}
+  #pop{position:absolute;display:none;z-index:6;max-width:330px;min-width:220px;
+        background:#101722;border:1px solid #33425e;border-radius:4px;padding:11px 13px;
+        font-size:12px;line-height:1.6;color:#d7e2f2;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+  #pop .ph{font-size:10px;letter-spacing:.06em;color:#7d8ea6;margin-bottom:6px;padding-right:14px}
+  #pop .pt{color:#c6d3e6}
+  #pop .px{position:absolute;top:6px;right:8px;cursor:pointer;color:#5f7090;font-size:11px;line-height:1}
+  #pop .px:hover{color:#9fb0c8}
+  #side{width:306px;flex-shrink:0;border-left:1px solid var(--line);background:var(--panel);
+         padding:12px 14px;overflow-y:auto;font-size:12px;position:sticky;top:0;max-height:100vh}
+  #side h2{font-size:10.5px;color:var(--dim);letter-spacing:.08em;margin:11px 0 4px;font-weight:600}
+  #side h2:first-child{margin-top:0}
+  #side .full{line-height:1.6;color:#dbe5f4}
+  #side .kv{color:var(--dim);line-height:1.7}
+  #side .kv b{color:var(--text)}
+  #side .links div{padding:3px 0;color:#b8c6de;cursor:pointer;border-bottom:1px dashed #222c40}
+  #side .links div:hover{color:#6aa9ff}
+  .muted{color:var(--dim)}
+  @media (max-width:820px){
+    header{padding:10px 14px 8px}
+    h1{font-size:15px}
+    #stage{flex-direction:column}
+    #canvas{width:100%}
+    #canvas svg{min-width:900px}
+    #side{width:auto;border-left:0;border-top:1px solid var(--line);position:static;max-height:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="ttl">
+    <div class="brand">AMdebate · 论证图</div>
+    <h1>OG1 · 首相 · 立论</h1>
+    <div class="sub">正方 · 立论。纵向 = 发言顺序，自上而下读到本席结论；横向 = 单条论点内部的推理展开。点卡片浮出原文；右上角可切中文/EN。</div>
+  </div>
+  <div class="legend"><span class="lg"><i style="background:#5b8def">C</i><span class="lz">主张</span><span class="le">claim</span> <b>6</b></span><span class="lg"><i style="background:#2fa98c">R</i><span class="lz">推理</span><span class="le">reasoning</span> <b>11</b></span><span class="lg"><i style="background:#d9a13b">E</i><span class="lz">证据</span><span class="le">evidence</span> <b>1</b></span><span class="lg"><i style="background:#d4636e">I</i><span class="lz">影响</span><span class="le">impact</span> <b>0</b></span></div>
+  <button class="toggle" id="fit">全图</button>
+  <button class="toggle" id="tg">显示：CREI</button>
+  <button class="toggle" id="lang">中文</button>
+</header>
+<div id="stage">
+  <div id="canvas">
+    <div id="pop"></div>
+    <svg id="svg" viewBox="0 0 924 994" preserveAspectRatio="xMidYMin meet">
+      <defs>
+        <marker id="arw" markerWidth="7" markerHeight="7" refX="6.2" refY="2.5" orient="auto">
+          <path d="M0,0 L0,5 L6.5,2.5 z" fill="#6b7c9b"/>
+        </marker>
+        <marker id="arw-a" markerWidth="7" markerHeight="7" refX="6.2" refY="2.5" orient="auto">
+          <path d="M0,0 L0,5 L6.5,2.5 z" fill="#9d8282"/>
+        </marker>
+      </defs>
+      <g id="lanes"><g class="lanehdr"><text class="idx" x="22" y="38">01</text><g class="lz"><text class="name" x="56" y="38">选拔备考还是选拔应试</text><text class="sub" x="56" y="54">#1 · 1 个组件</text></g><g class="le"><text class="name" x="56" y="38">选拔备考还是选拔应试</text><text class="sub" x="56" y="54">#1 · 1 component</text></g></g><line class="laneline" x1="22" y1="12" x2="906" y2="12"/><line class="gutter" x1="178" y1="18" x2="178" y2="72"/><g class="lanehdr"><text class="idx" x="22" y="110">02</text><g class="lz"><text class="name" x="56" y="110">信息不完整</text><text class="sub" x="56" y="126">#3 考试无法反映大学所… · 6</text></g><g class="le"><text class="name" x="56" y="110">Incomplete Information</text><text class="sub" x="56" y="126">#3 Exams Miss Required… · 6</text></g></g><line class="laneline" x1="22" y1="84" x2="906" y2="84"/><line class="gutter" x1="178" y1="90" x2="178" y2="376"/><g class="lanehdr"><text class="idx" x="22" y="414">03</text><g class="lz"><text class="name" x="56" y="414">心理健康压力</text><text class="sub" x="56" y="430">#13 · 1 个组件</text></g><g class="le"><text class="name" x="56" y="414">Mental Health Pressure</text><text class="sub" x="56" y="430">#13 · 1 component</text></g></g><line class="laneline" x1="22" y1="388" x2="906" y2="388"/><line class="gutter" x1="178" y1="394" x2="178" y2="448"/><g class="lanehdr"><text class="idx" x="22" y="486">04</text><g class="lz"><text class="name" x="56" y="486">资源不平等</text><text class="sub" x="56" y="502">#14 · 1 个组件</text></g><g class="le"><text class="name" x="56" y="486">Resource Inequality</text><text class="sub" x="56" y="502">#14 · 1 component</text></g></g><line class="laneline" x1="22" y1="460" x2="906" y2="460"/><line class="gutter" x1="178" y1="466" x2="178" y2="520"/><g class="lanehdr"><text class="idx" x="22" y="558">05</text><g class="lz"><text class="name" x="56" y="558">改革方案对比</text><text class="sub" x="56" y="574">#27 现行信息不全对比方… · 6</text></g><g class="le"><text class="name" x="56" y="558">Reform Comparison</text><text class="sub" x="56" y="574">#27 Current vs Proposed… · 6</text></g></g><line class="laneline" x1="22" y1="532" x2="906" y2="532"/><line class="gutter" x1="178" y1="538" x2="178" y2="766"/><g class="lanehdr"><text class="idx" x="22" y="804">06</text><g class="lz"><text class="name" x="56" y="804">隐含前提</text><text class="sub" x="56" y="820">#28 四缺陷并存则无法完… · 2</text></g><g class="le"><text class="name" x="56" y="804">Implicit premises</text><text class="sub" x="56" y="820">#28 Four Failures Block… · 2</text></g></g><line class="laneline" x1="22" y1="778" x2="906" y2="778"/><line class="gutter" x1="178" y1="784" x2="178" y2="896"/></g>
+      <g id="folds"></g>
+      <g id="edges"><path class="edge" d="M362.0,117.0 C389.0,117.0 389.0,117.0 409.0,117.0" marker-end="url(#arw)"/><path class="edge" d="M362.0,175.0 C389.0,175.0 389.0,117.0 409.0,117.0" marker-end="url(#arw)"/><path class="edge" d="M362.0,233.0 C389.0,233.0 389.0,117.0 409.0,117.0" marker-end="url(#arw)"/><path class="edge" d="M362.0,291.0 C389.0,291.0 389.0,117.0 409.0,117.0" marker-end="url(#arw)"/><path class="edge" d="M584.0,565.0 C611.0,565.0 611.0,565.0 631.0,565.0" marker-end="url(#arw)"/><path class="edge" d="M362.0,565.0 C500.0,565.0 500.0,565.0 631.0,565.0" marker-end="url(#arw)"/><path class="edge" d="M362.0,623.0 C500.0,623.0 500.0,565.0 631.0,565.0" marker-end="url(#arw)"/><path class="edge" d="M362.0,681.0 C389.0,681.0 389.0,565.0 409.0,565.0" marker-end="url(#arw)"/><path class="edge" d="M362.0,349.0 C389.0,349.0 389.0,117.0 409.0,117.0" marker-end="url(#arw)"/><path class="edge" d="M362.0,739.0 C389.0,739.0 389.0,565.0 409.0,565.0" marker-end="url(#arw)"/><path class="edge stub" d="M584.0,117.0 H862"/><circle class="junction" cx="862" cy="117.0" r="2.4"/><path class="edge stub" d="M362.0,421.0 H862"/><circle class="junction" cx="862" cy="421.0" r="2.4"/><path class="edge stub" d="M362.0,493.0 H862"/><circle class="junction" cx="862" cy="493.0" r="2.4"/><path class="edge stub" d="M806.0,565.0 H862"/><circle class="junction" cx="862" cy="565.0" r="2.4"/><path class="edge stub" d="M362.0,45.0 H862"/><circle class="junction" cx="862" cy="45.0" r="2.4"/><path class="edge stub" d="M362.0,811.0 H862"/><circle class="junction" cx="862" cy="811.0" r="2.4"/><path class="edge stub" d="M362.0,869.0 H862"/><circle class="junction" cx="862" cy="869.0" r="2.4"/><path class="edge stub" d="M862,45.0 V917" marker-end="url(#arw)"/></g>
+      <g id="cards"><g class="card" data-id="1" data-crei="C" data-role="other" transform="translate(194.0,22.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#5b8def"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#5b8def"/><text class="chipT" x="19" y="27">C</text><g class="lz"><text class="lbl" x="34" y="29">选拔备考还是选拔应试</text></g><g class="le"><text class="lbl en" x="34" y="21">Preparedness or Exam</text><text class="lbl en" x="34" y="36">Skill</text></g><text class="nid" x="161" y="41">#1</text></g><g class="card" data-id="3" data-crei="R" data-role="claim" transform="translate(416.0,94.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#2fa98c"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#2fa98c"/><text class="chipT" x="19" y="27">R</text><g class="lz"><text class="lbl" x="34" y="21">考试无法反映</text><text class="lbl" x="34" y="37">大学所需能力</text></g><g class="le"><text class="lbl en" x="34" y="21">Exams Miss Required</text><text class="lbl en" x="34" y="36">Abilities</text></g><text class="nid" x="161" y="41">#3</text></g><g class="card" data-id="4" data-crei="R" data-role="mechanism" transform="translate(194.0,94.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#2fa98c"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#2fa98c"/><text class="chipT" x="19" y="27">R</text><g class="lz"><text class="lbl" x="34" y="21">大学需应用能力</text><text class="lbl" x="34" y="37">高考只考笔试</text></g><g class="le"><text class="lbl en" x="34" y="21">Gaokao Only Tests</text><text class="lbl en" x="34" y="36">Writing</text></g><text class="nid" x="161" y="41">#4</text></g><g class="card" data-id="6" data-crei="E" data-role="impact" transform="translate(194.0,152.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#d9a13b"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#d9a13b"/><text class="chipT" x="19" y="27">E</text><g class="lz"><text class="lbl" x="34" y="21">英语专业高分低</text><text class="lbl" x="34" y="37">听说拖累课堂</text></g><g class="le"><text class="lbl en" x="34" y="21">English Majors Weak</text><text class="lbl en" x="34" y="36">Listening</text></g><text class="nid" x="161" y="41">#6</text></g><g class="card" data-id="10" data-crei="R" data-role="mechanism" transform="translate(194.0,210.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#2fa98c"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#2fa98c"/><text class="chipT" x="19" y="27">R</text><g class="lz"><text class="lbl" x="34" y="21">其他专业同样</text><text class="lbl" x="34" y="37">存在能力错配</text></g><g class="le"><text class="lbl en" x="34" y="21">Mismatch Extends</text><text class="lbl en" x="34" y="36">Other Fields</text></g><text class="nid" x="161" y="41">#10</text></g><g class="card" data-id="11" data-crei="R" data-role="mechanism" transform="translate(194.0,268.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#2fa98c"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#2fa98c"/><text class="chipT" x="19" y="27">R</text><g class="lz"><text class="lbl" x="34" y="21">AI时代需独立</text><text class="lbl" x="34" y="37">思考和实际应用</text></g><g class="le"><text class="lbl en" x="34" y="21">AI Era Needs</text><text class="lbl en" x="34" y="36">Independent Thinking</text></g><text class="nid" x="161" y="41">#11</text></g><g class="card" data-id="13" data-crei="C" data-role="claim" transform="translate(194.0,398.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#5b8def"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#5b8def"/><text class="chipT" x="19" y="27">C</text><g class="lz"><text class="lbl" x="34" y="21">分数导向教育</text><text class="lbl" x="34" y="37">损害心理健康</text></g><g class="le"><text class="lbl en" x="34" y="21">Score Pressure Harms</text><text class="lbl en" x="34" y="36">Wellness</text></g><text class="nid" x="161" y="41">#13</text></g><g class="card" data-id="14" data-crei="R" data-role="claim" transform="translate(194.0,470.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#2fa98c"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#2fa98c"/><text class="chipT" x="19" y="27">R</text><g class="lz"><text class="lbl" x="34" y="21">信息教学资源不</text><text class="lbl" x="34" y="37">均致选拔不公</text></g><g class="le"><text class="lbl en" x="34" y="21">Unequal Resources</text><text class="lbl en" x="34" y="36">Undermine Fairness</text></g><text class="nid" x="161" y="41">#14</text></g><g class="card" data-id="15" data-crei="C" data-role="mechanism" transform="translate(194.0,326.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#5b8def"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#5b8def"/><text class="chipT" x="19" y="27">C</text><g class="lz"><text class="lbl" x="34" y="29">最重要问题是信息不足</text></g><g class="le"><text class="lbl en" x="34" y="21">Information Gap Is</text><text class="lbl en" x="34" y="36">Key Problem</text></g><text class="nid" x="161" y="41">#15</text></g><g class="card" data-id="16" data-crei="C" data-role="mechanism" transform="translate(416.0,542.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#5b8def"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#5b8def"/><text class="chipT" x="19" y="27">C</text><g class="lz"><text class="lbl" x="34" y="21">高考为主加专</text><text class="lbl" x="34" y="37">业相关短评估</text></g><g class="le"><text class="lbl en" x="34" y="21">Gaokao Plus Targeted</text><text class="lbl en" x="34" y="36">Assessment</text></g><text class="nid" x="161" y="41">#16</text></g><g class="card" data-id="18" data-crei="R" data-role="impact" transform="translate(194.0,542.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#2fa98c"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#2fa98c"/><text class="chipT" x="19" y="27">R</text><g class="lz"><text class="lbl" x="34" y="21">加评估助大学</text><text class="lbl" x="34" y="37">匹配学生备考</text></g><g class="le"><text class="lbl en" x="34" y="21">Better Info Better</text><text class="lbl en" x="34" y="36">Matching</text></g><text class="nid" x="161" y="41">#18</text></g><g class="card" data-id="20" data-crei="R" data-role="impact" transform="translate(194.0,600.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#2fa98c"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#2fa98c"/><text class="chipT" x="19" y="27">R</text><g class="lz"><text class="lbl" x="34" y="21">大学看实践技能</text><text class="lbl" x="34" y="37">学生就练实践</text></g><g class="le"><text class="lbl en" x="34" y="21">Signals Drive Student</text><text class="lbl en" x="34" y="36">Skills</text></g><text class="nid" x="161" y="41">#20</text></g><g class="card" data-id="21" data-crei="R" data-role="mechanism" transform="translate(194.0,658.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#2fa98c"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#2fa98c"/><text class="chipT" x="19" y="27">R</text><g class="lz"><text class="lbl" x="34" y="29">加评估不建新系统成本低</text></g><g class="le"><text class="lbl en" x="34" y="21">Adds Layer Not New</text><text class="lbl en" x="34" y="36">System</text></g><text class="nid" x="161" y="41">#21</text></g><g class="card" data-id="23" data-crei="R" data-role="mechanism" transform="translate(194.0,716.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#2fa98c"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#2fa98c"/><text class="chipT" x="19" y="27">R</text><g class="lz"><text class="lbl" x="34" y="21">多维度评估降低</text><text class="lbl" x="34" y="37">一考定终身压力</text></g><g class="le"><text class="lbl en" x="34" y="21">Multi-Aspect</text><text class="lbl en" x="34" y="36">Assessment Reduces Pressure</text></g><text class="nid" x="161" y="41">#23</text></g><g class="card" data-id="27" data-crei="C" data-role="claim" transform="translate(638.0,542.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#5b8def"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#5b8def"/><text class="chipT" x="19" y="27">C</text><g class="lz"><text class="lbl" x="34" y="21">现行信息不全对</text><text class="lbl" x="34" y="37">比方案信息更好</text></g><g class="le"><text class="lbl en" x="34" y="21">Current vs Proposed</text><text class="lbl en" x="34" y="36">Comparison</text></g><text class="nid" x="161" y="41">#27</text></g><g class="card" data-id="28" data-crei="R" data-role="premise" transform="translate(194.0,788.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#2fa98c"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#2fa98c"/><text class="chipT" x="19" y="27">R</text><g class="lz"><text class="lbl" x="34" y="21">四缺陷并存则</text><text class="lbl" x="34" y="37">无法完全达标</text></g><g class="le"><text class="lbl en" x="34" y="21">Four Failures Block</text><text class="lbl en" x="34" y="36">Full Goal</text></g><text class="nid" x="161" y="41">#28</text></g><g class="card" data-id="29" data-crei="R" data-role="premise" transform="translate(194.0,846.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#2fa98c"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#2fa98c"/><text class="chipT" x="19" y="27">R</text><g class="lz"><text class="lbl" x="34" y="21">达标需反映能力</text><text class="lbl" x="34" y="37">信息充分公平</text></g><g class="le"><text class="lbl en" x="34" y="21">Goal Requires Four</text><text class="lbl en" x="34" y="36">Conditions</text></g><text class="nid" x="161" y="41">#29</text></g></g>
+      <g class="card bar concl" data-id="2" data-lx="22" data-crei="C" data-role="claim"><rect class="bg" x="22" y="918" width="880" height="54"/><rect class="acc" x="22" y="918" width="4" height="54" fill="#5b8def"/><rect class="chip" x="38" y="936.0" width="18" height="18" rx="3" fill="#5b8def"/><text class="chipT" x="47" y="949.0">C*</text><g class="lz"><text class="barlbl" x="68" y="950.0">现行制度无法完全选拔备考者</text><text class="barhint" x="890" y="949.0" text-anchor="end">主结论 · #2</text></g><g class="le"><text class="barlbl" x="68" y="950.0">System Fails Preparedness Goal</text><text class="barhint" x="890" y="949.0" text-anchor="end">main conclusion · #2</text></g></g>
+    </svg>
+  </div>
+  <aside id="side">
+    <h2>节点</h2>
+    <div id="detail" class="muted">点一个卡片</div>
+  </aside>
+</div>
+<script>
+const DATA = {"nodes": [{"id": 1, "label": "选拔备考还是选拔应试", "label_en": "Preparedness or Exam Skill", "crei": "C", "role": "other", "line": "", "text": "Is the current university admission system actually selecting students who are better prepared for university, or is it merely selecting students who are good at taking exams?", "in": [], "out": [2], "is_conclusion": false}, {"id": 2, "label": "现行制度无法完全选拔备考者", "label_en": "System Fails Preparedness Goal", "crei": "C", "role": "claim", "line": "", "text": "The current university admission system cannot fully achieve the goal of selecting students who are better prepared for university.", "in": [3, 13, 14, 27, 1, 28, 29], "out": [], "is_conclusion": true}, {"id": 3, "label": "考试无法反映大学所需能力", "label_en": "Exams Miss Required Abilities", "crei": "R", "role": "claim", "line": "信息不完整", "text": "The current university admission system cannot reflect the abilities that universities require, so the current university admission system cannot tell universities whether students are prepared for university.", "in": [4, 6, 10, 11, 15], "out": [2], "is_conclusion": false}, {"id": 4, "label": "大学需应用能力高考只考笔试", "label_en": "Gaokao Only Tests Writing", "crei": "R", "role": "mechanism", "line": "信息不完整", "text": "Universities need students to apply knowledge to real-life situations and to solve problems, but the Gaokao only measures abilities through written exams and sometimes cannot show the abilities that students need at university.", "in": [], "out": [3], "is_conclusion": false}, {"id": 6, "label": "英语专业高分低听说拖累课堂", "label_en": "English Majors Weak Listening", "crei": "E", "role": "impact", "line": "信息不完整", "text": "Some English majors have high written exam scores but weak listening and speaking skills; these students struggle to understand and express ideas when teachers speak English, remain silent in class, cannot fully participate in discussions, and miss opportunities to practice and improve their skills, and teachers spend time helping these students catch up instead of advancing the course, so such students may graduate without fully developing the skills that their degrees are supposed to provide.", "in": [], "out": [3], "is_conclusion": false}, {"id": 10, "label": "其他专业同样存在能力错配", "label_en": "Mismatch Extends Other Fields", "crei": "R", "role": "mechanism", "line": "信息不完整", "text": "The same mismatch between exam scores and required abilities can happen in other fields of study too.", "in": [], "out": [3], "is_conclusion": false}, {"id": 11, "label": "AI时代需独立思考和实际应用", "label_en": "AI Era Needs Independent Thinking", "crei": "R", "role": "mechanism", "line": "信息不完整", "text": "In the AI era, AI can already provide standard answers, so what matters is that students can think independently and apply their knowledge to real problems.", "in": [], "out": [3], "is_conclusion": false}, {"id": 13, "label": "分数导向教育损害心理健康", "label_en": "Score Pressure Harms Wellness", "crei": "C", "role": "claim", "line": "心理健康压力", "text": "The score-oriented education system puts too much pressure on students and can harm students' mental wellness.", "in": [], "out": [2], "is_conclusion": false}, {"id": 14, "label": "信息教学资源不均致选拔不公", "label_en": "Unequal Resources Undermine Fairness", "crei": "R", "role": "claim", "line": "资源不平等", "text": "Students have unequal access to information and teaching resources, so the current university admission system cannot serve its purpose of selecting students fairly, identifying students' potential, and preparing students for the future.", "in": [], "out": [2], "is_conclusion": false}, {"id": 15, "label": "最重要问题是信息不足", "label_en": "Information Gap Is Key Problem", "crei": "C", "role": "mechanism", "line": "信息不完整", "text": "Among the three problems with the current university admission system, the most important problem is that the Gaokao cannot provide universities with enough information about whether students are prepared for their university courses.", "in": [], "out": [3], "is_conclusion": false}, {"id": 16, "label": "高考为主加专业相关短评估", "label_en": "Gaokao Plus Targeted Assessment", "crei": "C", "role": "mechanism", "line": "改革方案对比", "text": "We will broaden the university admission assessments by keeping the Gaokao as the main admission standard but adding a short, standardized assessment of abilities directly relevant to a student's chosen program; for example, English majors would complete a short listening and speaking task, and journalism applicants would check whether a piece of information is reliable.", "in": [21, 23], "out": [27], "is_conclusion": false}, {"id": 18, "label": "加评估助大学匹配学生备考", "label_en": "Better Info Better Matching", "crei": "R", "role": "impact", "line": "改革方案对比", "text": "By adding relevant ability assessments, universities can get more information and therefore make better admission decisions and better student-program matching, and students can be better prepared for their university courses.", "in": [], "out": [27], "is_conclusion": false}, {"id": 20, "label": "大学看实践技能学生就练实践", "label_en": "Signals Drive Student Skills", "crei": "R", "role": "impact", "line": "改革方案对比", "text": "If students know that universities will look for practical skills, students will have a reason to develop practical skills in high school instead of focusing only on the written Gaokao score.", "in": [], "out": [27], "is_conclusion": false}, {"id": 21, "label": "加评估不建新系统成本低", "label_en": "Adds Layer Not New System", "crei": "R", "role": "mechanism", "line": "改革方案对比", "text": "The opposition might argue that the proposed assessment is too expensive, but the proposed assessment does not build a new system; the proposed assessment only adds one targeted layer to an existing system.", "in": [], "out": [16], "is_conclusion": false}, {"id": 23, "label": "多维度评估降低一考定终身压力", "label_en": "Multi-Aspect Assessment Reduces Pressure", "crei": "R", "role": "mechanism", "line": "改革方案对比", "text": "The opposition might argue that the proposed assessment will put more pressure on students, but looking at more than one aspect of ability will reduce the pressure of having a student's entire future judged by a simple score, so the proposed assessment is more balanced.", "in": [], "out": [16], "is_conclusion": false}, {"id": 27, "label": "现行信息不全对比方案信息更好", "label_en": "Current vs Proposed Comparison", "crei": "C", "role": "claim", "line": "改革方案对比", "text": "The current university admission system gives universities incomplete information and encourages students to focus heavily on a single score, whereas our proposed model gives universities better information and gives students a reason to develop abilities that actually matter at university.", "in": [16, 18, 20], "out": [2], "is_conclusion": false}, {"id": 28, "label": "四缺陷并存则无法完全达标", "label_en": "Four Failures Block Full Goal", "crei": "R", "role": "premise", "line": "", "text": "If an admission system cannot reflect the abilities universities require, cannot tell universities whether students are prepared, harms students' mental wellness, and cannot select fairly or identify potential, then it cannot fully achieve the goal of selecting students who are better prepared for university.", "in": [], "out": [2], "is_conclusion": false}, {"id": 29, "label": "达标需反映能力信息充分公平", "label_en": "Goal Requires Four Conditions", "crei": "R", "role": "premise", "line": "", "text": "Selecting students who are better prepared for university requires an admission system that reflects the abilities universities require, provides universities with sufficient information about students' preparedness, does not harm students' mental wellness, and selects students fairly while identifying their potential.", "in": [], "out": [2], "is_conclusion": false}], "creiName": {"C": "主张", "R": "推理", "E": "证据", "I": "影响"}, "roleName": {"claim": "主张", "major_claim": "主张", "mechanism": "机制", "impact": "影响", "premise": "前提", "other": "其他", "conclusion": "结论"}, "roleAbbr": {"claim": "CLM", "major_claim": "CLM", "mechanism": "MECH", "impact": "IMP", "premise": "PREM", "other": "OTHR", "conclusion": "CONC"}};
+const byId = Object.fromEntries(DATA.nodes.map(n => [n.id, n]));
+const detail = document.getElementById("detail");
+const CREI = DATA.creiName, ROLE = DATA.roleName, ABBR = DATA.roleAbbr;
+const COLORS = {"C": "#5b8def", "R": "#2fa98c", "E": "#d9a13b", "I": "#d4636e"};
+
+document.getElementById("lang").addEventListener("click", () => {
+  document.body.classList.toggle("en");
+  const on = document.body.classList.contains("en");
+  document.getElementById("lang").textContent = on ? "EN" : "中文";
+  if (mode === "role") document.getElementById("tg").click(), document.getElementById("tg").click();
+  if (selId !== null) select(selId);
+});
+
+document.getElementById("fit").addEventListener("click", () => {
+  const stage = document.getElementById("stage");
+  stage.classList.toggle("fit");
+  document.getElementById("fit").textContent = stage.classList.contains("fit") ? "原大" : "全图";
+});
+
+let mode = "crei";
+document.getElementById("tg").addEventListener("click", () => {
+  mode = mode === "crei" ? "role" : "crei";
+  document.getElementById("tg").textContent = "显示：" + (mode === "crei" ? "CREI" : "原标签");
+  document.querySelectorAll(".card").forEach(g => {
+    const n = byId[+g.dataset.id];
+    if (!n) return;
+    const chip = g.querySelector(".chipT"), box = g.querySelector(".chip"), acc = g.querySelector(".acc");
+    const bar = g.classList.contains("bar");
+    const lx = bar ? +g.dataset.lx : 0;
+    if (mode === "crei") {
+      chip.textContent = n.is_conclusion ? "C*" : n.crei;
+      chip.removeAttribute("style");
+      box.setAttribute("fill", COLORS[n.crei]);
+      box.setAttribute("x", bar ? lx + 16 : 11);
+      box.setAttribute("width", bar ? 18 : 16);
+      box.setAttribute("rx", 3);
+      chip.setAttribute("x", bar ? lx + 25 : 19);
+      acc.setAttribute("fill", COLORS[n.crei]);
+    } else {
+      const zh = n.is_conclusion ? "结论" : (ROLE[n.role] || n.role);
+      const en = n.is_conclusion ? "CONC" : (ABBR[n.role] || "OTHR");
+      chip.textContent = langEn() ? en : zh;
+      chip.style.fontSize = langEn() ? "6.4px" : "9px";
+      chip.style.letterSpacing = langEn() ? ".04em" : "0";
+      box.setAttribute("fill", "#2b3750");
+      box.setAttribute("x", bar ? lx + 13 : 8);
+      box.setAttribute("width", bar ? 26 : 22);
+      box.setAttribute("rx", 3);
+      chip.setAttribute("x", bar ? lx + 26 : 19);
+      acc.setAttribute("fill", "#46587a");
+    }
+  });
+});
+
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function chip(n) { return `<span class="muted">#${n.id}</span> ${esc(langEn() ? n.label_en : n.label)}`; }
+
+function langEn() { return document.body.classList.contains("en"); }
+let selId = null;
+const pop = document.getElementById("pop");
+const canvas = document.getElementById("canvas");
+function hidePop() { pop.style.display = "none"; }
+function showPop(el, n) {
+  pop.innerHTML = `<div class="px" id="popx">✕</div>
+    <div class="ph">#${n.id} · ${n.crei} · ${esc(ROLE[n.role] || n.role)}</div>
+    <div class="pt">${esc(n.text)}</div>`;
+  pop.style.display = "block";
+  const cr = el.getBoundingClientRect(), br = canvas.getBoundingClientRect();
+  const w = pop.offsetWidth, h = pop.offsetHeight;
+  let left = cr.right - br.left + canvas.scrollLeft + 14;
+  if (left + w > br.width + canvas.scrollLeft - 6) {
+    left = cr.left - br.left + canvas.scrollLeft - w - 14;
+  }
+  let top = cr.top - br.top + canvas.scrollTop + cr.height / 2 - h / 2;
+  top = Math.max(6, Math.min(top, br.height + canvas.scrollTop - h - 6));
+  pop.style.left = Math.max(4, left) + "px";
+  pop.style.top = top + "px";
+  pop.querySelector("#popx").addEventListener("click", hidePop);
+}
+
+function select(id) {
+  selId = id;
+  document.querySelectorAll(".card").forEach(g => g.classList.toggle("sel", +g.dataset.id === id));
+  const n = byId[id];
+  if (!n) return;
+  showPop(document.querySelector(`.card[data-id="${id}"]`), n);
+  const ins = n.in.map(i => byId[i]).filter(Boolean);
+  const outs = n.out.map(i => byId[i]).filter(Boolean);
+  const seen = new Set(), stack = [...n.in];
+  while (stack.length) {
+    const x = stack.pop();
+    if (seen.has(x)) continue;
+    seen.add(x);
+    for (const y of (byId[x]?.in || [])) if (!seen.has(y)) stack.push(y);
+  }
+  const c = {C:0,R:0,E:0,I:0};
+  for (const x of seen) c[byId[x].crei]++;
+  detail.innerHTML = `
+    <div class="kv"><b>${n.crei} · ${CREI[n.crei]}</b> · #${n.id}${n.is_conclusion ? " · 主结论" : ""}</div>
+    <div class="kv">原标签：<b>${ROLE[n.role] || n.role}</b>${n.line ? " · 论点线：" + esc(n.line) : ""}</div>
+    ${seen.size ? `<div class="kv">上游 ${seen.size} 个：C ${c.C} · R ${c.R} · E ${c.E} · I ${c.I}</div>` : ""}
+    <h2>概括</h2><div class="full">${esc(langEn() ? n.label_en : n.label)}</div>
+    <h2>原文</h2><div class="full">${esc(n.text)}</div>
+    <h2>支持它的（${ins.length}）</h2>
+    <div class="links">${ins.map(x => `<div data-go="${x.id}">${chip(x)}</div>`).join("") || '<span class="muted">无</span>'}</div>
+    <h2>它支持的（${outs.length}）</h2>
+    <div class="links">${outs.map(x => `<div data-go="${x.id}">${chip(x)}</div>`).join("") || '<span class="muted">无</span>'}</div>
+  `;
+  detail.querySelectorAll("[data-go]").forEach(el => el.addEventListener("click", () => select(+el.dataset.go)));
+}
+document.querySelectorAll(".card").forEach(g => {
+  g.addEventListener("click", e => { e.stopPropagation(); select(+g.dataset.id); });
+});
+canvas.addEventListener("click", e => {
+  if (e.target.closest(".card") || e.target.closest("#pop")) return;
+  hidePop();
+});
+</script>
+</body>
+</html>

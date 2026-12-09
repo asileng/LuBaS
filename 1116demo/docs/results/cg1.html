@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CG1 · am12</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,"Noto Sans SC",sans-serif;background:#1a1a2e;color:#eee;height:100vh;overflow:hidden}
+#top{display:flex;align-items:center;background:#16213e;border-bottom:2px solid #333;padding:0 16px;height:46px;gap:8px;flex-shrink:0}
+#top h1{color:#e94560;font-size:15px;white-space:nowrap;margin-right:8px}
+.tab,.btn{padding:6px 12px;cursor:pointer;font-size:12px;color:#aaa;border:1px solid transparent;background:none;border-radius:4px}
+.tab:hover,.btn:hover{color:#eee;background:#0f3460}
+.tab.active,.btn.active{color:#fff;background:#0f3460;border-color:#e94560}
+#wrap{display:flex;height:calc(100vh - 46px)}
+#stage{flex:1;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 20%,#1f2947,#14182b 70%)}
+#svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#svg.dragging{cursor:grabbing}
+#side{width:320px;background:#16213e;border-left:1px solid #333;padding:12px;overflow-y:auto;flex-shrink:0;font-size:12px}
+#side h2{color:#e94560;font-size:12px;letter-spacing:.08em;margin:14px 0 6px}
+#side h2:first-child{margin-top:0}
+.cardrow{display:flex;flex-wrap:wrap;gap:6px}
+.card{background:#0f3460;border-radius:6px;padding:6px 9px;min-width:72px}
+.card b{display:block;font-size:15px;color:#fff}
+.card span{font-size:10px;color:#8fa3c8}
+.legend{display:flex;align-items:center;margin:4px 0;color:#b9c7e2;font-size:11px}
+.legend .sw{width:20px;height:10px;margin-right:7px;border-radius:2px;flex-shrink:0}
+.legend .ln{width:24px;height:3px;margin-right:7px;flex-shrink:0}
+#detail{background:#0f1b36;border:1px solid #26395f;border-radius:6px;padding:9px;line-height:1.5;min-height:70px}
+#detail .k{color:#8fa3c8}
+.chip{display:inline-block;padding:1px 6px;border-radius:9px;font-size:10px;margin:0 3px 3px 0;background:#0f3460;color:#cfd9ee}
+#merges div.m{border-bottom:1px solid #22304d;padding:5px 0;color:#b9c7e2}
+#merges .src{font-size:10px;color:#6d7fa3}
+.tooltip{position:fixed;background:#0f3460;border:1px solid #e94560;padding:9px 11px;border-radius:6px;font-size:12px;max-width:400px;display:none;pointer-events:none;z-index:200;line-height:1.5;color:#eee;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.muted{color:#6d7fa3}
+.warn{color:#fbbf24}
+.bad{color:#f87171}
+.good{color:#34d399}
+.node-label{fill:#cfd9ee;font-size:10px;pointer-events:none;text-anchor:middle}
+.node-sub{fill:#ff6b6b;font-size:9px;font-weight:bold;pointer-events:none;text-anchor:middle}
+
+</style></head><body>
+<div id="top">
+  <h1>am12 · Argument Graph</h1>
+  <span id="tabs"></span>
+  <a class="btn" href="index.html">总览</a>
+  <a class="btn" href="quadrants.html">四象限</a>
+  <span style="flex:1"></span>
+  <button class="btn active" data-filter="all" onclick="setFilter('all')">全部</button>
+  <button class="btn" data-filter="support" onclick="setFilter('support')">只看支持</button>
+  <button class="btn" data-filter="attack" onclick="setFilter('attack')">只看攻击</button>
+  <button class="btn" id="toggle-implicit" onclick="toggleImplicit()">隐藏隐性</button>
+  <button class="btn" id="toggle-labels" onclick="toggleLabels()">隐藏文字</button>
+</div>
+<div id="wrap">
+  <div id="stage">
+    <svg id="svg"><g id="viewport"></g></svg>
+    <div class="tooltip" id="tip"></div>
+  </div>
+  <div id="side">
+    <h2>概览</h2>
+    <div class="cardrow" id="cards"></div>
+    <div id="degraded" style="margin-top:6px"></div>
+    <h2>图例</h2>
+    <div id="legend"></div>
+    <h2>选中的节点</h2>
+    <div id="detail"><span class="muted">点图上的节点</span></div>
+    <h2>论点链</h2>
+    <div id="chains"></div>
+    <h2>结构缺口</h2>
+    <div id="gaps"></div>
+    <h2>合并组</h2>
+    <div id="merges"></div>
+    <h2>全部组件</h2>
+    <div id="components"></div>
+  </div>
+</div>
+<script>
+const DATA = [{"speaker": "CG1", "side": "gov", "speech_type": "extension", "motion": "This house regrets the emphasis on sacrificing when determining the moral value of actions.", "degraded": true, "nodes": [{"id": 1, "text": "The worst crimes in the history of humanity are committed out of arrogance rather than out of evil.", "type": "conclusion", "explicit": true, "role": "position", "claim_line": "", "stakeholder": "", "gap_note": ""}, {"id": 2, "text": "Arrogance-driven harm occurs when a parent forces a child to toil and attend extracurricular courses without rest, and arrogance-driven harm also occurs when an abusive coach tells a student to be grateful for what the coach has sacrificed for that student.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "傲慢之恶", "stakeholder": "", "gap_note": ""}, {"id": 4, "text": "Morality and law are separate spheres: when coercive power exists, there is no need for morality.", "type": "premise", "explicit": true, "role": "claim", "claim_line": "道德与法律分离", "stakeholder": "", "gap_note": ""}, {"id": 6, "text": "The separation of morality and law is shown symmetrically in three ways: conscription occurs because the state has coercive power and violence to suppress disobedience; oppression of minorities through legal structures occurs because wealthy individuals with automatic media control have no economic incentive to allocate resources to those minorities; and the state has the capacity for indoctrination through how history is constructed in textbooks, so state control operates not only through morality.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "道德与法律分离", "stakeholder": "", "gap_note": ""}, {"id": 9, "text": "The opening government's national identity formation argument is quite nonsensical. The opposing side has contradictory characterizations: the opening opposition says in the opening opposition's first speech that it is natural to want to sacrifice but says in the opening opposition's second speech that it is natural to be selfish and not sacrifice; the opening government says in the prime minister's speech that the minority is forced to sacrifice but says in the deputy prime minister's speech that the elite is told to sacrifice and is glorified. The opposing side must pick one characterization.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "特权者被灌输牺牲叙事", "stakeholder": "", "gap_note": ""}, {"id": 10, "text": "Morality shapes people's decisions in daily life, social interactions, and personal choices because these spheres are not subjugated to state coercion; family members and friends are the most proximate people—individuals live and converse with family members and friends daily—so the opinions and perceptions of family members and friends are what individuals care about and what define the morality each individual holds for themselves.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "道德与法律分离", "stakeholder": "", "gap_note": ""}, {"id": 12, "text": "Sacrifice happens on the margins rather than only in life-versus-death cases, so war is not the most important impact in the realm of sacrifice, especially since it is unclear whether more war has good or bad consequences overall.", "type": "premise", "explicit": true, "role": "claim", "claim_line": "牺牲的边际性", "stakeholder": "", "gap_note": ""}, {"id": 14, "text": "Marginal sacrifice includes mothers sacrificing themselves to care for their children and take their children to the best extracurricular classes; marginal sacrifice also includes people choosing to be teachers and being told that those teachers are nobly sacrificing themselves; and marginal sacrifice also includes people donating to a particular organization or working for a charity being shielded from accountability because those people are told that they are noble and moral.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "牺牲的边际性", "stakeholder": "", "gap_note": ""}, {"id": 17, "text": "It is unlikely that the most vulnerable people are forced to sacrifice due to the sacrifice narrative, for four reasons: the most vulnerable people are already controlled through state infrastructures; the most vulnerable people lack the capacity to act, so little is pragmatically demanded of the most vulnerable people; basic empathy leads most people to recognize that those living the worst lives should not be asked to sacrifice further; and poor people prioritize self-preservation and putting food on the table over moral standing to the public, and moral standing to the public is a privileged and elitist consideration.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "特权者被灌输牺牲叙事", "stakeholder": "", "gap_note": ""}, {"id": 23, "text": "The likely counterfactual is that people with privilege and power are told that sacrifice makes those privileged and powerful people noble and morally good; by engaging the opening opposition's best case—in which privileged white people are told that sacrifice is noble—this speech can show why that narrative is actively harmful.", "type": "premise", "explicit": true, "role": "claim", "claim_line": "特权者被灌输牺牲叙事", "stakeholder": "", "gap_note": ""}, {"id": 26, "text": "Privileged individuals are likely to intervene in other people's affairs in the name of sacrifice for five reasons: intervening in other people's affairs in the name of sacrifice is intensely satisfying and makes privileged individuals feel like a savior; privileged individuals, as social animals, want respect and want to tell other people about their good deeds; intervening in other people's affairs in the name of sacrifice gives privileged individuals a sense of moral superiority and reinforces their ego; privileged individuals expect reciprocity, for example, privileged individuals expect that children must repay the sacrifices made for those children; and socially constructed meaning makes a purely self-interested life feel empty, which motivates privileged individuals to help other people in the name of sacrifice.", "type": "premise", "explicit": true, "role": "claim", "claim_line": "特权者干预动机", "stakeholder": "", "gap_note": ""}, {"id": 32, "text": "There is no contradiction between people being naturally selfish and the sacrifice narrative targeting the privileged: people are naturally selfish, yet materially the privileged are the ones who perform the painful action that is sacrificed, so the privileged receive social support, empathy, and fulfillment.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "特权者被灌输牺牲叙事", "stakeholder": "", "gap_note": ""}, {"id": 33, "text": "Privileged intervention is likely to be bad because privileged intervention takes away the autonomy of the least privileged people, and the least privileged people understand their own interests best, whereas privileged interveners lack knowledge of the least privileged people's circumstances and assume that the least privileged people need the same things that the privileged interveners need—and this problem is compounded by generational gaps, different environments, and different positions of power and interests between privileged interveners and the least privileged people.", "type": "premise", "explicit": true, "role": "claim", "claim_line": "特权干预损害自主", "stakeholder": "", "gap_note": ""}, {"id": 36, "text": "Privileged intervention is worse than inaction: privileged intervention traumatizes children who are told that those children are never good enough and who are sent to endless classes without rest, and privileged intervention denies those children the ability to explore life as those children wish; while there is a moral obligation to prevent harm rather than to create happiness and a legal obligation to do the minimum for children, the opposing side's moral obligation often creates massive harms that children experience.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "特权干预损害自主", "stakeholder": "", "gap_note": ""}, {"id": 38, "text": "The sacrifice narrative shields actors from accountability because people emphasize that an actor sacrificed rather than emphasizing the consequences of the actor's actions—so a really bad abusive teacher who sacrificed time and energy is shielded from blame.", "type": "premise", "explicit": true, "role": "claim", "claim_line": "牺牲叙事豁免问责", "stakeholder": "", "gap_note": ""}, {"id": 40, "text": "Accountability shielding has two consequences: individuals have no incentive to do good and individuals have only the incentive to do what makes those individuals feel best; and institutions such as charities, churches, and schools face much less accountability.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "牺牲叙事豁免问责", "stakeholder": "", "gap_note": ""}, {"id": 41, "text": "The examples of a parent forcing a child to toil without rest and an abusive coach demanding gratitude for sacrifice are instances of arrogance-driven harm that are representative of the worst crimes in human history.", "type": "implicit_premise", "explicit": false, "role": "impact", "claim_line": "傲慢之恶", "stakeholder": "被强迫劳作、被要求感恩的儿童与学生", "gap_note": ""}, {"id": 42, "text": "Arrogance is a distinct motive from evil, such that harms committed out of arrogance are not themselves committed out of evil.", "type": "implicit_premise", "explicit": false, "role": "impact", "claim_line": "傲慢之恶", "stakeholder": "被傲慢驱动的施害者所伤害的受害者", "gap_note": ""}], "edges": [{"from": 2, "to": 1, "relation": "support"}, {"from": 4, "to": 1, "relation": "support"}, {"from": 6, "to": 4, "relation": "support"}, {"from": 10, "to": 4, "relation": "support"}, {"from": 12, "to": 1, "relation": "support"}, {"from": 14, "to": 12, "relation": "support"}, {"from": 17, "to": 23, "relation": "support"}, {"from": 9, "to": 23, "relation": "support"}, {"from": 23, "to": 1, "relation": "support"}, {"from": 26, "to": 23, "relation": "support"}, {"from": 32, "to": 23, "relation": "support"}, {"from": 33, "to": 26, "relation": "attack"}, {"from": 36, "to": 33, "relation": "support"}, {"from": 38, "to": 26, "relation": "attack"}, {"from": 40, "to": 38, "relation": "support"}, {"from": 41, "to": 1, "relation": "support"}, {"from": 42, "to": 1, "relation": "support"}], "components": [{"id": 1, "role": "major_claim", "text": "The worst crimes in the history of humanity are committed, not out of evil, but out of arrogance.", "merged_into": null}, {"id": 2, "role": "premise", "text": "Arrogance-driven harm occurs when a parent forces a child to toil and attend extracurricular courses without rest, or when an abusive coach tells you to be grateful for what he has sacrificed for you.", "merged_into": null}, {"id": 3, "role": "premise", "text": "It is when the abusive coach tells you to be grateful for what he has sacrificed for you.", "merged_into": 2}, {"id": 4, "role": "claim", "text": "Morality and law are separate spheres: when coercive power exists, there is no need for morality.", "merged_into": null}, {"id": 5, "role": "premise", "text": "When coercive power exists, there is no need for morality.", "merged_into": 4}, {"id": 6, "role": "premise", "text": "The separation of morality and law is shown symmetrically: conscription occurs because the state has coercive power and violence to suppress disobedience; oppression of minorities through legal structures occurs because wealthy individuals with automatic media control have no economic incentive to allocate resources to them; and the state has the capacity for indoctrination through how history is constructed in textbooks, so control operates not only through morality.", "merged_into": null}, {"id": 7, "role": "premise", "text": "Oppression of minority through legal structures occurs symmetrically because there is no economic incentive for wealthy individuals with automatic control over media to allocate resources to them.", "merged_into": 6}, {"id": 8, "role": "premise", "text": "The state crucially has the capacity for indoctrination, so it's not just through the venue of morality. It's also through the venue of how history is constructed, with written in the text books.", "merged_into": 6}, {"id": 9, "role": "other", "text": "The opening government's national identity formation argument is quite nonsensical. The opposing side has contradictory characterizations: the opening opposition says in the opening opposition's first speech that it is natural to want to sacrifice but says in the opening opposition's second speech that it is natural to be selfish and not sacrifice; the opening government says in the prime minister's speech that the minority is forced to sacrifice but says in the deputy prime minister's speech that the elite is told to sacrifice and is glorified. The opposing side must pick one characterization.", "merged_into": null}, {"id": 10, "role": "claim", "text": "Morality shapes our decisions in daily life, social interactions, and personal choices because these spheres are not subjugated to state coercion; the family and friends are most proximate—you live and converse with them daily—so their opinions and perceptions are what you care about and what define the morality you hold for yourself.", "merged_into": null}, {"id": 11, "role": "premise", "text": "Because the family is most proximate, because friends are most proximate, because you everyday die with them and have conversations with them, these are the people whose opinion and perception of you, you care about, these are the people who define morality that you view for yourself.", "merged_into": 10}, {"id": 12, "role": "claim", "text": "Sacrifice happens on the margins—not just life versus death—so war is not the most important impact in this realm, especially since it is unclear whether more war has good or bad consequences overall.", "merged_into": null}, {"id": 13, "role": "premise", "text": "It's unclear if more war has good or bad consequences overall for the world, as the opening deadlock has pointed out.", "merged_into": 12}, {"id": 14, "role": "premise", "text": "Marginal sacrifice includes mothers sacrificing themselves to care for children and take them to the best extracurricular classes; people choosing to be teachers and being told they are nobly sacrificing themselves; and people donating to a particular organization or working for a charity being shielded from accountability because they are told they are noble and moral.", "merged_into": null}, {"id": 15, "role": "premise", "text": "It is people choosing to be teachers, being told that they're sacrificing themselves and they're for noble.", "merged_into": 14}, {"id": 16, "role": "premise", "text": "It is people that donate to one particular organization or work for one particular charity, being automatically shielded from accountability because they're told that they're noble and that they are moral.", "merged_into": 14}, {"id": 17, "role": "claim", "text": "It is unlikely that the most vulnerable are forced to sacrifice due to this narrative: they are already controlled through state infrastructures; they lack capacity to act, so little is pragmatically demanded of them; basic empathy leads most people to recognize that those living the worst lives should not be asked to sacrifice further; and poor people prioritize self-preservation and putting food on the table over moral standing to the public, which is a privileged and elitist consideration.", "merged_into": null}, {"id": 18, "role": "premise", "text": "Those that are most vulnerable are already controlled either way, through state infrastructures.", "merged_into": 17}, {"id": 19, "role": "premise", "text": "There is no capacity for those that are most vulnerable to act, so it is unlikely that people demand much from them on a pragmatic basis.", "merged_into": 17}, {"id": 20, "role": "premise", "text": "People have basic empathy... it is likely that the majority of people recognize that those who live the worst and poorest lives should not be demanded to sacrifice even further.", "merged_into": 17}, {"id": 21, "role": "premise", "text": "Oftentimes you as poor people living in poverty do not care when self-preservation is a priority, when putting food on the table is a priority rather than how moral you are to the general public, which is a very privileged and elitist consideration.", "merged_into": 17}, {"id": 22, "role": "premise", "text": "The opposing side has contradictory characterizations: OO says at OO it is natural to want to sacrifice but at DLO that it is natural to be selfish and not sacrifice; opening government says at PM the minority is forced to sacrifice but at DPM the elite is told to sacrifice and glorified. They must pick one characterization.", "merged_into": null}, {"id": 23, "role": "claim", "text": "The likely counterfactual is that those with privilege and power are told sacrifice makes them noble and morally good; engaging OO's best case—where privileged white people are told sacrifice is noble—we can show why that is actively harmful.", "merged_into": null}, {"id": 24, "role": "premise", "text": "Opening government also has a conflict in characterization: at PM they say the elite, at DPM they say the elite is told to sacrifice and therefore they are glorified; at PM they say the minority is forced to sacrifice. So they also have to pick one characterization.", "merged_into": 22}, {"id": 25, "role": "other", "text": "This characterization deals with OO's best case, that is to say in the best case when those with privilege and power, the white privileged people, are told that sacrifice is noble. So why don't you flip OO's case and prove to you why that is actively harmful?", "merged_into": 23}, {"id": 26, "role": "claim", "text": "Privileged individuals are likely to intervene in others' affairs in the name of sacrifice because: it is intensely satisfying and makes them feel like a savior; as social animals they want respect and to tell others of their good deeds; it gives moral superiority and reinforces ego; they expect reciprocity (e.g., children must repay sacrifices); and socially constructed meaning makes purely self-interested life feel empty, motivating helping others in the name of sacrifice.", "merged_into": null}, {"id": 27, "role": "premise", "text": "Taking time off your own interests and intervening in the affairs of others in an attempt to help them makes you feel moral and noble because that is precisely what the narrative is. It makes you feel like the savior. So first it is intensely satisfying.", "merged_into": 26}, {"id": 28, "role": "premise", "text": "Humans are social animals. They want the respect of others. They want to tell other people about this good thing they have done. Therefore people have the automatic incentive to intervene in the affairs of others.", "merged_into": 26}, {"id": 29, "role": "premise", "text": "It often gives you a sense of moral superiority. The fact that you are helping someone who needs to be helped means that they are vulnerable and you are superior. It reinforces your ego and proves you are strong and powerful.", "merged_into": 26}, {"id": 30, "role": "premise", "text": "There is the expectation of reciprocity. At the point where you helped your child a lot, you sacrificed a lot for your child, the moral narrative is your child has to buy into that morality and therefore give you better conditions for the rest of your life. And you want that.", "merged_into": 26}, {"id": 31, "role": "premise", "text": "Meaning is constructed socially. Oftentimes you do care about how other people view you. You feel like it is empty if you are just helping yourself. The emptiness of being alone in catering to selfish interests motivates people to care about other people to help them in the name of sacrifice.", "merged_into": 26}, {"id": 32, "role": "other", "text": "There is no contradiction. People are naturally selfish. Yet materially, the distance is privileged, the painful action that is sacrificed. So we get social support for empathy and fulfillment.", "merged_into": null}, {"id": 33, "role": "claim", "text": "Privileged intervention is likely to be bad because it takes away the autonomy of the least privileged, who understand their own interests best, whereas interveners lack knowledge of their circumstances and assume they need the same things—compounded by generational gaps, different environments, and different positions of power and interests.", "merged_into": null}, {"id": 34, "role": "premise", "text": "It takes away from the autonomy of those that are least privileged. People that understand themselves and their own interests best versus you, who have no knowledge of their circumstances, who assume that they need the same thing that you do.", "merged_into": 33}, {"id": 35, "role": "premise", "text": "You are often born in different times, so you have a generational gap. You are born in different environments, you occupy different positions of power and have very different interests.", "merged_into": 33}, {"id": 36, "role": "premise", "text": "Intervention is worse than inaction: it traumatizes children told they are never good enough and sent to endless classes without rest, denying their ability to explore life as they wish; while there is a moral obligation to prevent harm rather than create happiness and a legal obligation to do the minimum for kids, the opposing moral obligation often creates massive harms children experience.", "merged_into": null}, {"id": 37, "role": "premise", "text": "On our side, maybe you don't create happiness. But there is a moral obligation to prevent harm rather than create happiness. There is a legal obligation to do the minimum for your kids. But on their side, that moral obligation is not the only thing that is left to do. The moral obligation often creates massive harms that children experience.", "merged_into": 36}, {"id": 38, "role": "premise", "text": "The sacrifice narrative shields actors from accountability because people emphasize that you sacrificed rather than the consequences of your actions—so a really bad abusive teacher who sacrificed time and energy is shielded from blame.", "merged_into": null}, {"id": 39, "role": "premise", "text": "If you are a really bad abusive teacher, but you sacrificed all your time and energy to teach, then you are shielded from blame.", "merged_into": 38}, {"id": 40, "role": "premise", "text": "Accountability shielding has two consequences: individuals have no incentive to do good, only to do what makes them feel best; and institutions such as charities, churches, and schools face much less accountability.", "merged_into": null}, {"id": 41, "role": "premise", "text": "Secondly, charities, churches, schools, all these institutions face much less accountability on their side.", "merged_into": 40}], "merges": [{"ids": [2, 3], "representative": 2, "source": "model", "text": "Arrogance-driven harm occurs when a parent forces a child to toil and attend extracurricular courses without rest, or when an abusive coach tells you to be grateful for what he has sacrificed for you."}, {"ids": [4, 5], "representative": 4, "source": "model", "text": "Morality and law are separate spheres: when coercive power exists, there is no need for morality."}, {"ids": [6, 7, 8], "representative": 6, "source": "model", "text": "The separation of morality and law is shown symmetrically: conscription occurs because the state has coercive power and violence to suppress disobedience; oppression of minorities through legal structures occurs because wealthy individuals with automatic media control have no economic incentive to allocate resources to them; and the state has the capacity for indoctrination through how history is constructed in textbooks, so control operates not only through morality."}, {"ids": [10, 11], "representative": 10, "source": "model", "text": "Morality shapes our decisions in daily life, social interactions, and personal choices because these spheres are not subjugated to state coercion; the family and friends are most proximate—you live and converse with them daily—so their opinions and perceptions are what you care about and what define the morality you hold for yourself."}, {"ids": [12, 13], "representative": 12, "source": "model", "text": "Sacrifice happens on the margins—not just life versus death—so war is not the most important impact in this realm, especially since it is unclear whether more war has good or bad consequences overall."}, {"ids": [14, 15, 16], "representative": 14, "source": "model", "text": "Marginal sacrifice includes mothers sacrificing themselves to care for children and take them to the best extracurricular classes; people choosing to be teachers and being told they are nobly sacrificing themselves; and people donating to a particular organization or working for a charity being shielded from accountability because they are told they are noble and moral."}, {"ids": [17, 18, 19, 20, 21], "representative": 17, "source": "model", "text": "It is unlikely that the most vulnerable are forced to sacrifice due to this narrative: they are already controlled through state infrastructures; they lack capacity to act, so little is pragmatically demanded of them; basic empathy leads most people to recognize that those living the worst lives should not be asked to sacrifice further; and poor people prioritize self-preservation and putting food on the table over moral standing to the public, which is a privileged and elitist consideration."}, {"ids": [22, 24], "representative": 22, "source": "model", "text": "The opposing side has contradictory characterizations: OO says at OO it is natural to want to sacrifice but at DLO that it is natural to be selfish and not sacrifice; opening government says at PM the minority is forced to sacrifice but at DPM the elite is told to sacrifice and glorified. They must pick one characterization."}, {"ids": [23, 25], "representative": 23, "source": "model", "text": "The likely counterfactual is that those with privilege and power are told sacrifice makes them noble and morally good; engaging OO's best case—where privileged white people are told sacrifice is noble—we can show why that is actively harmful."}, {"ids": [26, 27, 28, 29, 30, 31], "representative": 26, "source": "model", "text": "Privileged individuals are likely to intervene in others' affairs in the name of sacrifice because: it is intensely satisfying and makes them feel like a savior; as social animals they want respect and to tell others of their good deeds; it gives moral superiority and reinforces ego; they expect reciprocity (e.g., children must repay sacrifices); and socially constructed meaning makes purely self-interested life feel empty, motivating helping others in the name of sacrifice."}, {"ids": [33, 34, 35], "representative": 33, "source": "model", "text": "Privileged intervention is likely to be bad because it takes away the autonomy of the least privileged, who understand their own interests best, whereas interveners lack knowledge of their circumstances and assume they need the same things—compounded by generational gaps, different environments, and different positions of power and interests."}, {"ids": [36, 37], "representative": 36, "source": "model", "text": "Intervention is worse than inaction: it traumatizes children told they are never good enough and sent to endless classes without rest, denying their ability to explore life as they wish; while there is a moral obligation to prevent harm rather than create happiness and a legal obligation to do the minimum for kids, the opposing moral obligation often creates massive harms children experience."}, {"ids": [38, 39], "representative": 38, "source": "model", "text": "The sacrifice narrative shields actors from accountability because people emphasize that you sacrificed rather than the consequences of your actions—so a really bad abusive teacher who sacrificed time and energy is shielded from blame."}, {"ids": [40, 41], "representative": 40, "source": "model", "text": "Accountability shielding has two consequences: individuals have no incentive to do good, only to do what makes them feel best; and institutions such as charities, churches, and schools face much less accountability."}], "implicit": [{"text": "The examples of a parent forcing a child to toil without rest and an abusive coach demanding gratitude for sacrifice are instances of arrogance-driven harm that are representative of the worst crimes in human history.", "role": "implicit_premise", "justification": "The stated premise only identifies these as examples of arrogance-driven harm; for them to support the conclusion that the worst crimes are committed out of arrogance, an unstated bridge is needed that these examples are sufficiently representative of the worst crimes."}, {"text": "Arrogance is a distinct motive from evil, such that harms committed out of arrogance are not themselves committed out of evil.", "role": "implicit_premise", "justification": "The conclusion contrasts arrogance with evil as the cause of the worst crimes; without assuming arrogance and evil are mutually exclusive motives, the examples of arrogance-driven harm would not establish that the worst crimes are not committed out of evil."}], "chains": [{"claim_line": "傲慢之恶", "path": [2, 41, 42, 1], "complete": true}, {"claim_line": "道德与法律分离", "path": [6, 4, 1], "complete": false}, {"claim_line": "道德与法律分离", "path": [10, 4, 1], "complete": false}, {"claim_line": "牺牲的边际性", "path": [14, 12, 1], "complete": false}, {"claim_line": "特权者被灌输牺牲叙事", "path": [17, 23, 1], "complete": false}, {"claim_line": "特权者被灌输牺牲叙事", "path": [9, 23, 1], "complete": false}, {"claim_line": "特权者被灌输牺牲叙事", "path": [26, 23, 1], "complete": false}, {"claim_line": "特权者被灌输牺牲叙事", "path": [32, 23, 1], "complete": false}, {"claim_line": "特权干预损害自主", "path": [33, 26, 23, 1], "complete": false}, {"claim_line": "特权干预损害自主", "path": [36, 33, 26, 23, 1], "complete": false}, {"claim_line": "牺牲叙事豁免问责", "path": [40, 38, 26, 23, 1], "complete": false}], "gaps": ["主结论 id=1 被标为 position，不参与 claim_line。", "id=4、12、23、26、33、38 均为核心判断，标为 claim；其中 id=4 和 id=12 入度低但语义独立，不降级为 mechanism。", "id=41 和 id=42 是隐式前提，承担 impact 角色（明确指向儿童/学生等群体受损），但原文未直接展开群体利益分析，stakeholder 判定基于原文举例。", "多条链（道德与法律分离、牺牲的边际性、特权者被灌输牺牲叙事、特权干预损害自主、牺牲叙事豁免问责）最终指向 position id=1，但中间缺少明确的 impact 组件，链条不完整。", "id=9 是攻击对方矛盾的前提，同时支持 id=23，归入“特权者被灌输牺牲叙事”链。", "id=33 和 id=38 在 Step5 中被标为 attack 关系指向 id=26，但语义上它们是独立 claim，分别构成“特权干预损害自主”和“牺牲叙事豁免问责”两条链的起点。", "光杆 claim：id=4 和 id=12 虽有支持关系指向 position，但自身缺乏 mechanism→impact 的完整下游，属于未充分展开的核心判断。"], "meta": {"prompt_version": "46db922c", "llm_calls": 21, "elapsed_sec": 87.8, "steps_ok": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12], "steps_failed": [11], "errors": {"step11": "step11 改变了图的可达性"}, "asr_corrections": [], "duplicate_unmerged": []}}];
+const PALETTE = ["#2ecc71","#9b59b6","#e67e22","#38bdf8","#f472b6","#a3e635","#fbbf24","#22d3ee","#fb923c","#c084fc"];
+const ROLE_COLOR = {position:"#4a90d9", implicit:"#6b7280", unclassified:"#94a3b8"};
+const ROLE_LABEL = {position:"POSITION", claim:"CLAIM", mechanism:"MECHANISM", impact:"IMPACT", implicit:"IMPLICIT", unclassified:"COMPONENT"};
+let current = 0, filter = "all", hideImplicit = false, hideLabels = false, selected = null, chainHighlight = null;
+let scale = 1, tx = 0, ty = 0;
+const svg = document.getElementById("svg");
+const viewport = document.getElementById("viewport");
+const tip = document.getElementById("tip");
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function wrap(text,n){const words=String(text||"").split(/\s+/);const lines=[];let line="";for(const w of words){if((line+" "+w).trim().length>n&&line){lines.push(line);line=w;}else{line=(line+" "+w).trim();}}if(line)lines.push(line);if(lines.length>4){lines.length=4;lines[3]=lines[3].slice(0,Math.max(0,n-1))+"…";}return lines;}
+
+function claimColors(ds){
+  const map={};let i=0;
+  for(const n of ds.nodes){if(n.claim_line&&!(n.claim_line in map)){map[n.claim_line]=PALETTE[i++%PALETTE.length];}}
+  return map;
+}
+function colorOf(n,colors){
+  if(n.role==="position")return ROLE_COLOR.position;
+  if(n.role==="implicit")return ROLE_COLOR.implicit;
+  if(n.claim_line&&colors[n.claim_line])return colors[n.claim_line];
+  return ROLE_COLOR.unclassified;
+}
+function levels(ds){
+  const incoming={};for(const e of ds.edges){(incoming[e.to]=incoming[e.to]||[]).push(e.from);}
+  const lv={};const main=(ds.nodes.find(n=>n.role==="position")||ds.nodes.find(n=>n.type==="conclusion")||{}).id;
+  if(main==null)return lv;
+  lv[main]=0;const q=[main];
+  while(q.length){const t=q.shift();for(const s of (incoming[t]||[])){const cand=lv[t]+1;if(lv[s]===undefined||cand>lv[s]){lv[s]=cand;q.push(s);}}}
+  for(const n of ds.nodes){if(lv[n.id]===undefined)lv[n.id]=Math.max(1,...Object.values(lv),1);}
+  return lv;
+}
+function shapeFor(n,x,y,color,ds){
+  const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+  const shape=document.createElementNS("http://www.w3.org/2000/svg","g");
+  shape.style.cursor="pointer";
+  shape.addEventListener("click",ev=>{ev.stopPropagation();selectNode(n.id);});
+  shape.addEventListener("mouseenter",ev=>showTip(ev,n));
+  shape.addEventListener("mousemove",ev=>moveTip(ev));
+  shape.addEventListener("mouseleave",hideTip);
+  const half=24;
+  if(n.role==="position"||n.role==="claim"){
+    const r=n.role==="position"?30:23;
+    const p=document.createElementNS("http://www.w3.org/2000/svg","polygon");
+    p.setAttribute("points",`${x},${y-r} ${x+r},${y} ${x},${y+r} ${x-r},${y}`);
+    p.setAttribute("fill",color);p.setAttribute("stroke",selected===n.id?"#fff":"rgba(255,255,255,.55)");
+    p.setAttribute("stroke-width",selected===n.id?"3":"1.6");
+    shape.appendChild(p);
+  } else if(n.role==="impact"){
+    const r=26,pts=[];
+    for(let i=0;i<6;i++){const a=Math.PI/3*i-Math.PI/2;pts.push(`${x+r*Math.cos(a)},${y+r*Math.sin(a)}`);}
+    const p=document.createElementNS("http://www.w3.org/2000/svg","polygon");
+    p.setAttribute("points",pts.join(" "));p.setAttribute("fill",color);
+    p.setAttribute("stroke",selected===n.id?"#fff":"rgba(255,255,255,.55)");p.setAttribute("stroke-width",selected===n.id?"3":"1.6");
+    shape.appendChild(p);
+  } else {
+    const w=n.role==="mechanism"?118:126,h=44;
+    const r=document.createElementNS("http://www.w3.org/2000/svg","rect");
+    r.setAttribute("x",x-w/2);r.setAttribute("y",y-h/2);r.setAttribute("width",w);r.setAttribute("height",h);r.setAttribute("rx",8);
+    const implicit=n.role==="implicit"||!n.explicit;
+    r.setAttribute("fill",implicit?"rgba(107,114,128,.35)":color);
+    r.setAttribute("stroke",selected===n.id?"#fff":(implicit?"#9ca3af":"rgba(255,255,255,.45)"));
+    r.setAttribute("stroke-width",selected===n.id?"3":"1.5");
+    if(implicit)r.setAttribute("stroke-dasharray","6 4");
+    shape.appendChild(r);
+  }
+  g.appendChild(shape);
+  if(!hideLabels){
+    const lines=wrap(n.text,20);
+    const top=y+(n.role==="position"||n.role==="claim"?34:28);
+    lines.forEach((line,i)=>{
+      const t=document.createElementNS("http://www.w3.org/2000/svg","text");
+      t.setAttribute("x",x);t.setAttribute("y",top+i*12);t.setAttribute("class","node-label");
+      if(i===0){
+        const badge=document.createElementNS("http://www.w3.org/2000/svg","tspan");
+        badge.setAttribute("fill","#8fa3c8");badge.setAttribute("font-size","8.5");badge.textContent="#" + n.id + " ";
+        t.appendChild(badge);
+      }
+      t.appendChild(document.createTextNode(line));
+      g.appendChild(t);
+    });
+    if(n.stakeholder){
+      const t=document.createElementNS("http://www.w3.org/2000/svg","text");
+      t.setAttribute("x",x);t.setAttribute("y",top+lines.length*12+3);t.setAttribute("class","node-sub");t.textContent="SH: "+n.stakeholder;g.appendChild(t);
+    }
+  }
+  return g;
+}
+function render(){
+  const ds=DATA[current];const colors=claimColors(ds);const lv=levels(ds);
+  const byLevel={};for(const n of ds.nodes){(byLevel[lv[n.id]]=byLevel[lv[n.id]]||[]).push(n);}
+  const maxLevel=Math.max(0,...Object.keys(byLevel).map(Number));
+  const maxRow=Math.max(1,...Object.values(byLevel).map(a=>a.length));
+  const W=Math.max(1180,maxRow*200),HH=140+(maxLevel+1)*160;
+  const pos={};
+  for(const key of Object.keys(byLevel)){
+    const level=Number(key);const arr=byLevel[level].sort((a,b)=>a.id-b.id);
+    arr.forEach((n,i)=>{pos[n.id]={x:(i+.5)*W/arr.length,y:80+(maxLevel-level)*160};});
+  }
+  viewport.innerHTML="";
+  const defs=document.createElementNS("http://www.w3.org/2000/svg","defs");
+  defs.innerHTML='<marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#8fa3c8"/></marker><marker id="arr-red" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#e74c3c"/></marker>';
+  viewport.appendChild(defs);
+  const nodes={};for(const n of ds.nodes)nodes[n.id]=n;
+  for(const e of ds.edges){
+    if(filter!=="all"&&e.relation!==filter)continue;
+    const a=pos[e.from],b=pos[e.to];if(!a||!b)continue;
+    const na=nodes[e.from],nb=nodes[e.to];
+    if(hideImplicit&&(na.role==="implicit"||nb.role==="implicit"))continue;
+    const attack=e.relation==="attack";
+    const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+    const x1=a.x,y1=a.y-30,x2=b.x,y2=b.y+30,my=(y1+y2)/2;
+    path.setAttribute("d",`M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`);
+    path.setAttribute("fill","none");path.setAttribute("stroke",attack?"#e74c3c":"#8fa3c8");
+    path.setAttribute("stroke-width",attack?"2.4":"1.8");path.setAttribute("opacity",attack?".95":".65");
+    if(attack)path.setAttribute("stroke-dasharray","7 5");
+    path.setAttribute("marker-end",attack?"url(#arr-red)":"url(#arr)");
+    viewport.appendChild(path);
+  }
+  for(const n of ds.nodes){
+    if(hideImplicit&&n.role==="implicit")continue;
+    const p=pos[n.id];if(!p)continue;
+    if(chainHighlight&&!chainHighlight.includes(n.id))continue;
+    viewport.appendChild(shapeFor(n,p.x,p.y,colorOf(n,colors),ds));
+  }
+  viewport.setAttribute("transform",`translate(${tx},${ty}) scale(${scale})`);
+  renderSide(ds,colors);
+  document.getElementById("tabs").innerHTML=DATA.map((d,i)=>`<button class="tab ${i===current?"active":""}" onclick="setTab(${i})">${esc(d.speaker)} · ${esc(d.speech_type)}</button>`).join("");
+}
+function renderSide(ds,colors){
+  document.getElementById("cards").innerHTML=[
+    ["组件",ds.components.length],["合并",ds.merges.length],["节点",ds.nodes.length],
+    ["边",ds.edges.length],["隐性",ds.implicit.length],["调用",ds.meta.llm_calls]
+  ].map(([k,v])=>`<div class="card"><b>${v}</b><span>${k}</span></div>`).join("");
+  const dg=document.getElementById("degraded");
+  if(ds.degraded){
+    const fails=(ds.meta.steps_failed||[]).join(", ")||"—";
+    dg.innerHTML=`<div class="warn">degraded=true · 失败步骤 ${esc(fails)}</div><div class="muted">有步骤失败或模型结果被拒绝后回退；不是分数。原因在结果 JSON 的 meta.errors 里。</div>`;
+  } else {
+    dg.innerHTML=`<div class="good">全部 12 步完成，无回退</div>`;
+  }
+  const roleLegend=[["position","POSITION / 总论点","#4a90d9"],["claim","CLAIM / 链条起点","#2ecc71"],["mechanism","MECHANISM / 中间环节","#9b59b6"],["impact","IMPACT / 链条终点","#e67e22"],["implicit","IMPLICIT / 隐性前提","#6b7280"]];
+  const lines=ds.edges.some(e=>e.relation==="attack")?[["support","support","#8fa3c8"],["attack","attack","#e74c3c"]]:[["support","support","#8fa3c8"]];
+  document.getElementById("legend").innerHTML=
+    roleLegend.map(([r,l,c])=>`<div class="legend"><span class="sw" style="background:${c}"></span>${l}</div>`).join("")+
+    lines.map(([r,l,c])=>`<div class="legend"><span class="ln" style="background:${c}"></span>${l}</div>`).join("")+
+    Object.entries(colors).map(([k,c])=>`<div class="legend"><span class="sw" style="background:${c}"></span>${esc(k)}</div>`).join("");
+  document.getElementById("chains").innerHTML=ds.chains.length?ds.chains.map((c,i)=>
+    `<div class="legend" style="cursor:pointer" onclick="highlightChain(${i})"><span class="sw" style="background:${colors[c.claim_line]||"#888"}"></span>${esc(c.claim_line)} · ${c.path.map(x=>"#"+x).join(" → ")} ${c.complete?'<span class="good">✓</span>':'<span class="warn">断</span>'}</div>`
+  ).join(""):'<span class="muted">未标注</span>';
+  document.getElementById("gaps").innerHTML=ds.gaps.length?ds.gaps.map(g=>`<div class="muted" style="margin:4px 0">· ${esc(g)}</div>`).join(""):'<span class="muted">无</span>';
+  document.getElementById("merges").innerHTML=ds.merges.map(m=>
+    `<div class="m"><b>${m.ids.map(x=>"#"+x).join(", ")}</b> → #${m.representative}<br>${esc(m.text.slice(0,150))}<div class="src">${esc(m.source)}</div></div>`
+  ).join("")||'<span class="muted">无</span>';
+  document.getElementById("components").innerHTML=ds.components.map(c=>
+    `<div style="margin:3px 0;color:${c.merged_into?"#6d7fa3":"#cfd9ee"}">#${c.id} ${c.merged_into?"→ #"+c.merged_into:""} <span class="chip">${esc(c.role)}</span>${esc(c.text.slice(0,70))}</div>`
+  ).join("");
+  if(selected!=null)selectNode(selected,true);
+}
+function selectNode(id,keep){
+  const ds=DATA[current];const n=ds.nodes.find(x=>x.id===id);if(!n)return;
+  selected=id;
+  const ins=ds.edges.filter(e=>e.to===id),outs=ds.edges.filter(e=>e.from===id);
+  const rel=(e,dir)=>`${dir==="in"?"←":"→"} #${dir==="in"?e.from:e.to} <span class="muted">${e.relation}</span>`;
+  document.getElementById("detail").innerHTML=
+    `<div><b>#${n.id}</b> <span class="chip" style="background:${ROLE_COLOR[n.role]||"#0f3460"};color:#0b1220">${ROLE_LABEL[n.role]||n.role}</span>${n.claim_line?`<span class="chip">${esc(n.claim_line)}</span>`:""}</div>
+     <div style="margin-top:6px;line-height:1.45">${esc(n.text)}</div>
+     ${n.stakeholder?`<div class="node-sub" style="text-align:left;margin-top:5px">Stakeholder: ${esc(n.stakeholder)}</div>`:""}
+     ${n.gap_note?`<div class="warn" style="margin-top:5px">缺口：${esc(n.gap_note)}</div>`:""}
+     <div class="muted" style="margin-top:6px">${ins.map(e=>rel(e,"in")).join(" · ")||"无入边"}</div>
+     <div class="muted">${outs.map(e=>rel(e,"out")).join(" · ")||"无出边"}</div>`;
+  if(!keep)render();
+}
+function highlightChain(i){
+  const c=DATA[current].chains[i];chainHighlight=chainHighlight?null:c.path;selected=null;render();
+  if(chainHighlight){document.getElementById("detail").innerHTML=`<b>链条：${esc(c.claim_line)}</b><div class="muted" style="margin-top:5px">${c.path.map(x=>"#"+x).join(" → ")}</div><div style="margin-top:5px">${c.complete?'<span class="good">完整</span>':'<span class="warn">未落到 impact</span>'}</div>`;}
+}
+function showTip(ev,n){
+  tip.innerHTML=`<b>[${ROLE_LABEL[n.role]||n.role}] #${n.id}</b><br>${esc(n.text)}`+
+    (n.claim_line?`<br><span style="color:#8fa3c8">claim_line: ${esc(n.claim_line)}</span>`:"")+
+    (n.stakeholder?`<br><span style="color:#ff6b6b;font-weight:bold">Stakeholder: ${esc(n.stakeholder)}</span>`:"");
+  tip.style.display="block";moveTip(ev);
+}
+function moveTip(ev){tip.style.left=(ev.clientX+15)+"px";tip.style.top=(ev.clientY-10)+"px";}
+function hideTip(){tip.style.display="none";}
+function setTab(i){current=i;selected=null;chainHighlight=null;scale=1;tx=0;ty=0;render();}
+function setFilter(f){filter=f;document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter===f));render();}
+function toggleImplicit(){hideImplicit=!hideImplicit;document.getElementById("toggle-implicit").classList.toggle("active",hideImplicit);render();}
+function toggleLabels(){hideLabels=!hideLabels;document.getElementById("toggle-labels").classList.toggle("active",hideLabels);render();}
+
+// pan / zoom
+let dragging=false,lastX=0,lastY=0;
+svg.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;svg.classList.add("dragging");});
+svg.addEventListener("pointermove",e=>{if(!dragging)return;tx+=e.clientX-lastX;ty+=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;viewport.setAttribute("transform",`translate(${tx},${ty}) scale(${scale})`);});
+window.addEventListener("pointerup",()=>{dragging=false;svg.classList.remove("dragging");});
+svg.addEventListener("wheel",e=>{e.preventDefault();const f=e.deltaY<0?1.1:.9;const ns=Math.min(3,Math.max(.35,scale*f));const r=svg.getBoundingClientRect();const mx=e.clientX-r.left,my=e.clientY-r.top;tx=mx-(mx-tx)*(ns/scale);ty=my-(my-ty)*(ns/scale);scale=ns;viewport.setAttribute("transform",`translate(${tx},${ty}) scale(${scale})`);},{passive:false});
+window.addEventListener("resize",()=>render());
+render();
+</script></body></html>

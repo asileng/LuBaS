@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMdebate · 观众</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="watch-body">
+<div class="watch-wrap">
+  <header class="watch-head">
+    <div class="watch-top">
+      <div class="brand">AMdebate · 观众</div>
+      <div class="watch-count" id="count">— / — 已进入</div>
+      <a id="bLink" href="/b" hidden
+         style="font-size:12px;color:#8f7cff;text-decoration:none;white-space:nowrap">查看 B 分析 →</a>
+    </div>
+    <div class="watch-motion" id="motion">连接中…</div>
+    <div class="seat-chips" id="seatChips" aria-label="席位进入情况">
+      <div class="empty">等待主持人开房…</div>
+    </div>
+  </header>
+
+  <section class="now-card" id="nowCard">
+    <div class="now-label" id="nowLabel">当前发言</div>
+    <div class="now-seat" id="nowSeat">等待开始</div>
+    <div class="now-type" id="nowType"></div>
+    <div class="big-clock" id="bigClock">--:--</div>
+    <div class="clock-sub" id="clockSub"></div>
+    <div class="progress"><i id="nowProgress"></i></div>
+  </section>
+
+  <section class="panel watch-panel">
+    <div class="panel-title">
+      <span>实时转写</span>
+      <button class="tiny" id="toggleTx" type="button" hidden>显示全文</button>
+    </div>
+    <div id="transcripts"><div class="empty">还没有转写</div></div>
+  </section>
+
+  <div class="watch-foot" id="conn" hidden>连接中断，正在重试…</div>
+</div>
+<script src="/static/watch.js"></script>
+<script src="/static/back-home.js"></script>
+</body>
+</html>

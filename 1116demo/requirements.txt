@@ -1,0 +1,7 @@
+# 今天走方案 A（借用 /opt/ielts-coach/.venv）时不需要这个文件。
+# 方案 B 自建 venv 时用。
+fastapi>=0.118
+uvicorn[standard]>=0.38
+python-multipart>=0.0.20
+faster-whisper>=1.0
+numpy>=2.1

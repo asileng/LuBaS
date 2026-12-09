@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMdebate · 辩手</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="join-wrap">
+  <header class="top">
+    <div>
+      <div class="brand">AMdebate · 辩手</div>
+      <h1><span id="seatName">—</span></h1>
+      <div class="motion" id="motion">连接中…</div>
+    </div>
+  </header>
+
+  <section class="panel hidden" id="blocked">
+    <div class="panel-title">这个席位进不去</div>
+    <p class="status" id="blockedMsg"></p>
+    <p><a class="hint" href="/enter">回入口重新选择身份</a></p>
+  </section>
+
+  <section class="panel" id="meBox">
+    <div class="row" style="justify-content:space-between">
+      <div><span class="badge ready" id="seatBadge">—</span> <span class="hint" id="seatHint"></span></div>
+      <a class="hint" href="/enter">换身份</a>
+    </div>
+
+    <div class="seat-phase" id="phaseText">先启用麦克风</div>
+    <button class="primary rec-btn" id="micBtn">启用麦克风</button>
+    <ol class="steps-list">
+      <li>启用麦克风</li>
+      <li>等主持人开始你这一段</li>
+      <li>结束后自动上传，文本只有主持人能看到</li>
+    </ol>
+    <p class="hint"><a id="micTestLink" href="/mic">先试音（只在本机播放）</a></p>
+    <div class="timer" id="clock">--:--</div>
+    <div class="level"><i id="level"></i></div>
+    <div class="status" id="status">等待轮次开始。</div>
+
+    <div class="result">
+      <h3>转写状态</h3>
+      <p id="takeState">还没有录音。</p>
+    </div>
+
+    <div class="result">
+      <h3>我的反馈</h3>
+      <div id="myFeedback" class="empty">主持人还没发布我的条目。</div>
+    </div>
+    <p class="hint">你这里不显示任何转写文本；只有主持人/裁判的页面能看到全文。</p>
+    <p class="hint" id="bLinkWrap" hidden><a href="/b">查看本场 B 分析（全员）→</a></p>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/static/seat.js"></script>
+<script src="/static/back-home.js"></script>
+</body>
+</html>

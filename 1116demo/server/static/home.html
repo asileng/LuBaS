@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMdebate · 英语辩论现场分析</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  .home-lede { font-size: 15px; color: #cfcfdf; max-width: 76ch; }
+  .home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 18px 0; }
+  .home-card {
+    display: block; background: var(--panel); border: 1px solid var(--line);
+    border-radius: 16px; padding: 18px 18px 16px; text-decoration: none;
+    color: var(--text); transition: .18s; min-height: 118px;
+  }
+  .home-card:hover { border-color: rgba(255,255,255,.28); transform: translateY(-2px); }
+  .home-card b { display: block; font-size: 18px; margin-bottom: 5px; }
+  .home-card span { font-size: 13px; color: var(--dim); line-height: 1.5; }
+  .home-card.primary {
+    border-color: rgba(108,92,231,.65);
+    background: linear-gradient(135deg, rgba(108,92,231,.24), rgba(0,206,201,.10));
+  }
+  .home-seat {
+    display: inline-block; margin: 6px 8px 0 0; padding: 8px 13px;
+    border: 1px solid var(--line); border-radius: 10px; text-decoration: none;
+    background: rgba(0,0,0,.22); color: var(--text); font-size: 13.5px;
+  }
+  .home-seat:hover { border-color: var(--a); color: var(--a); }
+  .home-note { margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="brand">AMdebate</div>
+      <h1>英语辩论<span>现场分析</span></h1>
+      <div class="motion" id="homeMotion">连接中…</div>
+    </div>
+    <div class="code-box">
+      <div class="code-label">当前房间</div>
+      <div class="code" id="homeRoomId">—</div>
+      <small id="homePhase">未开房</small>
+    </div>
+  </header>
+
+  <section class="panel">
+    <div class="panel-title">这是什么</div>
+    <p class="home-lede">
+      一场英语 BP / PF 辩论，每个席位各自录音、各自转写；赛后把每个人的论证结构画出来，
+      用于复盘与教学。不评分、不判胜负，也不显示姓名。
+    </p>
+  </section>
+
+  <div class="home-grid">
+    <a class="home-card primary" href="/host">
+      <b>主持人 / 裁判 →</b>
+      <span>开房、排轮次、计时、看实时转写与赛后分析。</span>
+    </a>
+    <a class="home-card" href="/enter">
+      <b>我是辩手 →</b>
+      <span>选自己的席位，只录自己这一段；看不到别人的转写。</span>
+    </a>
+    <a class="home-card" href="/watch">
+      <b>观众 →</b>
+      <span>看当前发言与倒计时，不显示姓名和分数。</span>
+    </a>
+    <a class="home-card" href="/rooms">
+      <b>房间档案 →</b>
+      <span>回看旧房间的全文、论证结构与反馈。</span>
+    </a>
+    <a class="home-card" href="/mic">
+      <b>试音 →</b>
+      <span>只在本机录放，不上传、不转写。上台前先确认麦克风。</span>
+    </a>
+    <a class="home-card" href="/rec">
+      <b>单设备代录 →</b>
+      <span>主持人用一台设备录全场，不需要每个人点进入。</span>
+    </a>
+  </div>
+
+  <section class="panel hidden" id="seatPanel">
+    <div class="panel-title">这个房间已开启免进入 <span class="hint">辩手可直接点席位开始</span></div>
+    <div id="homeSeatLinks"></div>
+  </section>
+
+  <p class="hint home-note">
+    不知道选哪个？辩手点「我是辩手」后选自己的席位；观众只需要看大屏。
+    没有二维码，也没有口令。
+  </p>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/static/home.js"></script>
+</body>
+</html>

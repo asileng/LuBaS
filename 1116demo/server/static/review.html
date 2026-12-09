@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMdebate · 复盘</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/host.css">
+</head>
+<body>
+<div class="wrap rv-wrap">
+  <header class="rv-head">
+    <div class="rv-top">
+      <div>
+        <div class="brand">AMdebate · 复盘</div>
+        <h1 class="h-title">全场<span>复盘</span></h1>
+        <div class="motion" id="rvMotion">还没有当前房间</div>
+        <div class="rv-stats" id="rvStats"></div>
+      </div>
+      <div class="rv-back">
+        <a class="primary" href="/host">← 返回比赛</a>
+        <a href="/b">查看全员 B 图</a>
+        <a href="/judge">评委打分</a>
+        <a href="/">首页</a> · <a href="/enter">身份入口</a>
+      </div>
+    </div>
+    <div class="rv-conn hidden" id="rvConn"></div>
+  </header>
+
+  <section class="panel rv-save hidden" id="savePanel">
+    <div class="panel-title">保存结果 <span class="hint" id="saveHint">把本场转写与 B 结果存到服务器，可下载 zip</span></div>
+    <div class="rv-save-row">
+      <button class="primary" id="saveResultBtn">保存结果</button>
+      <div class="rv-save-out hidden" id="saveOut"></div>
+    </div>
+  </section>
+
+  <div id="rvList" class="rv-list"></div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/static/review.js"></script>
+<script src="/static/back-home.js"></script>
+</body>
+</html>

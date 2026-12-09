@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>你的这场辩论 · OO1 复盘（网页互动版）</title>
+<style>
+  :root{
+    --ink:#1f2732; --muted:#68717d; --faint:#8f959d;
+    --paper:#fcfaf5; --card:#fff; --line:#ddd6c9; --line-soft:#ece6da;
+    --blue:#2f5d8a; --blue-soft:#edf2f7;
+    --amber:#9a6420; --amber-soft:#faf2e4;
+    --green:#2f7d6d; --green-soft:#eaf3f0;
+    --serif:"Noto Serif SC","Songti SC","SimSun",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#e8e4db;color:var(--ink);font:15px/1.95 var(--sans);
+       -webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:22px 18px 70px}
+  .paper{background:var(--paper);border:1px solid var(--line);box-shadow:0 3px 22px rgba(20,25,35,.08)}
+  header.hero{padding:42px 44px 30px;margin-bottom:18px}
+  .kicker{font-size:10px;letter-spacing:2.2px;color:var(--blue);font-weight:700;text-transform:uppercase}
+  h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.35;margin:0}
+  h1{font-size:34px;letter-spacing:.5px;margin-top:6px}
+  h2{font-size:24px;margin-bottom:6px}
+  h3{font-size:17px;margin:26px 0 6px}
+  p{margin:9px 0}
+  .muted{color:var(--muted)}
+  .sub{font-family:var(--serif);font-size:18px;color:var(--muted);margin-top:8px}
+  .meta{display:flex;flex-wrap:wrap;gap:7px 18px;margin-top:18px;padding:10px 0;
+        border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+        font-size:12px;color:var(--muted)}
+  .meta b{color:var(--ink);font-weight:600}
+  nav{position:sticky;top:0;z-index:20;background:rgba(252,250,245,.94);
+      backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-bottom:18px}
+  nav .inner{max-width:900px;margin:0 auto;padding:8px 18px;display:flex;gap:14px;flex-wrap:wrap;
+             font-size:12px;color:var(--muted)}
+  nav a{color:var(--muted);text-decoration:none;padding:2px 0;border-bottom:1px solid transparent}
+  nav a:hover{color:var(--blue);border-bottom-color:var(--blue)}
+  section.block{padding:34px 44px;margin-bottom:18px}
+  .lead{font-family:var(--serif);font-size:19px;line-height:1.85;margin:16px 0 8px}
+  .lead b{color:var(--blue)}
+  .pull{font-family:var(--serif);font-size:20px;line-height:1.75;border-left:3px solid var(--blue);
+        padding:2px 0 2px 16px;margin:18px 0}
+  .pull span{display:block;font-family:var(--sans);font-size:11px;color:var(--faint);margin-top:6px}
+  .note{background:var(--amber-soft);border-left:3px solid var(--amber);padding:12px 15px;margin:16px 0;border-radius:0 3px 3px 0}
+  .note.blue{background:var(--blue-soft);border-color:var(--blue)}
+  .note.green{background:var(--green-soft);border-color:var(--green)}
+  .note b{font-family:var(--serif)}
+  .quote{background:#fff;border:1px solid var(--line);border-radius:3px;padding:11px 14px;margin:12px 0;
+         font-size:13.5px;line-height:1.75}
+  .quote .who{display:block;font-size:10.5px;color:var(--faint);margin-top:5px}
+  ol.steps{padding-left:22px;margin:8px 0}
+  ol.steps li{margin:9px 0}
+  ol.steps b{font-family:var(--serif)}
+  .small{font-size:12px;line-height:1.7}
+  .tiny{font-size:10.5px;line-height:1.65}
+
+  /* graph */
+  .graph-tools{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 10px}
+  .chip{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;
+        padding:5px 11px;font:12px var(--sans);cursor:pointer}
+  .chip:hover,.chip.active{border-color:var(--blue);color:var(--blue);background:var(--blue-soft)}
+  .graph-wrap{position:relative;border:1px solid var(--line);background:#fff;overflow:hidden}
+  .graph-wrap img{display:block;width:100%;height:auto}
+  .node-layer{position:absolute;inset:0}
+  .hotspot{position:absolute;border:0;background:transparent;padding:0;margin:0;cursor:pointer;
+           border-radius:3px;transition:background .12s,box-shadow .12s}
+  .hotspot:hover,.hotspot:focus{background:rgba(47,93,138,.10);box-shadow:inset 0 0 0 2px rgba(47,93,138,.65);outline:none}
+  .hotspot.active{background:rgba(47,93,138,.14);box-shadow:inset 0 0 0 2px var(--blue)}
+  .node-detail{border:1px solid var(--line);border-top:0;background:#fff;padding:14px 16px;min-height:118px}
+  .node-detail .top{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+  .node-detail .id{font-family:var(--serif);font-size:19px;color:var(--blue)}
+  .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 8px;
+       font-size:10.5px;color:var(--muted);background:#faf8f2}
+  .node-detail h4{font-family:var(--serif);font-size:16px;margin:5px 0 3px}
+  .node-detail .q{font-size:12.5px;line-height:1.7;color:#39424e;margin-top:5px}
+  .node-detail .why{font-size:11.5px;color:var(--muted);margin-top:4px}
+
+  /* clash */
+  .clash{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+  .clash-row{display:grid;grid-template-columns:1fr 82px 1fr;gap:10px;align-items:stretch;
+             border:1px solid var(--line);background:#fff;border-radius:4px;padding:0;cursor:pointer;
+             text-align:left;font-family:var(--sans)}
+  .clash-row:hover,.clash-row.open{border-color:var(--blue);box-shadow:0 0 0 2px rgba(47,93,138,.08)}
+  .clash-row .side{padding:10px 12px;font-size:12.5px;line-height:1.65}
+  .clash-row .side b{display:block;font-size:11px;color:var(--faint);font-weight:600;margin-bottom:2px}
+  .clash-row .mid{display:flex;align-items:center;justify-content:center;border-left:1px dashed var(--line);
+                  border-right:1px dashed var(--line);font-size:10.5px;color:var(--muted);text-align:center}
+  .clash-row .mid .tag{border-color:#c9d5e2;color:var(--blue);background:var(--blue-soft)}
+  .clash-row.unanswered .mid .tag{border-color:#d4d7dc;color:var(--faint);background:#f0f1f3}
+  .clash-detail{display:none;border:1px solid var(--line);border-top:0;background:#fff;padding:13px 15px;margin-top:-4px;border-radius:0 0 4px 4px}
+  .clash-detail.open{display:block}
+  .clash-detail .q{font-size:12.5px;line-height:1.7;margin:5px 0}
+  .clash-detail .who{font-size:10.5px;color:var(--faint)}
+
+  .bar{display:flex;height:14px;border-radius:2px;overflow:hidden;border:1px solid var(--line);background:#fff}
+  .bar span{display:block;height:100%}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:10.5px;color:var(--muted);margin-top:4px}
+  .legend i{display:inline-block;width:8px;height:8px;border-radius:1px;margin-right:4px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px 14px}
+  .card h4{font-family:var(--serif);font-size:14px;margin:0 0 4px}
+  .card p{margin:3px 0;font-size:12.5px;line-height:1.7}
+  .footer{padding:24px 44px;color:var(--faint);font-size:11px;line-height:1.7;border-top:1px solid var(--line)}
+  .footer a{color:var(--blue);text-decoration:none}
+  .pill{display:inline-block;background:var(--blue-soft);color:var(--blue);border:1px solid #c9d5e2;
+        border-radius:999px;padding:3px 10px;font-size:11px}
+  @media (max-width:720px){
+    .wrap{padding:0 0 40px}
+    header.hero,section.block{padding:26px 20px}
+    .footer{padding:20px}
+    h1{font-size:27px}
+    .lead{font-size:17px}
+    .clash-row{grid-template-columns:1fr;gap:0}
+    .clash-row .mid{border-left:0;border-right:0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:4px}
+    .two{grid-template-columns:1fr}
+    nav .inner{padding:8px 14px;gap:10px}
+  }
+</style>
+</head>
+<body>
+<nav><div class="inner">
+  <a href="#intro">开场</a>
+  <a href="#graph">论证图（可点击）</a>
+  <a href="#argument">论证线 / 辩题</a>
+  <a href="#clash">交锋图（可点击）</a>
+  <a href="#language">语言</a>
+  <a href="#next">下一场</a>
+</div></nav>
+
+<div class="wrap">
+
+  <header class="hero paper" id="intro">
+    <div class="kicker">A note on your speech · 网页互动版</div>
+    <h1>你的这场辩论</h1>
+    <div class="sub">OO1 · 反对党领袖 · “The house would reform Gaokao”</div>
+    <div class="meta">
+      <span><b>7:00</b> 发言</span>
+      <span><b>1,075</b> 词</span>
+      <span><b>31</b> 个论证节点</span>
+      <span><b>6</b> 条论点线</span>
+      <span><b>17</b> 条链 · <b>6</b> 条完整</span>
+      <span><b>5</b> 个 impact</span>
+    </div>
+
+    <p class="lead">你先用一句话把动议推开：“这个动议从一开始就不平衡。”然后你给反方列了三项任务：证明改革不可行、不必要、趋势会坏。接下来，你把最多的时间放在学生身上：换考试、重备考、压力叠加、试点不公、首批学生像实验鼠。最后，你用一句“即使改革有好处，好处也不足以压过坏处”收住，把结论落在“稳定”上。</p>
+
+    <p>这条路径是清楚的。你不是在堆点，而是在搭一个反方案：先立框架，再逐条展开，最后收束。下面我会沿着你实际说过的顺序，告诉你哪些地方已经站住了，哪些地方还差一句话。它不给你打分，也不判断你赢没赢；它只把你这七分钟里已经做出来的东西，摊开给你看。</p>
+
+    <div class="pull">如果只记一句话：你的“学生压力”线已经是一条完整的论证；你的另外两条线，还差最后一步。<span>本场复盘 · 核心判断</span></div>
+
+    <h3>先记住三件事</h3>
+    <ol class="steps">
+      <li><b>你最强的一条线，是学生压力。</b>从“换考试”到“重备考”，再到“学生受损”，最后进主结论 #29。它有具体的人、有机制、有后果。</li>
+      <li><b>你的可行性线和不平等线，都停在了“反方要证明什么”。</b>它们接到了 #6/#8 两个 burden 节点，而不是“所以谁受损”。这不是你没讲，是最后一步没接上。</li>
+      <li><b>你几乎没有点名回应首相。</b>你回应了，但回应藏在你的建构里；裁判要自己把两句话对上。</li>
+    </ol>
+
+    <div class="note blue small">
+      <b>网页版可以做什么：</b>下面第二张图是<strong>可点击的完整论证展开</strong>，点任意节点看原文；第四张是<strong>交锋图</strong>，点一行看双方原句。PDF 里只放静态论证图，不渲染交锋图。
+    </div>
+  </header>
+
+  <section class="block paper" id="graph">
+    <h2>先看这张图：你的论证骨架</h2>
+    <p class="muted" style="margin-top:2px">从上往下，是你说话的先后；从左往右，是一条论点内部的推理。点任意卡片，下面会显示它的原文和位置。</p>
+
+    <div class="graph-tools">
+      <button class="chip active" data-lane="all">全部</button>
+      <button class="chip" data-lane="学生压力">学生压力</button>
+      <button class="chip" data-lane="可行性">可行性</button>
+      <button class="chip" data-lane="不平等">不平等</button>
+      <button class="chip" data-lane="利弊权衡">利弊权衡</button>
+      <button class="chip" data-lane="现状可取">现状可取</button>
+      <a class="chip" href="graphs/oo1-lanes.html" target="_blank" rel="noopener">打开原版交互图 ↗</a>
+    </div>
+
+    <div class="graph-wrap">
+      <img src="assets/oo1-graph.svg" alt="OO1 B 版论证推进图">
+      <div class="node-layer" id="node-layer"></div>
+    </div>
+    <div class="node-detail" id="node-detail">
+      <div class="top"><span class="id">点一个节点</span><span class="tag">C 主张 / R 推理 / E 证据 / I 影响</span></div>
+      <h4>图：31 节点 · 29 边 · 6 条论点线 + 开场</h4>
+      <p class="small muted">点卡片看原文；点上面的泳道按钮看该线汇总；点“打开原版交互图”可以看完整版（支持拖动、中英文标签切换）。</p>
+    </div>
+
+    <p style="margin-top:16px"><b>看图时，注意三处。</b></p>
+    <p><b>第一处，02 学生压力线。</b>它从 #14/#15/#17/#18/#19 汇到 #16，再进 #29。这是全图唯一一条既有多个 impact、又直接进主结论的线。</p>
+    <p><b>第二处，01 可行性线和 03 不平等线。</b>它们都走了很长，但最后接到了 #6 和 #8——这两个节点不是 impact，是“反方须证什么”。所以图上看起来像断线。尤其是不平等线：你在 #24 说了“最缺资源的学生会被排除在高考之外”，这是一个 impact，但它被接回了 #21 和 #8，没有接到结论。</p>
+    <p><b>第三处，05 利弊权衡。</b>整张图里只有 #28 一个节点，22 个词。它是你全场唯一一次明确的比较。它很重要，但它太短了，短到没有告诉裁判“在哪个轴上比较”。</p>
+
+    <div class="note small"><b>看图的小提醒：</b>不要用节点多少来判断论证好坏。这张图是 31 个节点，是因为分析把句子切得比较细；换一种切法，可能是 12 个节点。图的价值在“链有没有接上”，不在“点有多少”。</div>
+  </section>
+
+  <section class="block paper" id="argument">
+    <h2>你的论证线：一条已经站住，两条还差一步</h2>
+
+    <p>先说站住的那条。你的学生压力线，从“换考试”开始，走到“学生要重新准备”，再走到“压力叠加”，最后落到“学生受损”。你在 #19 说，首批经历改革的学生会像实验室里的老鼠，因为要面对很多不确定和混乱。这句话有具体的人（首批学生）、有机制（换考试 → 重备考）、有后果（不确定、混乱），而且它最后进了主结论 #29。这是一条完整的论证。</p>
+
+    <div class="quote">“Even if the reform is done well and gradually, the first cohort of students that experiences the reform will be like laboratory mice because those students face a lot of uncertainty and confusion.”<span class="who">#19 · 学生压力线</span></div>
+
+    <p>再说差一步的两条。可行性线从“改革是自上而下”走到“多层级都要变”，再到“周期长、成本高”。你在 #13 把成本讲得很清楚：时间、钱、人力、资源。但你没有说这个成本落在谁身上、有多大、多久。所以图上它接到了 #6“反方须证改革不可行”，而不是一个 impact。读者会问：所以呢？改革难，难对谁意味着什么？</p>
+
+    <p>不平等线更可惜。#24 已经是一个 impact：“最缺资源的学生会被排除在高考之外。”这句话有你想要的具体群体，也有后果。但图上它接到 #21“最大问题是不平等”，再接到 #8“反方须证趋势及其危害”。于是这条线被标成“断”。这不是你没讲，是你没把它接到结论上。</p>
+
+    <div class="note"><b>你可以试一下：</b>给 #13 补一句 impact，按五个空写——谁、多少人、多严重、多快、可不可逆。然后把 #24 直接接到 #29，或者在 #21 后面加一句：“所以改革会让最弱势的学生失学，这构成反对改革的独立理由。”下一场，每条线的最后一句都问一遍这五个空。</div>
+
+    <h2 style="margin-top:30px">你在争什么：辩题理解</h2>
+
+    <p>这场动议是“是否改革高考”，但你的主结论是“稳定应该成为学生最重要的考量”。这两者之间需要一步桥：为什么稳定比改革收益更重要？你在 #30 说了这一步——“如果改革让学生更焦虑，那么稳定就应成为最重要的事。”但你没有论证它。它像一个默认的前提：压力变大，稳定就自动优先。对手最该攻击的，就是这一步。</p>
+
+    <p>你还设了三个 burden：不可行、不必要、趋势会坏。三个都说得很清楚，但三个都是你宣布的，没有回到动议文本：动议问的是什么？为什么这三项能决定胜负？在 BP 里，burden 要么由动议蕴含，要么由具体分析建立；只说“你有三个 burden”，本身不构成 burden。</p>
+
+    <p>你对“改革”的具体内容也没有定义。你区分了三种实施方式——试点、全面、渐进——但没有说“改革”指哪一类改革：是改考试科目，还是改录取方式，还是改命题内容？你提到了 8 类 stakeholder，这是好的；但“大学”只出现 2 次，“高考”在转写里还被听成了 godfather 和 golf。你对“谁受影响”很清楚，对“改什么”还不够清楚。</p>
+
+    <div class="note"><b>你可以试一下：</b>开场加一句定义——“By reform I mean X, not Y.”然后每个 burden 对应动议的一个条款：“The motion asks whether…, so we must prove…”最后在主结论前加一句政策句：“Therefore we should not adopt this reform.”三句话，就能把“稳定”接回“高考”。</div>
+  </section>
+
+  <section class="block paper" id="clash">
+    <h2>你有没有接住对方</h2>
+    <p>首相的立论有四件事：现行制度选不出大学真正需要的人；分数导向伤害学生心理健康；资源不平等；以及“我们的方案能提供更多信息”。你回应了其中三件：心理健康、不平等、方案对比。“信息不完整”这一条，你没有回应。</p>
+    <p>下面这张<strong>交锋图</strong>是网页版独有的（PDF 里不渲染）。点一行，看双方原句和回应类型。</p>
+
+    <div class="clash" id="clash-list">
+      <button class="clash-row unanswered" data-key="info">
+        <div class="side"><b>OG1 #3 · 首相</b>现行制度选不出大学真正需要的人（信息不完整）</div>
+        <div class="mid"><span class="tag">未回应</span></div>
+        <div class="side"><b>OO1</b>没有可识别的回应</div>
+      </button>
+      <button class="clash-row" data-key="stress">
+        <div class="side"><b>OG1 #13 / #23 · 首相</b>分数导向伤害心理健康；多维度评估会降低压力</div>
+        <div class="mid"><span class="tag">clash</span></div>
+        <div class="side"><b>OO1 #16</b>改革会让学生更难受；压力叠加</div>
+      </button>
+      <button class="clash-row" data-key="ineq">
+        <div class="side"><b>OG1 #14 · 首相</b>现行制度资源不平等</div>
+        <div class="mid"><span class="tag">clash</span></div>
+        <div class="side"><b>OO1 #19 / #23</b>改革会加剧不平等；最缺资源的学生被排除</div>
+      </button>
+      <button class="clash-row" data-key="compare">
+        <div class="side"><b>OG1 #27 · 首相</b>现行制度信息不完整，我们的方案能提供更多信息</div>
+        <div class="mid"><span class="tag">weigh</span></div>
+        <div class="side"><b>OO1 #28 / #30</b>即使有好处，也不足以压过坏处</div>
+      </button>
+    </div>
+    <div class="clash-detail" id="clash-detail"></div>
+
+    <p style="margin-top:14px">你有一个很漂亮的 clash：首相在 #23 预判了反对党的攻击——“看更多维度会降低压力。”你直接说：“改革会让学生更难受。”这是对同一件事的相反判断。但你从头到尾没有说“你刚才说……”，所以这个 clash 在场上没有那么响。</p>
+    <p>再举一个。首相说现行制度资源不平等；你说改革会加剧不平等。这也是 clash，而且是一个 turn 的方向：对方说现状不平等，你说改革更不平等。但同样，你没有点名。你有 4 次可识别的回应，0 次明确引用；回应相关的话大约 190 词，占 17.7%。这不是说你没回应，而是说你的回应藏在建构里。</p>
+
+    <div class="note"><b>你可以试一下：</b>开头 60–90 秒，用“They said X; we respond Y”点名回应首相的两个 claim。每次回应前先想类型：deny（否认）、undercut（抽掉前提）、turn（反用论据）、weigh（承认但比较上更小）。你这场用了 clash 和 weigh，下一场可以再加一个 undercut。</div>
+
+    <h2 style="margin-top:30px">你的职责：OO1 该做的事</h2>
+    <p>OO1 的第一件事是接住首相，第二件事是立起反方框架，第三件事是给 OO2 留一条能延伸的线。你做了后两件：三项 burden、五条线、五个 impact、清晰的路线图 #5。第一件只做了一半：你回应了 3/4 个 claim，但没有明确引用。为 OO2 留线也做了一半：你留下了不平等和现状两条线，但没有明确说“这条留给我们的第二辩手”。</p>
+
+    <p>时间分配上，你把 20% 给了程序性开场，33% 给了学生压力，21% 给了不平等，12% 给了可行性，9.5% 给了现状，只有 2.4% 给了权衡。把最多时间给最强的一条线，是合理的；但真正决定裁判怎么判的权衡只拿到 2.4%，这会让最后一段少一个“所以判谁”的依据。</p>
+
+    <div class="bar">
+      <span style="width:20%;background:#9aa7b4" title="程序性 20%"></span>
+      <span style="width:33%;background:#b25858" title="学生压力 33%"></span>
+      <span style="width:21%;background:#b98a3d" title="不平等 21%"></span>
+      <span style="width:12%;background:#3f8b7c" title="可行性 12%"></span>
+      <span style="width:9.5%;background:#4a76a8" title="现状 9.5%"></span>
+      <span style="width:2.4%;background:#6f7783" title="权衡 2.4%"></span>
+      <span style="width:2.1%;background:#d9d4ca" title="结论/其他 2.1%"></span>
+    </div>
+    <div class="legend">
+      <span><i style="background:#9aa7b4"></i>程序性 20%</span>
+      <span><i style="background:#b25858"></i>学生压力 33%</span>
+      <span><i style="background:#b98a3d"></i>不平等 21%</span>
+      <span><i style="background:#3f8b7c"></i>可行性 12%</span>
+      <span><i style="background:#4a76a8"></i>现状 9.5%</span>
+      <span><i style="background:#6f7783"></i>权衡 2.4%</span>
+      <span><i style="background:#d9d4ca"></i>结论/其他 2.1%</span>
+    </div>
+
+    <div class="note"><b>你可以试一下：</b>把程序性话语压到 15% 以内；把回应放在前 90 秒；在结尾明确交接一条线——“We leave the inequality extension to our second speaker.” 这三件事都不需要重新写稿，只需要挪一下顺序。</div>
+  </section>
+
+  <section class="block paper" id="language">
+    <h2>语言：你想得很清楚，但有些话可以更省力</h2>
+
+    <p>你这场说了 1,075 个词，用了 309 个不同的词型，TTR 是 0.287，MTLD 是 49.2。平均句长 27.6 个词，近似从句/句 3.62。这些数字说明你能说长句、能展开、能处理“即使……也……”这样的假设。这是很多学生做不到的。</p>
+
+    <p>但你的口头习惯也很明显：“going to be” 22 次，“for example” 20 次，“very” 13 次，“I think” 6 次，“right?” 7 次。它们不是语法错误，只是让听众多等了一会儿。你还有 3 处明显的自我修正，比如“to look like, to look like”。在口语里这很正常；在 7 分钟的立论里，它们会占掉一点本来可以讲机制的时间。</p>
+
+    <p>语法和用法我标了 7 处，都是小地方：“why the reform is no necessity”说成“not necessary”会更自然；“pose on you”换成“impose on you”；“the people … is”改成“are”；“start over again and preparing”改成“and prepare”。这些都不影响理解，但改掉会让句子更干净。</p>
+
+    <p>贴切度上，最典型的是“their world / our world”。你用了很多次，但没有定义。听的人不知道你说的是对方的模型，还是现实世界。另一个是“really, really bad”——它表达的是态度，不是后果；换成“creates additional stress for students”，就把态度变成了可观察的影响。</p>
+
+    <div class="note"><b>你可以试一下：</b>录一段 3 分钟的回答，把“going to be / for example / very”三类各减半（目标 ≤10 / ≤8 / ≤6 次）；举例前加一句“The mechanism is…”，举例后加一句“which means…”；把上面 7 处标注逐句改写，保持原意。</div>
+  </section>
+
+  <section class="block paper" id="next">
+    <h2>下一场，只做三件事</h2>
+    <ol class="steps">
+      <li><b>给每条线补一句 impact。</b>按“谁 / 多少人 / 多严重 / 多快 / 可不可逆”五个空写。先改可行性线的 #13，再把不平等线的 #24 接到 #29。<span class="muted">怎么算做到：6 条线都能指出一个具名群体 + 一个量级词。</span></li>
+      <li><b>开头 90 秒，点名回应首相的两个 claim。</b>用“They said X; we respond Y”。<span class="muted">怎么算做到：明确引用 ≥2 次，覆盖 4/4 个主 claim。</span></li>
+      <li><b>结尾用“Even if they win X, we win on ___ because ___”给 #28 加两条轴。</b>至少写 magnitude 和 reversibility，并对双方各说一句。<span class="muted">怎么算做到：一次比较里有两条轴，能回答“为什么这个轴更重要”。</span></li>
+    </ol>
+
+    <p class="lead" style="font-size:17px">你不需要把这场推翻。你已经有骨架、有最强的一条线、有一个清楚的结尾动作。下一场只是在这三处各补一句话：每条线补一个 impact，开头补两句回应，结尾补两条比较。把这三件事做完，再回来看这张图，它会不一样。</p>
+
+    <div class="note green"><b>最后说明：</b>这份复盘不给你打分，也不判断你赢没赢。它只记录你这七分钟里说过的话，以及还可以往哪里走一步。发音、口音、台风不在本版范围；如果你需要，我们可以另外用音频做一次。</div>
+  </section>
+
+  <div class="footer paper">
+    <b>PDF 版</b>只放静态论证图；<b>网页版</b>可点击节点，查看完整论证展开与交锋图。<br>
+    数据来源：OO1 转写与 B 版论证图（am12-v1 / labels-v1，31 节点）；同场 OG1 对照用于交锋图。交互图原版：<a href="graphs/oo1-lanes.html" target="_blank" rel="noopener">graphs/oo1-lanes.html</a>。
+  </div>
+
+</div>
+
+<script>
+const NODES = [{"id":1,"x":194.0,"y":22.0,"w":168.0,"h":46.0,"label":"动议初始即不平衡","crei":"C","line":"","text":"This debate motion is very unbalanced from the outset because the government bears a very low burden in choosing which education reform the government wants to carry out.","why":"可反驳的总体判断"},{"id":2,"x":638.0,"y":22.0,"w":168.0,"h":46.0,"label":"政府选择改革负担很低","crei":"C","line":"动议不平衡","text":"The government bears a very low burden in choosing which education reform the government wants to carry out.","why":"可被反驳的分论点"},{"id":3,"x":416.0,"y":22.0,"w":168.0,"h":46.0,"label":"政府须论证改革动机与能力","crei":"R","line":"动议不平衡","text":"Even though the government has the authority to characterize the reform model, the government cannot be as creative as the government wants when defining what the reform will look like; the government still has to defend why the government has the incentive and the capability to carry out the reform in the manner that the government itself characterizes.","why":"解释政府仍受举证约束"},{"id":4,"x":194.0,"y":80.0,"w":168.0,"h":46.0,"label":"否则改革方案空想化","crei":"R","line":"动议不平衡","text":"Otherwise, the reform plan will exist in a vacuum and will be merely utopian.","why":"由前提出发的推论"},{"id":5,"x":22.0,"y":152.0,"w":1324.0,"h":44.0,"label":"反方须证三项举证责任","crei":"C","line":"反方举证责任","text":"The opposition must prove three burdens in order to win this debate.","why":"设定反方论证义务的主张"},{"id":6,"x":1082.0,"y":220.0,"w":168.0,"h":46.0,"label":"反方须证改革不可行","crei":"C","line":"反方举证责任","text":"The first burden the opposition must prove is why the reform is not feasible.","why":"列举举证责任之一"},{"id":7,"x":638.0,"y":900.0,"w":168.0,"h":46.0,"label":"反方须证改革不必要","crei":"C","line":"反方举证责任","text":"The second burden the opposition must prove is why the reform is not necessary.","why":"列举举证责任之一"},{"id":8,"x":638.0,"y":654.0,"w":168.0,"h":46.0,"label":"反方须证趋势及其危害","crei":"C","line":"反方举证责任","text":"The third burden the opposition must prove is what the likely trend of the reform is and why that trend will be bad.","why":"列举举证责任之一"},{"id":9,"x":194.0,"y":220.0,"w":168.0,"h":46.0,"label":"教育改革是自上而下推行","crei":"R","line":"可行性","text":"Education reform is top-down: the government makes changes, and everyone else must make changes accordingly.","why":"提供可行性推理的机制前提"},{"id":10,"x":860.0,"y":220.0,"w":168.0,"h":46.0,"label":"改革可行性相对较低","crei":"C","line":"可行性","text":"Therefore, the feasibility of the education reform will be relatively low.","why":"由机制推出的结论"},{"id":11,"x":638.0,"y":220.0,"w":168.0,"h":46.0,"label":"人口多教育系统复杂","crei":"E","line":"可行性","text":"China has a very large population and a very complicated education system; when a small change is made, a huge number of people must change accordingly.","why":"可核查的中国国情事实"},{"id":12,"x":416.0,"y":220.0,"w":168.0,"h":46.0,"label":"多层级主体均须相应改变","crei":"R","line":"可行性","text":"The Ministry of Education must change policies, school administrations must change textbooks and curricula, students must change accordingly, and tutoring institutions and school administration processes must change as well.","why":"机制步骤：多层级主体都要相应改变，属于推理不是外部证据"},{"id":13,"x":194.0,"y":278.0,"w":168.0,"h":46.0,"label":"改革周期长转型成本高","crei":"R","line":"可行性","text":"This means the reform will be a very long process that takes a lot of time, money, manpower, and resources; all of these constitute a high transition cost.","why":"由多主体变动推出成本"},{"id":14,"x":194.0,"y":350.0,"w":168.0,"h":46.0,"label":"学生须重备新考试增压力","crei":"R","line":"学生压力","text":"Students will be more stressed because students have spent time preparing for one set of tests that had not been reformed, and then the school changes the whole system and students have to prepare for a new set of systems, which gives students additional stress.","why":"解释改革如何增加学生压力"},{"id":15,"x":194.0,"y":408.0,"w":168.0,"h":46.0,"label":"改革叠加新技能学习压力","crei":"R","line":"学生压力","text":"Under the current system, the stress of getting high scores remains the same; when a reform occurs, students have the additional stress of learning, for example, journalism skills and speaking skills.","why":"解释压力叠加机制"},{"id":16,"x":416.0,"y":350.0,"w":168.0,"h":46.0,"label":"改革对学生本身很不利","crei":"C","line":"学生压力","text":"The education reform will be really, really bad for students themselves.","why":"可反驳的负面结论"},{"id":17,"x":194.0,"y":466.0,"w":168.0,"h":46.0,"label":"试点改革对同年考生不公","crei":"I","line":"学生压力","text":"If the reform is carried out as a trial, for example with Shanghai implementing the reform first, then the reform will probably be unfair to other regions because students in the same year who are admitted to university on the same score basis are treated unfairly.","why":"落到学生群体的不公平后果"},{"id":18,"x":194.0,"y":524.0,"w":168.0,"h":46.0,"label":"全面改革对下届考生不公","crei":"I","line":"学生压力","text":"If the reform is a full reform, for example with all of China changing the system, the reform will be unfair to the next year of students because those students spent all their time preparing for the current test and then the government suddenly changes the test; those students have to start over and adapt to a new set of rules.","why":"落到学生群体的不公平后果"},{"id":19,"x":194.0,"y":582.0,"w":168.0,"h":46.0,"label":"首批改革学生如实验鼠","crei":"I","line":"学生压力","text":"Even if the reform is done well and gradually, the first cohort of students that experiences the reform will be like laboratory mice because those students face a lot of uncertainty and confusion.","why":"落到首批学生的后果"},{"id":20,"x":638.0,"y":350.0,"w":168.0,"h":46.0,"label":"焦虑学生最不需额外不确定","crei":"R","line":"学生压力","text":"Added uncertainty is the last thing that anxious students want because students already have enough stress preparing for the gaokao, a very complicated and competitive examination, and students also have additional stress preparing for new reform models.","why":"解释不确定性为何加重压力"},{"id":21,"x":416.0,"y":654.0,"w":168.0,"h":46.0,"label":"改革最大问题是不平等","crei":"C","line":"不平等","text":"The biggest problem that the education reform brings is inequality.","why":"可反驳的核心判断"},{"id":22,"x":194.0,"y":654.0,"w":168.0,"h":46.0,"label":"富校富人资源多适应快","crei":"R","line":"不平等","text":"Rich schools and rich people can adapt faster to the reform because rich schools and rich people have a lot of resources; rich schools and rich people can afford tutors and have many people helping them adapt to the new reform.","why":"解释资源差异导致适应差异"},{"id":23,"x":194.0,"y":712.0,"w":168.0,"h":46.0,"label":"穷校农村缺能力难快变","crei":"R","line":"不平等","text":"In poor schools and rural areas, students and teachers only know what the current textbooks look like; poor schools and rural areas do not have the ability to change quickly because their teachers also do not know what the reform will look like.","why":"解释资源匮乏导致适应慢"},{"id":24,"x":194.0,"y":770.0,"w":168.0,"h":46.0,"label":"最缺资源学生被排除高考","crei":"I","line":"不平等","text":"Students with the least resources will be simply excluded from the gaokao system, which is principally wrong because the gaokao system is meant to be the most unified and most standardized system, one that does not look at how rich or poor a student is or how many skills or tutors a student has.","why":"落到弱势学生的后果"},{"id":25,"x":194.0,"y":828.0,"w":168.0,"h":46.0,"label":"富人可请家教预测改革","crei":"R","line":"不平等","text":"Inequality is a very big problem on the opposition side of the debate because rich people can get tutors to predict what the reform will be like next year, while poor people do not have the ability to do that.","why":"解释不平等加剧的机制"},{"id":26,"x":416.0,"y":900.0,"w":168.0,"h":46.0,"label":"现状虽不完美却最不不公","crei":"C","line":"现状可取","text":"The opposition proves why the status quo is good enough because even if the current government system is not perfect, the current system is proven to be already suitable in the status quo, and the current system is the least unjust way of facing inequality because the current system focuses only on academic scores.","why":"可反驳的现状辩护结论"},{"id":27,"x":194.0,"y":900.0,"w":168.0,"h":46.0,"label":"高考无需额外补课即可升学","crei":"E","line":"现状可取","text":"Students do not have to take extra classes in order to get admitted to a university under the gaokao, in contrast to what is already seen in, for example, U.S. school admissions.","why":"可核查的制度对比事实"},{"id":28,"x":194.0,"y":972.0,"w":168.0,"h":46.0,"label":"改革收益不抵其害","crei":"C","line":"利弊权衡","text":"Even if the education reform is beneficial, the benefits of the reform are not enough to outweigh the harms of the reform.","why":"可反驳的利弊权衡结论"},{"id":29,"x":22.0,"y":1044.0,"w":1324.0,"h":54.0,"label":"稳定应成为学生首要考量","crei":"C","line":"主结论","text":"Students will still be more stressed on the opposition side of the debate, and therefore stability should be the most important thing for students and stakeholders.","why":"全篇主结论"},{"id":30,"x":638.0,"y":408.0,"w":168.0,"h":46.0,"label":"压力增大则稳定优先","crei":"R","line":"学生压力","text":"If students will be more stressed under the reform, then stability should be the most important thing for students and stakeholders.","why":"由压力推出稳定优先的推理"},{"id":31,"x":638.0,"y":466.0,"w":168.0,"h":46.0,"label":"学生压力增大构成改革之害","crei":"I","line":"学生压力","text":"Increased stress on students is a harm that counts against adopting the reform.","why":"作为利弊权衡中的具体危害"}];
+
+const laneNames = {
+  "学生压力":"02 学生压力",
+  "可行性":"01 可行性",
+  "不平等":"03 不平等",
+  "利弊权衡":"05 利弊权衡",
+  "现状可取":"04 现状可取",
+  "反方举证责任":"路线图 · 三项 burden",
+  "动议不平衡":"00 开场 · 动议不平衡",
+  "主结论":"主结论"
+};
+const LANE_TEXT = {
+  "all":"全部 · 31 节点 / 29 边 / 6 条论点线 + 开场。点任意节点看原文；点泳道按钮看该线汇总。",
+  "学生压力":"02 学生压力 · 9 节点 / 33% 篇幅。#14/#15/#17/#18/#19 → #16 → #29；#31 → #29。唯一一条既有多个 impact、又直接进主结论的线。",
+  "可行性":"01 可行性 · 6 节点 / 12% 篇幅。#9 → #10 → #11 → #12 → #13 → #6（burden）。#13 讲了成本，但成本落在谁身上、多大、多久没有说。",
+  "不平等":"03 不平等 · 6 节点 / 21% 篇幅。#22/#23/#24/#25 → #21 → #8（burden）。#24 已经是 impact，但被接回 #21 → #8，所以链条显示为“断”。",
+  "利弊权衡":"05 利弊权衡 · 1 节点 / 2.4% 篇幅。#28 → #29；22 个词。没有 magnitude / probability / timeframe / reversibility 任何一条轴。",
+  "现状可取":"04 现状可取 · 3 节点 / 9.5% 篇幅。#27 → #26 → #7（burden）。"
+};
+
+const layer = document.getElementById('node-layer');
+const panel = document.getElementById('node-detail');
+const hotspots = [];
+
+function esc(s){ return (s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+NODES.forEach(n => {
+  const b = document.createElement('button');
+  b.className = 'hotspot';
+  b.type = 'button';
+  b.style.left = (n.x / 1368 * 100) + '%';
+  b.style.top = (n.y / 1120 * 100) + '%';
+  b.style.width = (n.w / 1368 * 100) + '%';
+  b.style.height = (n.h / 1120 * 100) + '%';
+  b.title = '#' + n.id + ' ' + n.label;
+  b.addEventListener('click', () => showNode(n, b));
+  b.addEventListener('mouseenter', () => { b.setAttribute('aria-label', '#' + n.id + ' ' + n.label); });
+  layer.appendChild(b);
+  hotspots.push({n, b});
+});
+
+function showNode(n, btn){
+  hotspots.forEach(x => x.b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const lane = n.line || (n.id <= 4 ? '开场' : (n.id === 29 ? '主结论' : ''));
+  panel.innerHTML = `
+    <div class="top">
+      <span class="id">#${n.id}</span>
+      <span class="tag">${esc(n.crei)} · ${n.crei==='C'?'主张':n.crei==='R'?'推理':n.crei==='E'?'证据':'影响'}</span>
+      ${lane ? `<span class="tag">${esc(laneNames[lane] || lane)}</span>` : ''}
+    </div>
+    <h4>${esc(n.label)}</h4>
+    <div class="q">原文：${esc(n.text)}</div>
+    ${n.why ? `<div class="why">标注：${esc(n.why)}</div>` : ''}
+  `;
+}
+
+document.querySelectorAll('.chip[data-lane]').forEach(chip => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.chip[data-lane]').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    const lane = chip.dataset.lane;
+    hotspots.forEach(x => x.b.classList.remove('active'));
+    panel.innerHTML = `
+      <div class="top"><span class="id">${lane === 'all' ? '全部' : laneNames[lane] || lane}</span><span class="tag">泳道汇总</span></div>
+      <h4>${lane === 'all' ? '31 节点 · 29 边 · 6 条论点线 + 开场' : laneNames[lane] || lane}</h4>
+      <p class="small muted">${esc(LANE_TEXT[lane] || '')}</p>
+    `;
+  });
+});
+
+/* Clash map */
+const CLASH = {
+  info: {
+    type: '未回应',
+    og: 'OG1 #3：现行制度选不出大学真正需要的人；信息不完整。',
+    oo: 'OO1 没有可识别的回应。你的可行性、学生压力、不平等三条线，都没有直接处理“信息不完整”这个 claim。',
+    note: 'unanswered'
+  },
+  stress: {
+    type: 'clash',
+    og: 'OG1 #13 / #23：分数导向伤害心理健康；多维度评估会降低压力。',
+    oo: 'OO1 #16：改革会让学生更难受；换考试、重备考、压力叠加。',
+    note: '这是对同一件事的相反判断：对方说“多维度会降压力”，你说“改革会加压力”。你没有点名，所以裁判要自己把两句话对上。'
+  },
+  ineq: {
+    type: 'clash',
+    og: 'OG1 #14：现行制度资源不平等，穷校/农村学生吃亏。',
+    oo: 'OO1 #19 / #23：改革会加剧不平等；富校富人适应快，最缺资源的学生被排除。',
+    note: '这是一个 turn 的方向：对方说现状不平等，你说改革更不平等。同样没有点名。'
+  },
+  compare: {
+    type: 'weigh',
+    og: 'OG1 #27：现行制度信息不完整，我们的方案能提供更多信息。',
+    oo: 'OO1 #28 / #30：即使改革有好处，也不足以压过坏处；稳定优先。',
+    note: '这是 weigh：承认对方有收益，但比较上更小。问题是你没有给出比较的轴（magnitude / probability / timeframe / reversibility）。'
+  }
+};
+const clashDetail = document.getElementById('clash-detail');
+document.querySelectorAll('.clash-row').forEach(row => {
+  row.addEventListener('click', () => {
+    const key = row.dataset.key;
+    const d = CLASH[key];
+    document.querySelectorAll('.clash-row').forEach(r => r.classList.remove('open'));
+    row.classList.add('open');
+    clashDetail.classList.add('open');
+    clashDetail.innerHTML = `
+      <div class="top"><span class="tag">${esc(d.type)}</span></div>
+      <div class="q"><b>首相：</b>${esc(d.og)}</div>
+      <div class="q"><b>你：</b>${esc(d.oo)}</div>
+      <div class="who">${esc(d.note)}</div>
+    `;
+  });
+});
+</script>
+</body>
+</html>

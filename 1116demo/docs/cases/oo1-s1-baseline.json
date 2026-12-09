@@ -1,0 +1,954 @@
+{
+  "text": "I believe this is a very unbalanced motion from the very start because the government has a very low burden in choosing which reform they want to carry out. But even though the government has the fiat to, for example, characterize the model, they cannot be as creative as they want when defining what the reform is going to look like. to look like, they still have to defend why the government has the incentive and the capability to carry out in the matter that they characterize themselves. Otherwise, everything is going to be in vacuum and just in utopia. The rebuttals will be integrated into my speech. On top of that, there are three things that opposition has to prove or the three burdens that opposition has to prove in order to win this debate. Number one, why reform is not feasible. Number two, why the reform is no necessity. And number three, what is the likely trend of the reform and why is it going to be bad. The first thing we need to make clear is that reform is top down, right? The government makes changes and everyone needs to make changes accordingly. Therefore, this means that the feasibility is going to be relatively low. Why is that? Because China has a very large demographic, it's a very complicated bill call system. When there's a small change, you have to have a huge number of people changing accordingly. This means, for example, the Ministry of Education changing policies, school administration changing textbooks, curriculum, students changing accordingly also tutoring institutions changing and school administration process changing as well this means you're going to be a very long period process is going to take a lot of time money manpower resources all these going to be a high transition cost students are going to be more stressed in their world because they have spent time preparing for one set of tests that have not been reformed in the first and then the school changes the whole system they have to prepare a new set of systems and therefore it's going to give them additional stress because in true world the stress for getting high scores is going to be the same in their world when there's a reform you have an additional stress that you have to for example learn for example like journalism skills you have to learn for example speaking skills which according to you why later is going to be a very bad thing for students themselves it's going to be really really bad right i think three consequences you're going to probably face number one if it's supposed to be carried out in trial for example like shanghai is going to do it first, then it's probably going to be unfair to other regions because when you're in the same year and you're going to be admitted to university in the same, like for example, score, it's unfair to other students. Number two, that's going to be a full reform, for example, whole China is going to change it, it's going to be unfair to the next year of students because they also spend all their time preparing for this test and then suddenly you change it, they're going to have to start over again and preparing for a new set of rules they have to adapt to because the reform has happened right number three even if it's going to be done well and done gradually people the people that for example like the first cohort that's going to like for example relive the reform is going to be like lab vise right because those first ones they're going to face a lot of uncertainty a lot of confusion and this is the last thing that anxious students want because they already have enough stress for trying to prepare for golf because it's a very complicated and competitive thing, they also have additional stress to prepare for new reform models that government tries to pose on you. I think the biggest problem this brings is inequality, right? I think rich schools and rich people, they can adapt faster because they have a lot of resources. They can, for example, afford tutors. They can have a lot of people, for example, trying to help them adapt to the new reform. However, in poor schools and rural areas, They're the ones who only know what the textbooks look like. They're the ones who do not have the ability to change, for example, very quickly because their teachers also don't know what the reform is going to be looking like. They're the ones with the least resources are going to be, for example, simply excluded from the godfather system, which actually is principally wrong because the godfather system is in turn to be the most unified, the most standardized one. that does not look at, for example, how rich you are, how poor you are, how many skills you have or how many tutors you can get from the very start, right? I think inequality is a very big problem on their side of health because on their side of health, rich people can get tutors to, for example, predict what the reform is going to be like next year or the new, for example, like reform is going to be next year. On our side of health, the poor people do not have the ability to do that. I think there are forcible ways at the end of the day. I think number one, we prove to you why the status quo is good enough because, for example, even if a government system is not perfect, it's proven to be already suitable in the status quo. And it's the least unjust way facing inequality, right? Because you only focus on academic scores. You don't have to go to, for example, go to classes in order to get admitted to a university, which is already seen in, for example, U.S. school admissions. We prove to you even if it's going to be beneficial, even if the reform is going to be beneficial, it's not enough to outweigh the harms. The students are still going to be more stressed on their side of health, and therefore stability should be the most important thing for students at the stakeholders. Oh, thank you. That would save me a bit. Okay, and the options are...",
+  "variant": "baseline",
+  "result": {
+    "speaker": "OO1",
+    "side": "opp",
+    "speech_type": "立论",
+    "motion": "The house would reform Gaokao",
+    "structure": {
+      "step1_argumentative_components": [
+        {
+          "id": 1,
+          "text": "This is a very unbalanced motion from the very start because the government has a very low burden in choosing which reform they want to carry out.",
+          "role": "major_claim",
+          "note": "Overarching thesis that the motion is unbalanced due to low government burden.",
+          "explicit": true
+        },
+        {
+          "id": 2,
+          "text": "The government has a very low burden in choosing which reform they want to carry out.",
+          "role": "premise",
+          "note": "Reason supporting the claim that the motion is unbalanced.",
+          "explicit": true
+        },
+        {
+          "id": 3,
+          "text": "Even though the government has the fiat to characterize the model, they cannot be as creative as they want when defining the reform; they still have to defend why the government has the incentive and capability to carry out the reform as characterized—otherwise everything is in a vacuum and just utopia.",
+          "role": "premise",
+          "note": "Qualifies the government's freedom, supporting the unbalanced-motion claim.",
+          "explicit": true
+        },
+        {
+          "id": 4,
+          "text": "Otherwise, everything is going to be in vacuum and just in utopia.",
+          "role": "premise",
+          "note": "Consequence-based support for requiring the government to defend incentive and capability.",
+          "explicit": true
+        },
+        {
+          "id": 5,
+          "text": "There are three burdens the opposition must prove to win: (1) why reform is not feasible, (2) why reform is not a necessity, and (3) what the likely trend of the reform is and why it will be bad.",
+          "role": "other",
+          "note": "Framing/structural statement setting up the opposition's burden structure.",
+          "explicit": true
+        },
+        {
+          "id": 6,
+          "text": "Why reform is not feasible.",
+          "role": "other",
+          "note": "First burden assigned to opposition (framing).",
+          "explicit": true
+        },
+        {
+          "id": 7,
+          "text": "Why the reform is no necessity.",
+          "role": "other",
+          "note": "Second burden assigned to opposition (framing).",
+          "explicit": true
+        },
+        {
+          "id": 8,
+          "text": "What is the likely trend of the reform and why is it going to be bad.",
+          "role": "other",
+          "note": "Third burden assigned to opposition (framing).",
+          "explicit": true
+        },
+        {
+          "id": 9,
+          "text": "Reform is top-down: the government makes changes and everyone must change accordingly. China has a very large demographic and complicated system, so a small change forces a huge number of people to change—e.g., the Ministry of Education changing policies, school administrations changing textbooks and curriculum, students changing, tutoring institutions changing, and school processes changing. This means a very long process taking time, money, manpower, and resources—all high transition costs—so feasibility is relatively low.",
+          "role": "premise",
+          "note": "Definitional premise establishing the top-down nature of reform.",
+          "explicit": true
+        },
+        {
+          "id": 10,
+          "text": "Therefore, the feasibility is going to be relatively low.",
+          "role": "claim",
+          "note": "Intermediate claim about low feasibility, supported by top-down nature and demographic complexity.",
+          "explicit": true
+        },
+        {
+          "id": 11,
+          "text": "China has a very large demographic and a very complicated system; when there's a small change, a huge number of people must change accordingly.",
+          "role": "premise",
+          "note": "Supports the low-feasibility claim via scale and complexity.",
+          "explicit": true
+        },
+        {
+          "id": 12,
+          "text": "The Ministry of Education changing policies, school administration changing textbooks and curriculum, students changing, tutoring institutions changing, and school administration processes changing.",
+          "role": "premise",
+          "note": "Illustrates the cascading changes required, supporting low feasibility.",
+          "explicit": true
+        },
+        {
+          "id": 13,
+          "text": "This means a very long period process taking a lot of time, money, manpower, and resources—all high transition costs.",
+          "role": "premise",
+          "note": "Consequence of cascading changes supporting low feasibility.",
+          "explicit": true
+        },
+        {
+          "id": 14,
+          "text": "Students will be more stressed because they spent time preparing for one set of tests that were not reformed, and then the school changes the whole system so they must prepare for a new one. In the real world the stress of getting high scores stays the same, and reform adds stress to learn new skills (e.g., journalism, speaking skills). This is really bad for students, and it is the last thing anxious students want since they already have enough stress preparing for the complicated, competitive gaokao and now face additional stress preparing for new reform models.",
+          "role": "premise",
+          "note": "Supports the harm claim that reform increases student stress.",
+          "explicit": true
+        },
+        {
+          "id": 15,
+          "text": "In the real world the stress for getting high scores is going to be the same; when there's a reform you have additional stress to learn new skills (e.g., journalism, speaking skills).",
+          "role": "premise",
+          "note": "Explains why reform adds stress beyond existing pressure.",
+          "explicit": true
+        },
+        {
+          "id": 16,
+          "text": "This is going to be really, really bad for students themselves.",
+          "role": "claim",
+          "note": "Intermediate claim that reform harms students.",
+          "explicit": true
+        },
+        {
+          "id": 17,
+          "text": "The biggest problem this brings is inequality: if reform is trialed in one region (e.g., Shanghai first), it is unfair to other regions because students in the same year are admitted on the same score; if it is a full reform across China, it is unfair to the next year of students who prepared for the old test and must suddenly start over; and even if done well and gradually, the first cohort is like lab mice facing uncertainty and confusion.",
+          "role": "premise",
+          "note": "First consequence supporting the unfairness claim.",
+          "explicit": true
+        },
+        {
+          "id": 18,
+          "text": "If it's a full reform across all China, it is unfair to the next year of students because they spent all their time preparing for the old test and suddenly must start over and adapt to new rules.",
+          "role": "premise",
+          "note": "Second consequence supporting the unfairness claim.",
+          "explicit": true
+        },
+        {
+          "id": 19,
+          "text": "Even if done well and gradually, the first cohort to undergo the reform is like lab mice, facing a lot of uncertainty and confusion.",
+          "role": "premise",
+          "note": "Third consequence supporting the unfairness/harm claim.",
+          "explicit": true
+        },
+        {
+          "id": 20,
+          "text": "This is the last thing anxious students want because they already have enough stress preparing for the gaokao, which is very complicated and competitive, and now have additional stress preparing for new reform models.",
+          "role": "premise",
+          "note": "Reinforces the student-stress harm.",
+          "explicit": true
+        },
+        {
+          "id": 21,
+          "text": "The biggest problem this brings is inequality.",
+          "role": "claim",
+          "note": "Intermediate claim identifying inequality as the central harm.",
+          "explicit": true
+        },
+        {
+          "id": 22,
+          "text": "Rich schools and rich people adapt faster because they have resources—they can afford tutors and many people to help them adapt, and can get tutors to predict next year's reform—while poor schools and rural areas only know what the textbooks look like and lack the ability to change quickly because their teachers also don't know what the reform will look like. Those with the least resources are simply excluded from the gaokao system, which is principally wrong because the gaokao is meant to be the most unified, standardized system that does not look at how rich or poor you are or how many skills or tutors you have.",
+          "role": "premise",
+          "note": "Supports the inequality claim by showing advantaged groups adapt faster.",
+          "explicit": true
+        },
+        {
+          "id": 23,
+          "text": "Poor schools and rural areas only know what the textbooks look like; they lack the ability to change quickly because their teachers also don't know what the reform will look like.",
+          "role": "premise",
+          "note": "Supports the inequality claim by showing disadvantaged groups are left behind.",
+          "explicit": true
+        },
+        {
+          "id": 24,
+          "text": "Those with the least resources are simply excluded from the gaokao system, which is principally wrong because the gaokao is meant to be the most unified, standardized system that does not look at how rich or poor you are or how many skills or tutors you have.",
+          "role": "premise",
+          "note": "Supports inequality claim by appealing to the gaokao's egalitarian purpose.",
+          "explicit": true
+        },
+        {
+          "id": 25,
+          "text": "On the rich side, people can get tutors to predict what the reform will be like next year; on the poor side, people do not have the ability to do that.",
+          "role": "premise",
+          "note": "Reinforces the inequality claim with predictive-advantage asymmetry.",
+          "explicit": true
+        },
+        {
+          "id": 26,
+          "text": "The status quo is good enough because even if a government system is not perfect, it is proven suitable in the status quo; it is also the least unjust way of facing inequality because you only focus on academic scores and don't have to attend classes to get admitted to university (as seen in U.S. school admissions).",
+          "role": "premise",
+          "note": "Supports the claim that the status quo should be preferred.",
+          "explicit": true
+        },
+        {
+          "id": 27,
+          "text": "The status quo is the least unjust way of facing inequality because you only focus on academic scores and don't have to attend classes to get admitted to university (as seen in U.S. school admissions).",
+          "role": "premise",
+          "note": "Supports the status-quo preference via comparative fairness.",
+          "explicit": true
+        },
+        {
+          "id": 28,
+          "text": "Even if the reform is beneficial, it is not enough to outweigh the harms: students will still be more stressed, and therefore stability should be the most important thing for students and stakeholders.",
+          "role": "claim",
+          "note": "Intermediate claim that harms outweigh benefits.",
+          "explicit": true
+        },
+        {
+          "id": 29,
+          "text": "The students are still going to be more stressed on their side, and therefore stability should be the most important thing for students and stakeholders.",
+          "role": "claim",
+          "note": "Concluding claim prioritizing stability over reform.",
+          "explicit": true
+        }
+      ],
+      "step2_merge_components": [
+        {
+          "merge_ids": [
+            1,
+            2
+          ],
+          "merged_text": "This is a very unbalanced motion from the very start because the government has a very low burden in choosing which reform they want to carry out.",
+          "justification": "Component 2 is the explicit premise that directly restates the causal clause embedded in the major claim (component 1); they paraphrase the same point and should be merged.",
+          "source": "model"
+        },
+        {
+          "merge_ids": [
+            3,
+            4
+          ],
+          "merged_text": "Even though the government has the fiat to characterize the model, they cannot be as creative as they want when defining the reform; they still have to defend why the government has the incentive and capability to carry out the reform as characterized—otherwise everything is in a vacuum and just utopia.",
+          "justification": "Component 4 is the consequence of failing to meet the defense requirement stated in component 3, forming a coherent conditional reasoning chain within the same line of reasoning.",
+          "source": "model"
+        },
+        {
+          "merge_ids": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "merged_text": "There are three burdens the opposition must prove to win: (1) why reform is not feasible, (2) why reform is not a necessity, and (3) what the likely trend of the reform is and why it will be bad.",
+          "justification": "Components 6–8 are the enumerated items introduced by the framing statement in component 5; together they form a single structural burden list.",
+          "source": "model"
+        },
+        {
+          "merge_ids": [
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "merged_text": "Reform is top-down: the government makes changes and everyone must change accordingly. China has a very large demographic and complicated system, so a small change forces a huge number of people to change—e.g., the Ministry of Education changing policies, school administrations changing textbooks and curriculum, students changing, tutoring institutions changing, and school processes changing. This means a very long process taking time, money, manpower, and resources—all high transition costs—so feasibility is relatively low.",
+          "justification": "Components 9–13 form a single reasoning chain: the top-down definition plus scale/complexity and cascading-change illustrations jointly support the low-feasibility claim in component 10, with component 13 stating the consequence of those cascading changes.",
+          "source": "model"
+        },
+        {
+          "merge_ids": [
+            14,
+            15,
+            16,
+            20
+          ],
+          "merged_text": "Students will be more stressed because they spent time preparing for one set of tests that were not reformed, and then the school changes the whole system so they must prepare for a new one. In the real world the stress of getting high scores stays the same, and reform adds stress to learn new skills (e.g., journalism, speaking skills). This is really bad for students, and it is the last thing anxious students want since they already have enough stress preparing for the complicated, competitive gaokao and now face additional stress preparing for new reform models.",
+          "justification": "Components 14, 15, and 20 all elaborate the same student-stress harm and jointly support the intermediate claim in component 16; they paraphrase and reinforce one point within one line of reasoning.",
+          "source": "model"
+        },
+        {
+          "merge_ids": [
+            17,
+            18,
+            19,
+            21
+          ],
+          "merged_text": "The biggest problem this brings is inequality: if reform is trialed in one region (e.g., Shanghai first), it is unfair to other regions because students in the same year are admitted on the same score; if it is a full reform across China, it is unfair to the next year of students who prepared for the old test and must suddenly start over; and even if done well and gradually, the first cohort is like lab mice facing uncertainty and confusion.",
+          "justification": "Components 17–19 are parallel consequences that jointly support the inequality claim in component 21, forming a coherent chain under the same central harm.",
+          "source": "model"
+        },
+        {
+          "merge_ids": [
+            22,
+            23,
+            24,
+            25
+          ],
+          "merged_text": "Rich schools and rich people adapt faster because they have resources—they can afford tutors and many people to help them adapt, and can get tutors to predict next year's reform—while poor schools and rural areas only know what the textbooks look like and lack the ability to change quickly because their teachers also don't know what the reform will look like. Those with the least resources are simply excluded from the gaokao system, which is principally wrong because the gaokao is meant to be the most unified, standardized system that does not look at how rich or poor you are or how many skills or tutors you have.",
+          "justification": "Components 22–25 all elaborate the same inequality point (resource asymmetry between rich and poor) and jointly support the inequality claim; they paraphrase and reinforce one another.",
+          "source": "model"
+        },
+        {
+          "merge_ids": [
+            26,
+            27
+          ],
+          "merged_text": "The status quo is good enough because even if a government system is not perfect, it is proven suitable in the status quo; it is also the least unjust way of facing inequality because you only focus on academic scores and don't have to attend classes to get admitted to university (as seen in U.S. school admissions).",
+          "justification": "Both components defend the same status-quo preference from complementary angles (proven suitability and comparative fairness), forming one coherent line of reasoning.",
+          "source": "model"
+        },
+        {
+          "merge_ids": [
+            28,
+            29
+          ],
+          "merged_text": "Even if the reform is beneficial, it is not enough to outweigh the harms: students will still be more stressed, and therefore stability should be the most important thing for students and stakeholders.",
+          "justification": "Component 29 draws the concluding implication from the harms-outweigh-benefits claim in component 28, forming a coherent reasoning chain.",
+          "source": "model"
+        }
+      ],
+      "step3_component_rewriting": [
+        {
+          "id": 1,
+          "original": "This is a very unbalanced motion from the very start because the government has a very low burden in choosing which reform they want to carry out.",
+          "rewritten": "This debate motion is very unbalanced from the outset because the government side bears a very low burden in choosing which education reform the government wants to carry out."
+        },
+        {
+          "id": 3,
+          "original": "Even though the government has the fiat to characterize the model, they cannot be as creative as they want when defining the reform; they still have to defend why the government has the incentive and capability to carry out the reform as characterized—otherwise everything is in a vacuum and just utopia.",
+          "rewritten": "Even though the government has the authority to characterize the reform model, the government cannot be as creative as the government wants when defining what the reform will look like; the government still has to defend why the government has the incentive and the capability to carry out the reform in the manner the government itself characterizes, because otherwise the entire reform plan exists in a vacuum and is merely utopian."
+        },
+        {
+          "id": 5,
+          "original": "There are three burdens the opposition must prove to win: (1) why reform is not feasible, (2) why reform is not a necessity, and (3) what the likely trend of the reform is and why it will be bad.",
+          "rewritten": "The opposition must prove three burdens in order to win this debate: first, the opposition must prove why the proposed education reform is not feasible; second, the opposition must prove why the proposed education reform is not a necessity; and third, the opposition must prove what the likely trend of the proposed education reform is and why that trend will be bad."
+        },
+        {
+          "id": 9,
+          "original": "Reform is top-down: the government makes changes and everyone must change accordingly. China has a very large demographic and complicated system, so a small change forces a huge number of people to change—e.g., the Ministry of Education changing policies, school administrations changing textbooks and curriculum, students changing, tutoring institutions changing, and school processes changing. This means a very long process taking time, money, manpower, and resources—all high transition costs—so feasibility is relatively low.",
+          "rewritten": "Education reform is top-down: the government makes changes and everyone else must change accordingly. China has a very large population and a very complicated system, so even a small change forces a huge number of people to change—for example, the Ministry of Education must change policies, school administrations must change textbooks and curricula, students must change how they study, tutoring institutions must change, and school administrative processes must change as well. This means the reform is a very long process that takes time, money, manpower, and resources, all of which are high transition costs, so the feasibility of the reform is relatively low."
+        },
+        {
+          "id": 14,
+          "original": "Students will be more stressed because they spent time preparing for one set of tests that were not reformed, and then the school changes the whole system so they must prepare for a new one. In the real world the stress of getting high scores stays the same, and reform adds stress to learn new skills (e.g., journalism, speaking skills). This is really bad for students, and it is the last thing anxious students want since they already have enough stress preparing for the complicated, competitive gaokao and now face additional stress preparing for new reform models.",
+          "rewritten": "Students will be more stressed because students have spent time preparing for one set of tests that were not reformed, and then the school changes the whole system so students must prepare for a new set of tests. In the current world the stress of getting high scores stays the same, and the reform adds stress because students must learn new skills such as journalism skills and speaking skills. This added stress is really bad for students, and this added stress is the last thing anxious students want, since students already have enough stress preparing for the complicated and competitive gaokao and now face additional stress preparing for new reform models that the government imposes on students."
+        },
+        {
+          "id": 17,
+          "original": "The biggest problem this brings is inequality: if reform is trialed in one region (e.g., Shanghai first), it is unfair to other regions because students in the same year are admitted on the same score; if it is a full reform across China, it is unfair to the next year of students who prepared for the old test and must suddenly start over; and even if done well and gradually, the first cohort is like lab mice facing uncertainty and confusion.",
+          "rewritten": "The biggest problem the reform brings is inequality: if the reform is trialed in one region first, for example Shanghai first, the trial is unfair to other regions because students in the same year are admitted to university on the same score; if the reform is a full reform across all of China, the full reform is unfair to the next year of students, who prepared for the old test and must suddenly start over; and even if the reform is done well and done gradually, the first cohort of students is like lab mice facing a lot of uncertainty and confusion."
+        },
+        {
+          "id": 22,
+          "original": "Rich schools and rich people adapt faster because they have resources—they can afford tutors and many people to help them adapt, and can get tutors to predict next year's reform—while poor schools and rural areas only know what the textbooks look like and lack the ability to change quickly because their teachers also don't know what the reform will look like. Those with the least resources are simply excluded from the gaokao system, which is principally wrong because the gaokao is meant to be the most unified, standardized system that does not look at how rich or poor you are or how many skills or tutors you have.",
+          "rewritten": "Rich schools and rich people adapt faster to the reform because rich schools and rich people have resources: rich schools and rich people can afford tutors and can afford many people to help rich schools and rich people adapt, and rich schools and rich people can get tutors to predict what next year's reform will look like. In contrast, poor schools and rural areas only know what the textbooks look like, and poor schools and rural areas lack the ability to change quickly because the teachers in poor schools and rural areas also do not know what the reform will look like. Those with the least resources are simply excluded from the gaokao system, which is principally wrong because the gaokao is meant to be the most unified and most standardized system, a system that does not look at how rich or poor a student is or how many skills or tutors a student has."
+        },
+        {
+          "id": 26,
+          "original": "The status quo is good enough because even if a government system is not perfect, it is proven suitable in the status quo; it is also the least unjust way of facing inequality because you only focus on academic scores and don't have to attend classes to get admitted to university (as seen in U.S. school admissions).",
+          "rewritten": "The status quo is good enough because even if the current government system is not perfect, the current government system is proven to be suitable in the status quo; the status quo is also the least unjust way of facing inequality because under the status quo students only focus on academic scores and students do not have to attend classes in order to get admitted to university, as is seen in U.S. school admissions."
+        },
+        {
+          "id": 28,
+          "original": "Even if the reform is beneficial, it is not enough to outweigh the harms: students will still be more stressed, and therefore stability should be the most important thing for students and stakeholders.",
+          "rewritten": "Even if the proposed education reform is beneficial, the benefit of the reform is not enough to outweigh the harms of the reform: students will still be more stressed, and therefore stability should be the most important thing for students and for the stakeholders."
+        }
+      ],
+      "step4_conclusion_identification": {
+        "main_conclusion_id": 1,
+        "explanation": "The central claim is that the debate motion is unbalanced from the outset because the government side bears a very low burden in choosing which education reform to carry out. The other components—such as the limited constraints on the government's characterization of reform, the opposition's three burdens, the high transition costs and feasibility concerns, the added student stress, the inequality harms, the status quo defense, and the intermediate claim that harms outweigh benefits—all function as reasons or supporting analysis ultimately reinforcing the overarching thesis that the motion is unbalanced."
+      },
+      "step5_premise_relations": [
+        {
+          "target_id": 1,
+          "target_text": "This debate motion is very unbalanced from the outset because the government side bears a very low burden in choosing which education reform the government wants to carry out.",
+          "supports": [
+            3
+          ],
+          "attacks": []
+        },
+        {
+          "target_id": 3,
+          "target_text": "Even though the government has the authority to characterize the reform model, the government cannot be as creative as the government wants when defining what the reform will look like; the government still has to defend why the government has the incentive and the capability to carry out the reform in the manner the government itself characterizes, because otherwise the entire reform plan exists in a vacuum and is merely utopian.",
+          "supports": [],
+          "attacks": []
+        }
+      ],
+      "step6_unvisited_premises": {
+        "unvisited_ids": [
+          5,
+          9,
+          14,
+          17,
+          22,
+          26,
+          28
+        ],
+        "attachments": [
+          {
+            "component_id": 5,
+            "target_id": 1,
+            "relation": "support"
+          },
+          {
+            "component_id": 9,
+            "target_id": 5,
+            "relation": "support"
+          },
+          {
+            "component_id": 14,
+            "target_id": 28,
+            "relation": "support"
+          },
+          {
+            "component_id": 17,
+            "target_id": 28,
+            "relation": "support"
+          },
+          {
+            "component_id": 22,
+            "target_id": 17,
+            "relation": "support"
+          },
+          {
+            "component_id": 26,
+            "target_id": 28,
+            "relation": "support"
+          }
+        ],
+        "merges": []
+      },
+      "step7_linked_convergent": [
+        {
+          "conclusion_id": 1,
+          "premise_ids": [
+            3,
+            5
+          ],
+          "type": "linked",
+          "justification": "Premise 3 explains that the government cannot freely define the reform and must defend its incentive and capability, while premise 5 lists the three burdens the opposition must prove. Together, they jointly establish that the government side bears a very low burden compared to the opposition, making the debate unbalanced. Removing either premise would weaken the argument because the contrast between the government's minimal constraints and the opposition's multiple burdens is essential to the conclusion."
+        },
+        {
+          "conclusion_id": 5,
+          "premise_ids": [
+            9
+          ],
+          "type": "convergent",
+          "justification": "Only one premise is provided, so it stands alone as independent support for the conclusion. It directly argues that the reform's high transition costs make it infeasible, which supports the first burden (proving the reform is not feasible). Since there are no other premises to combine with, it is classified as convergent."
+        },
+        {
+          "conclusion_id": 28,
+          "premise_ids": [
+            14
+          ],
+          "type": "convergent",
+          "justification": "Premise 14 independently supports the conclusion by arguing that the reform increases student stress, which is a harm that outweighs the benefit. It does not rely on other premises to establish this point."
+        },
+        {
+          "conclusion_id": 28,
+          "premise_ids": [
+            17
+          ],
+          "type": "convergent",
+          "justification": "Premise 17 independently supports the conclusion by highlighting inequality as a major harm of the reform. This harm alone can contribute to the conclusion that the benefit is insufficient, without needing other premises."
+        },
+        {
+          "conclusion_id": 28,
+          "premise_ids": [
+            26
+          ],
+          "type": "convergent",
+          "justification": "Premise 26 independently supports the conclusion by arguing that the status quo is good enough and less unjust, implying that stability should be prioritized. It provides a separate reason for the conclusion."
+        },
+        {
+          "conclusion_id": 17,
+          "premise_ids": [
+            22
+          ],
+          "type": "convergent",
+          "justification": "Premise 22 is a single, self-contained argument that independently supports the conclusion about inequality. It explains that rich schools and individuals adapt faster due to resources (tutors, prediction of reform), while poor/rural schools lack such capacity, leading to exclusion of the least-resourced from the gaokao system. This reasoning stands on its own and does not require any other premise to support the inequality conclusion; removing it would not invalidate other potential premises, and it independently reinforces the claim that the reform's biggest problem is inequality."
+        }
+      ],
+      "step8_implicit_premises": [
+        {
+          "text": "The government's low burden in choosing which reform to carry out is a source of unfairness or imbalance in the debate, rather than a legitimate feature of the motion.",
+          "role": "implicit_premise",
+          "justification": "The conclusion labels the motion 'unbalanced' because of the government's low burden, but nothing explicit states that a low burden on the government side is itself a defect or imbalance; this evaluative bridge is required for the inference."
+        },
+        {
+          "text": "The burdens that the opposition must prove (feasibility, necessity, and trend/badness) are not matched by comparably heavy burdens on the government side.",
+          "role": "implicit_premise",
+          "justification": "The stated premise lists the opposition's three burdens, but the conclusion about imbalance only follows if these opposition burdens are heavier than or not offset by the government's burdens; this comparison is unstated."
+        }
+      ],
+      "step9_rebuttal_undercut": [],
+      "step10_argumentative_graph": {
+        "nodes": [
+          {
+            "id": 1,
+            "text": "This debate motion is very unbalanced from the outset because the government side bears a very low burden in choosing which education reform the government wants to carry out.",
+            "type": "conclusion",
+            "explicit": true
+          },
+          {
+            "id": 3,
+            "text": "Even though the government has the authority to characterize the reform model, the government cannot be as creative as the government wants when defining what the reform will look like; the government still has to defend why the government has the incentive and the capability to carry out the reform in the manner the government itself characterizes, because otherwise the entire reform plan exists in a vacuum and is merely utopian.",
+            "type": "premise",
+            "explicit": true
+          },
+          {
+            "id": 5,
+            "text": "The opposition must prove three burdens in order to win this debate: first, the opposition must prove why the proposed education reform is not feasible; second, the opposition must prove why the proposed education reform is not a necessity; and third, the opposition must prove what the likely trend of the proposed education reform is and why that trend will be bad.",
+            "type": "premise",
+            "explicit": true
+          },
+          {
+            "id": 9,
+            "text": "Education reform is top-down: the government makes changes and everyone else must change accordingly. China has a very large population and a very complicated system, so even a small change forces a huge number of people to change—for example, the Ministry of Education must change policies, school administrations must change textbooks and curricula, students must change how they study, tutoring institutions must change, and school administrative processes must change as well. This means the reform is a very long process that takes time, money, manpower, and resources, all of which are high transition costs, so the feasibility of the reform is relatively low.",
+            "type": "premise",
+            "explicit": true
+          },
+          {
+            "id": 14,
+            "text": "Students will be more stressed because students have spent time preparing for one set of tests that were not reformed, and then the school changes the whole system so students must prepare for a new set of tests. In the current world the stress of getting high scores stays the same, and the reform adds stress because students must learn new skills such as journalism skills and speaking skills. This added stress is really bad for students, and this added stress is the last thing anxious students want, since students already have enough stress preparing for the complicated and competitive gaokao and now face additional stress preparing for new reform models that the government imposes on students.",
+            "type": "premise",
+            "explicit": true
+          },
+          {
+            "id": 17,
+            "text": "The biggest problem the reform brings is inequality: if the reform is trialed in one region first, for example Shanghai first, the trial is unfair to other regions because students in the same year are admitted to university on the same score; if the reform is a full reform across all of China, the full reform is unfair to the next year of students, who prepared for the old test and must suddenly start over; and even if the reform is done well and done gradually, the first cohort of students is like lab mice facing a lot of uncertainty and confusion.",
+            "type": "premise",
+            "explicit": true
+          },
+          {
+            "id": 22,
+            "text": "Rich schools and rich people adapt faster to the reform because rich schools and rich people have resources: rich schools and rich people can afford tutors and can afford many people to help rich schools and rich people adapt, and rich schools and rich people can get tutors to predict what next year's reform will look like. In contrast, poor schools and rural areas only know what the textbooks look like, and poor schools and rural areas lack the ability to change quickly because the teachers in poor schools and rural areas also do not know what the reform will look like. Those with the least resources are simply excluded from the gaokao system, which is principally wrong because the gaokao is meant to be the most unified and most standardized system, a system that does not look at how rich or poor a student is or how many skills or tutors a student has.",
+            "type": "premise",
+            "explicit": true
+          },
+          {
+            "id": 26,
+            "text": "The status quo is good enough because even if the current government system is not perfect, the current government system is proven to be suitable in the status quo; the status quo is also the least unjust way of facing inequality because under the status quo students only focus on academic scores and students do not have to attend classes in order to get admitted to university, as is seen in U.S. school admissions.",
+            "type": "premise",
+            "explicit": true
+          },
+          {
+            "id": 28,
+            "text": "Even if the proposed education reform is beneficial, the benefit of the reform is not enough to outweigh the harms of the reform: students will still be more stressed, and therefore stability should be the most important thing for students and for the stakeholders.",
+            "type": "premise",
+            "explicit": true
+          },
+          {
+            "id": 29,
+            "text": "The government's low burden in choosing which reform to carry out is a source of unfairness or imbalance in the debate, rather than a legitimate feature of the motion.",
+            "type": "implicit_premise",
+            "explicit": false
+          },
+          {
+            "id": 30,
+            "text": "The burdens that the opposition must prove (feasibility, necessity, and trend/badness) are not matched by comparably heavy burdens on the government side.",
+            "type": "implicit_premise",
+            "explicit": false
+          }
+        ],
+        "edges": [
+          {
+            "from": 3,
+            "to": 1,
+            "relation": "support"
+          },
+          {
+            "from": 5,
+            "to": 1,
+            "relation": "support"
+          },
+          {
+            "from": 9,
+            "to": 5,
+            "relation": "support"
+          },
+          {
+            "from": 14,
+            "to": 28,
+            "relation": "support"
+          },
+          {
+            "from": 17,
+            "to": 28,
+            "relation": "support"
+          },
+          {
+            "from": 22,
+            "to": 17,
+            "relation": "support"
+          },
+          {
+            "from": 26,
+            "to": 28,
+            "relation": "support"
+          },
+          {
+            "from": 29,
+            "to": 1,
+            "relation": "support"
+          },
+          {
+            "from": 30,
+            "to": 1,
+            "relation": "support"
+          }
+        ]
+      },
+      "step11_transitive_reduction": {
+        "reduced_edges": [
+          {
+            "from": 3,
+            "to": 1,
+            "relation": "support"
+          },
+          {
+            "from": 5,
+            "to": 1,
+            "relation": "support"
+          },
+          {
+            "from": 9,
+            "to": 5,
+            "relation": "support"
+          },
+          {
+            "from": 14,
+            "to": 28,
+            "relation": "support"
+          },
+          {
+            "from": 17,
+            "to": 28,
+            "relation": "support"
+          },
+          {
+            "from": 22,
+            "to": 17,
+            "relation": "support"
+          },
+          {
+            "from": 26,
+            "to": 28,
+            "relation": "support"
+          },
+          {
+            "from": 29,
+            "to": 1,
+            "relation": "support"
+          },
+          {
+            "from": 30,
+            "to": 1,
+            "relation": "support"
+          }
+        ],
+        "removed_edges": []
+      },
+      "step12_diagram_description": {
+        "diagram_nodes": [
+          {
+            "id": 1,
+            "label": "This debate motion is very unbalanced from the outset because the government side bears a very low burden in choosing which education reform the government wants to carry out.",
+            "color": "blue"
+          },
+          {
+            "id": 3,
+            "label": "Even though the government has the authority to characterize the reform model, the government cannot be as creative as the government wants when defining what the reform will look like; the government still has to defend why the government has the incentive and the capability to carry out the reform in the manner the government itself characterizes, because otherwise the entire reform plan exists in a vacuum and is merely utopian.",
+            "color": "black"
+          },
+          {
+            "id": 5,
+            "label": "The opposition must prove three burdens in order to win this debate: first, the opposition must prove why the proposed education reform is not feasible; second, the opposition must prove why the proposed education reform is not a necessity; and third, the opposition must prove what the likely trend of the proposed education reform is and why that trend will be bad.",
+            "color": "black"
+          },
+          {
+            "id": 9,
+            "label": "Education reform is top-down: the government makes changes and everyone else must change accordingly. China has a very large population and a very complicated system, so even a small change forces a huge number of people to change—for example, the Ministry of Education must change policies, school administrations must change textbooks and curricula, students must change how they study, tutoring institutions must change, and school administrative processes must change as well. This means the reform is a very long process that takes time, money, manpower, and resources, all of which are high transition costs, so the feasibility of the reform is relatively low.",
+            "color": "black"
+          },
+          {
+            "id": 14,
+            "label": "Students will be more stressed because students have spent time preparing for one set of tests that were not reformed, and then the school changes the whole system so students must prepare for a new set of tests. In the current world the stress of getting high scores stays the same, and the reform adds stress because students must learn new skills such as journalism skills and speaking skills. This added stress is really bad for students, and this added stress is the last thing anxious students want, since students already have enough stress preparing for the complicated and competitive gaokao and now face additional stress preparing for new reform models that the government imposes on students.",
+            "color": "black"
+          },
+          {
+            "id": 17,
+            "label": "The biggest problem the reform brings is inequality: if the reform is trialed in one region first, for example Shanghai first, the trial is unfair to other regions because students in the same year are admitted to university on the same score; if the reform is a full reform across all of China, the full reform is unfair to the next year of students, who prepared for the old test and must suddenly start over; and even if the reform is done well and done gradually, the first cohort of students is like lab mice facing a lot of uncertainty and confusion.",
+            "color": "black"
+          },
+          {
+            "id": 22,
+            "label": "Rich schools and rich people adapt faster to the reform because rich schools and rich people have resources: rich schools and rich people can afford tutors and can afford many people to help rich schools and rich people adapt, and rich schools and rich people can get tutors to predict what next year's reform will look like. In contrast, poor schools and rural areas only know what the textbooks look like, and poor schools and rural areas lack the ability to change quickly because the teachers in poor schools and rural areas also do not know what the reform will look like. Those with the least resources are simply excluded from the gaokao system, which is principally wrong because the gaokao is meant to be the most unified and most standardized system, a system that does not look at how rich or poor a student is or how many skills or tutors a student has.",
+            "color": "black"
+          },
+          {
+            "id": 26,
+            "label": "The status quo is good enough because even if the current government system is not perfect, the current government system is proven to be suitable in the status quo; the status quo is also the least unjust way of facing inequality because under the status quo students only focus on academic scores and students do not have to attend classes in order to get admitted to university, as is seen in U.S. school admissions.",
+            "color": "black"
+          },
+          {
+            "id": 28,
+            "label": "Even if the proposed education reform is beneficial, the benefit of the reform is not enough to outweigh the harms of the reform: students will still be more stressed, and therefore stability should be the most important thing for students and for the stakeholders.",
+            "color": "black"
+          },
+          {
+            "id": 29,
+            "label": "The government's low burden in choosing which reform to carry out is a source of unfairness or imbalance in the debate, rather than a legitimate feature of the motion.",
+            "color": "gray"
+          },
+          {
+            "id": 30,
+            "label": "The burdens that the opposition must prove (feasibility, necessity, and trend/badness) are not matched by comparably heavy burdens on the government side.",
+            "color": "gray"
+          }
+        ],
+        "diagram_edges": [
+          {
+            "from": 3,
+            "to": 1,
+            "color": "black",
+            "style": "solid"
+          },
+          {
+            "from": 5,
+            "to": 1,
+            "color": "black",
+            "style": "solid"
+          },
+          {
+            "from": 9,
+            "to": 5,
+            "color": "black",
+            "style": "solid"
+          },
+          {
+            "from": 14,
+            "to": 28,
+            "color": "black",
+            "style": "solid"
+          },
+          {
+            "from": 17,
+            "to": 28,
+            "color": "black",
+            "style": "solid"
+          },
+          {
+            "from": 22,
+            "to": 17,
+            "color": "black",
+            "style": "solid"
+          },
+          {
+            "from": 26,
+            "to": 28,
+            "color": "black",
+            "style": "solid"
+          },
+          {
+            "from": 29,
+            "to": 1,
+            "color": "black",
+            "style": "solid"
+          },
+          {
+            "from": 30,
+            "to": 1,
+            "color": "black",
+            "style": "solid"
+          }
+        ],
+        "legend": {
+          "black_node": "explicit premise",
+          "gray_node": "implicit premise",
+          "blue_node": "main conclusion",
+          "black_edge": "support",
+          "red_edge": "attack"
+        }
+      },
+      "roles": {
+        "position": {
+          "id": 1,
+          "text": "This debate motion is very unbalanced from the outset because the government side bears a very low burden in choosing which education reform the government wants to carry out."
+        },
+        "claims": [
+          {
+            "id": 5,
+            "text": "The opposition must prove three burdens in order to win this debate: first, the opposition must prove why the proposed education reform is not feasible; second, the opposition must prove why the proposed education reform is not a necessity; and third, the opposition must prove what the likely trend of the proposed education reform is and why that trend will be bad.",
+            "claim_line": "反对党举证责任",
+            "gap_note": ""
+          },
+          {
+            "id": 9,
+            "text": "Education reform is top-down: the government makes changes and everyone else must change accordingly. China has a very large population and a very complicated system, so even a small change forces a huge number of people to change—for example, the Ministry of Education must change policies, school administrations must change textbooks and curricula, students must change how they study, tutoring institutions must change, and school administrative processes must change as well. This means the reform is a very long process that takes time, money, manpower, and resources, all of which are high transition costs, so the feasibility of the reform is relatively low.",
+            "claim_line": "改革不可行性",
+            "gap_note": ""
+          }
+        ],
+        "mechanisms": [
+          {
+            "id": 3,
+            "text": "Even though the government has the authority to characterize the reform model, the government cannot be as creative as the government wants when defining what the reform will look like; the government still has to defend why the government has the incentive and the capability to carry out the reform in the manner the government itself characterizes, because otherwise the entire reform plan exists in a vacuum and is merely utopian.",
+            "claim_line": "反对党举证责任"
+          },
+          {
+            "id": 29,
+            "text": "The government's low burden in choosing which reform to carry out is a source of unfairness or imbalance in the debate, rather than a legitimate feature of the motion.",
+            "claim_line": "反对党举证责任"
+          },
+          {
+            "id": 30,
+            "text": "The burdens that the opposition must prove (feasibility, necessity, and trend/badness) are not matched by comparably heavy burdens on the government side.",
+            "claim_line": "反对党举证责任"
+          }
+        ],
+        "impacts": [
+          {
+            "id": 14,
+            "text": "Students will be more stressed because students have spent time preparing for one set of tests that were not reformed, and then the school changes the whole system so students must prepare for a new set of tests. In the current world the stress of getting high scores stays the same, and the reform adds stress because students must learn new skills such as journalism skills and speaking skills. This added stress is really bad for students, and this added stress is the last thing anxious students want, since students already have enough stress preparing for the complicated and competitive gaokao and now face additional stress preparing for new reform models that the government imposes on students.",
+            "claim_line": "学生压力",
+            "stakeholder": "学生",
+            "evidence_from_original": "students are going to be more stressed in their world because they have spent time preparing for one set of tests that have not been reformed... it's going to give them additional stress... this is the last thing that anxious students want because they already have enough stress for trying to prepare for golf because it's a very complicated and competitive thing"
+          },
+          {
+            "id": 17,
+            "text": "The biggest problem the reform brings is inequality: if the reform is trialed in one region first, for example Shanghai first, the trial is unfair to other regions because students in the same year are admitted to university on the same score; if the reform is a full reform across all of China, the full reform is unfair to the next year of students, who prepared for the old test and must suddenly start over; and even if the reform is done well and done gradually, the first cohort of students is like lab mice facing a lot of uncertainty and confusion.",
+            "claim_line": "改革不平等",
+            "stakeholder": "其他地区学生、下一届学生、首批改革学生",
+            "evidence_from_original": "it's probably going to be unfair to other regions because when you're in the same year and you're going to be admitted to university in the same... it's going to be unfair to the next year of students... the first cohort that's going to like for example relive the reform is going to be like lab vise right because those first ones they're going to face a lot of uncertainty a lot of confusion"
+          },
+          {
+            "id": 22,
+            "text": "Rich schools and rich people adapt faster to the reform because rich schools and rich people have resources: rich schools and rich people can afford tutors and can afford many people to help rich schools and rich people adapt, and rich schools and rich people can get tutors to predict what next year's reform will look like. In contrast, poor schools and rural areas only know what the textbooks look like, and poor schools and rural areas lack the ability to change quickly because the teachers in poor schools and rural areas also do not know what the reform will look like. Those with the least resources are simply excluded from the gaokao system, which is principally wrong because the gaokao is meant to be the most unified and most standardized system, a system that does not look at how rich or poor a student is or how many skills or tutors a student has.",
+            "claim_line": "改革不平等",
+            "stakeholder": "贫困学校和农村地区学生",
+            "evidence_from_original": "in poor schools and rural areas, They're the ones who only know what the textbooks look like... They're the ones with the least resources are going to be, for example, simply excluded from the godfather system"
+          },
+          {
+            "id": 26,
+            "text": "The status quo is good enough because even if the current government system is not perfect, the current government system is proven to be suitable in the status quo; the status quo is also the least unjust way of facing inequality because under the status quo students only focus on academic scores and students do not have to attend classes in order to get admitted to university, as is seen in U.S. school admissions.",
+            "claim_line": "现状优越性",
+            "stakeholder": "学生",
+            "evidence_from_original": "it's the least unjust way facing inequality, right? Because you only focus on academic scores. You don't have to go to, for example, go to classes in order to get admitted to a university"
+          },
+          {
+            "id": 28,
+            "text": "Even if the proposed education reform is beneficial, the benefit of the reform is not enough to outweigh the harms of the reform: students will still be more stressed, and therefore stability should be the most important thing for students and for the stakeholders.",
+            "claim_line": "改革弊大于利",
+            "stakeholder": "学生",
+            "evidence_from_original": "The students are still going to be more stressed on their side of health, and therefore stability should be the most important thing for students at the stakeholders"
+          }
+        ],
+        "chains": [
+          {
+            "claim_line": "反对党举证责任",
+            "path": [
+              5,
+              3,
+              29,
+              30,
+              1
+            ],
+            "complete": false
+          },
+          {
+            "claim_line": "改革不可行性",
+            "path": [
+              9,
+              5,
+              1
+            ],
+            "complete": false
+          },
+          {
+            "claim_line": "学生压力",
+            "path": [
+              14,
+              28,
+              1
+            ],
+            "complete": false
+          },
+          {
+            "claim_line": "改革不平等",
+            "path": [
+              22,
+              17,
+              28,
+              1
+            ],
+            "complete": false
+          },
+          {
+            "claim_line": "现状优越性",
+            "path": [
+              26,
+              28,
+              1
+            ],
+            "complete": false
+          }
+        ],
+        "gaps": [
+          "所有链条均未以 impact 收尾：position（id 1）是辩论结构判断，不是群体利益受损/受益的 impact；id 14、17、22、26、28 虽含 stakeholder 信息，但被归为 claim 或 mechanism 后，链条终点仍是 position，故 complete=false。",
+          "id 5 是光杆 claim：它作为反对党举证责任的核心判断，被 id 9 支撑，但自身没有直接连到 impact；其下游 id 1 是 position 而非 impact。",
+          "id 9 是光杆 claim：它陈述改革不可行性，但未在原文中明确落到某一群体受益/受损，故无 impact 可接。",
+          "id 26 是独立 status quo claim，未与改革不平等链合并；其下游 id 28 是“弊大于利”判断，仍非 impact。",
+          "id 3、29、30 作为 mechanism 支撑 id 1，但 id 1 是 position，不构成完整因果链。"
+        ]
+      }
+    },
+    "items": [],
+    "degraded": false,
+    "meta": {
+      "pipeline": "am12-v1",
+      "model": "deepseek-chat",
+      "prompt_version": "46db922c",
+      "steps_ok": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "steps_failed": [],
+      "errors": {},
+      "llm_calls": 16,
+      "elapsed_sec": 57.71,
+      "cache_hit": false,
+      "prompt_source": "/home/lulu444/LuBP/argument-mining-pipeline/argument_mining.py",
+      "duplicate_unmerged": [],
+      "asr_corrections": [],
+      "raw_text_sha256": "8e7660ac06a2"
+    },
+    "raw_steps": {
+      "step1": "[\n  {\"id\": 1, \"text\": \"This is a very unbalanced motion from the very start because the government has a very low burden in choosing which reform they want to carry out.\", \"role\": \"major_claim\", \"note\": \"Overarching thesis that the motion is unbalanced due to low government burden.\", \"explicit\": true},\n  {\"id\": 2, \"text\": \"The government has a very low burden in choosing which reform they want to carry out.\", \"role\": \"premise\", \"note\": \"Reason supporting the claim that the motion is unbalanced.\", \"explicit\": true},\n  {\"id\": 3, \"text\": \"Even though the government has the fiat to characterize the model, they cannot be as creative as they want when defining what the reform is going to look like; they still have to defend why the government has the incentive and the capability to carry out the reform in the manner they characterize.\", \"role\": \"premise\", \"note\": \"Qualifies the government's freedom, supporting the unbalanced-motion claim.\", \"explicit\": true},\n  {\"id\": 4, \"text\": \"Otherwise, everything is going to be in vacuum and just in utopia.\", \"role\": \"premise\", \"note\": \"Consequence-based support for requiring the government to defend incentive and capability.\", \"explicit\": true},\n  {\"id\": 5, \"text\": \"There are three burdens that opposition has to prove in order to win this debate.\", \"role\": \"other\", \"note\": \"Framing/structural statement setting up the opposition's burden structure.\", \"explicit\": true},\n  {\"id\": 6, \"text\": \"Why reform is not feasible.\", \"role\": \"other\", \"note\": \"First burden assigned to opposition (framing).\", \"explicit\": true},\n  {\"id\": 7, \"text\": \"Why the reform is no necessity.\", \"role\": \"other\", \"note\": \"Second burden assigned to opposition (framing).\", \"explicit\": true},\n  {\"id\": 8, \"text\": \"What is the likely trend of the reform and why is it going to be bad.\", \"role\": \"other\", \"note\": \"Third burden assigned to opposition (framing).\", \"explicit\": true},\n  {\"id\": 9, \"text\": \"Reform is top down: the government makes changes and everyone needs to make changes accordingly.\", \"role\": \"premise\", \"note\": \"Definitional premise establishing the top-down nature of reform.\", \"explicit\": true},\n  {\"id\": 10, \"text\": \"Therefore, the feasibility is going to be relatively low.\", \"role\": \"claim\", \"note\": \"Intermediate claim about low feasibility, supported by top-down nature and demographic complexity.\", \"explicit\": true},\n  {\"id\": 11, \"text\": \"China has a very large demographic and a very complicated system; when there's a small change, a huge number of people must change accordingly.\", \"role\": \"premise\", \"note\": \"Supports the low-feasibility claim via scale and complexity.\", \"explicit\": true},\n  {\"id\": 12, \"text\": \"The Ministry of Education changing policies, school administration changing textbooks and curriculum, students changing, tutoring institutions changing, and school administration processes changing.\", \"role\": \"premise\", \"note\": \"Illustrates the cascading changes required, supporting low feasibility.\", \"explicit\": true},\n  {\"id\": 13, \"text\": \"This means a very long period process taking a lot of time, money, manpower, and resources—all high transition costs.\", \"role\": \"premise\", \"note\": \"Consequence of cascading changes supporting low feasibility.\", \"explicit\": true},\n  {\"id\": 14, \"text\": \"Students are going to be more stressed because they have spent time preparing for one set of tests that have not been reformed, and then the school changes the whole system so they have to prepare for a new set of systems.\", \"role\": \"premise\", \"note\": \"Supports the harm claim that reform increases student stress.\", \"explicit\": true},\n  {\"id\": 15, \"text\": \"In the real world the stress for getting high scores is going to be the same; when there's a reform you have additional stress to learn new skills (e.g., journalism, speaking skills).\", \"role\": \"premise\", \"note\": \"Explains why reform adds stress beyond existing pressure.\", \"explicit\": true},\n  {\"id\": 16, \"text\": \"This is going to be really, really bad for students themselves.\", \"role\": \"claim\", \"note\": \"Intermediate claim that reform harms students.\", \"explicit\": true},\n  {\"id\": 17, \"text\": \"If reform is carried out in trial (e.g., Shanghai first), it is unfair to other regions because students in the same year are admitted to university on the same score.\", \"role\": \"premise\", \"note\": \"First consequence supporting the unfairness claim.\", \"explicit\": true},\n  {\"id\": 18, \"text\": \"If it's a full reform across all China, it is unfair to the next year of students because they spent all their time preparing for the old test and suddenly must start over and adapt to new rules.\", \"role\": \"premise\", \"note\": \"Second consequence supporting the unfairness claim.\", \"explicit\": true},\n  {\"id\": 19, \"text\": \"Even if done well and gradually, the first cohort to undergo the reform is like lab mice, facing a lot of uncertainty and confusion.\", \"role\": \"premise\", \"note\": \"Third consequence supporting the unfairness/harm claim.\", \"explicit\": true},\n  {\"id\": 20, \"text\": \"This is the last thing anxious students want because they already have enough stress preparing for the gaokao, which is very complicated and competitive, and now have additional stress preparing for new reform models.\", \"role\": \"premise\", \"note\": \"Reinforces the student-stress harm.\", \"explicit\": true},\n  {\"id\": 21, \"text\": \"The biggest problem this brings is inequality.\", \"role\": \"claim\", \"note\": \"Intermediate claim identifying inequality as the central harm.\", \"explicit\": true},\n  {\"id\": 22, \"text\": \"Rich schools and rich people can adapt faster because they have resources—they can afford tutors and many people to help them adapt to the new reform.\", \"role\": \"premise\", \"note\": \"Supports the inequality claim by showing advantaged groups adapt faster.\", \"explicit\": true},\n  {\"id\": 23, \"text\": \"Poor schools and rural areas only know what the textbooks look like; they lack the ability to change quickly because their teachers also don't know what the reform will look like.\", \"role\": \"premise\", \"note\": \"Supports the inequality claim by showing disadvantaged groups are left behind.\", \"explicit\": true},\n  {\"id\": 24, \"text\": \"Those with the least resources are simply excluded from the gaokao system, which is principally wrong because the gaokao is meant to be the most unified, standardized system that does not look at how rich or poor you are or how many skills or tutors you have.\", \"role\": \"premise\", \"note\": \"Supports inequality claim by appealing to the gaokao's egalitarian purpose.\", \"explicit\": true},\n  {\"id\": 25, \"text\": \"On the rich side, people can get tutors to predict what the reform will be like next year; on the poor side, people do not have the ability to do that.\", \"role\": \"premise\", \"note\": \"Reinforces the inequality claim with predictive-advantage asymmetry.\", \"explicit\": true},\n  {\"id\": 26, \"text\": \"The status quo is good enough because even if a government system is not perfect, it's proven to be already suitable in the status quo.\", \"role\": \"premise\", \"note\": \"Supports the claim that the status quo should be preferred.\", \"explicit\": true},\n  {\"id\": 27, \"text\": \"The status quo is the least unjust way of facing inequality because you only focus on academic scores and don't have to attend classes to get admitted to university (as seen in U.S. school admissions).\", \"role\": \"premise\", \"note\": \"Supports the status-quo preference via comparative fairness.\", \"explicit\": true},\n  {\"id\": 28, \"text\": \"Even if the reform is going to be beneficial, it's not enough to outweigh the harms.\", \"role\": \"claim\", \"note\": \"Intermediate claim that harms outweigh benefits.\", \"explicit\": true},\n  {\"id\": 29, \"text\": \"The students are still going to be more stressed on their side, and therefore stability should be the most important thing for students and stakeholders.\", \"role\": \"claim\", \"note\": \"Concluding claim prioritizing stability over reform.\", \"explicit\": true}\n]",
+      "step2": "[\n  {\n    \"merge_ids\": [1, 2],\n    \"merged_text\": \"This is a very unbalanced motion from the very start because the government has a very low burden in choosing which reform they want to carry out.\",\n    \"justification\": \"Component 2 is the explicit premise that directly restates the causal clause embedded in the major claim (component 1); they paraphrase the same point and should be merged.\"\n  },\n  {\n    \"merge_ids\": [3, 4],\n    \"merged_text\": \"Even though the government has the fiat to characterize the model, they cannot be as creative as they want when defining the reform; they still have to defend why the government has the incentive and capability to carry out the reform as characterized—otherwise everything is in a vacuum and just utopia.\",\n    \"justification\": \"Component 4 is the consequence of failing to meet the defense requirement stated in component 3, forming a coherent conditional reasoning chain within the same line of reasoning.\"\n  },\n  {\n    \"merge_ids\": [5, 6, 7, 8],\n    \"merged_text\": \"There are three burdens the opposition must prove to win: (1) why reform is not feasible, (2) why reform is not a necessity, and (3) what the likely trend of the reform is and why it will be bad.\",\n    \"justification\": \"Components 6–8 are the enumerated items introduced by the framing statement in component 5; together they form a single structural burden list.\"\n  },\n  {\n    \"merge_ids\": [9, 10, 11, 12, 13],\n    \"merged_text\": \"Reform is top-down: the government makes changes and everyone must change accordingly. China has a very large demographic and complicated system, so a small change forces a huge number of people to change—e.g., the Ministry of Education changing policies, school administrations changing textbooks and curriculum, students changing, tutoring institutions changing, and school processes changing. This means a very long process taking time, money, manpower, and resources—all high transition costs—so feasibility is relatively low.\",\n    \"justification\": \"Components 9–13 form a single reasoning chain: the top-down definition plus scale/complexity and cascading-change illustrations jointly support the low-feasibility claim in component 10, with component 13 stating the consequence of those cascading changes.\"\n  },\n  {\n    \"merge_ids\": [14, 15, 16, 20],\n    \"merged_text\": \"Students will be more stressed because they spent time preparing for one set of tests that were not reformed, and then the school changes the whole system so they must prepare for a new one. In the real world the stress of getting high scores stays the same, and reform adds stress to learn new skills (e.g., journalism, speaking skills). This is really bad for students, and it is the last thing anxious students want since they already have enough stress preparing for the complicated, competitive gaokao and now face additional stress preparing for new reform models.\",\n    \"justification\": \"Components 14, 15, and 20 all elaborate the same student-stress harm and jointly support the intermediate claim in component 16; they paraphrase and reinforce one point within one line of reasoning.\"\n  },\n  {\n    \"merge_ids\": [17, 18, 19, 21],\n    \"merged_text\": \"The biggest problem this brings is inequality: if reform is trialed in one region (e.g., Shanghai first), it is unfair to other regions because students in the same year are admitted on the same score; if it is a full reform across China, it is unfair to the next year of students who prepared for the old test and must suddenly start over; and even if done well and gradually, the first cohort is like lab mice facing uncertainty and confusion.\",\n    \"justification\": \"Components 17–19 are parallel consequences that jointly support the inequality claim in component 21, forming a coherent chain under the same central harm.\"\n  },\n  {\n    \"merge_ids\": [22, 23, 24, 25],\n    \"merged_text\": \"Rich schools and rich people adapt faster because they have resources—they can afford tutors and many people to help them adapt, and can get tutors to predict next year's reform—while poor schools and rural areas only know what the textbooks look like and lack the ability to change quickly because their teachers also don't know what the reform will look like. Those with the least resources are simply excluded from the gaokao system, which is principally wrong because the gaokao is meant to be the most unified, standardized system that does not look at how rich or poor you are or how many skills or tutors you have.\",\n    \"justification\": \"Components 22–25 all elaborate the same inequality point (resource asymmetry between rich and poor) and jointly support the inequality claim; they paraphrase and reinforce one another.\"\n  },\n  {\n    \"merge_ids\": [26, 27],\n    \"merged_text\": \"The status quo is good enough because even if a government system is not perfect, it is proven suitable in the status quo; it is also the least unjust way of facing inequality because you only focus on academic scores and don't have to attend classes to get admitted to university (as seen in U.S. school admissions).\",\n    \"justification\": \"Both components defend the same status-quo preference from complementary angles (proven suitability and comparative fairness), forming one coherent line of reasoning.\"\n  },\n  {\n    \"merge_ids\": [28, 29],\n    \"merged_text\": \"Even if the reform is beneficial, it is not enough to outweigh the harms: students will still be more stressed, and therefore stability should be the most important thing for students and stakeholders.\",\n    \"justification\": \"Component 29 draws the concluding implication from the harms-outweigh-benefits claim in component 28, forming a coherent reasoning chain.\"\n  }\n]",
+      "step3": "[\n  {\n    \"id\": 1,\n    \"original\": \"This is a very unbalanced motion from the very start because the government has a very low burden in choosing which reform they want to carry out.\",\n    \"rewritten\": \"This debate motion is very unbalanced from the outset because the government side bears a very low burden in choosing which education reform the government wants to carry out.\"\n  },\n  {\n    \"id\": 3,\n    \"original\": \"Even though the government has the fiat to characterize the model, they cannot be as creative as they want when defining the reform; they still have to defend why the government has the incentive and capability to carry out the reform as characterized—otherwise everything is in a vacuum and just utopia.\",\n    \"rewritten\": \"Even though the government has the authority to characterize the reform model, the government cannot be as creative as the government wants when defining what the reform will look like; the government still has to defend why the government has the incentive and the capability to carry out the reform in the manner the government itself characterizes, because otherwise the entire reform plan exists in a vacuum and is merely utopian.\"\n  },\n  {\n    \"id\": 5,\n    \"original\": \"There are three burdens the opposition must prove to win: (1) why reform is not feasible, (2) why reform is not a necessity, and (3) what the likely trend of the reform is and why it will be bad.\",\n    \"rewritten\": \"The opposition must prove three burdens in order to win this debate: first, the opposition must prove why the proposed education reform is not feasible; second, the opposition must prove why the proposed education reform is not a necessity; and third, the opposition must prove what the likely trend of the proposed education reform is and why that trend will be bad.\"\n  },\n  {\n    \"id\": 9,\n    \"original\": \"Reform is top-down: the government makes changes and everyone must change accordingly. China has a very large demographic and complicated system, so a small change forces a huge number of people to change—e.g., the Ministry of Education changing policies, school administrations changing textbooks and curriculum, students changing, tutoring institutions changing, and school processes changing. This means a very long process taking time, money, manpower, and resources—all high transition costs—so feasibility is relatively low.\",\n    \"rewritten\": \"Education reform is top-down: the government makes changes and everyone else must change accordingly. China has a very large population and a very complicated system, so even a small change forces a huge number of people to change—for example, the Ministry of Education must change policies, school administrations must change textbooks and curricula, students must change how they study, tutoring institutions must change, and school administrative processes must change as well. This means the reform is a very long process that takes time, money, manpower, and resources, all of which are high transition costs, so the feasibility of the reform is relatively low.\"\n  },\n  {\n    \"id\": 14,\n    \"original\": \"Students will be more stressed because they spent time preparing for one set of tests that were not reformed, and then the school changes the whole system so they must prepare for a new one. In the real world the stress of getting high scores stays the same, and reform adds stress to learn new skills (e.g., journalism, speaking skills). This is really bad for students, and it is the last thing anxious students want since they already have enough stress preparing for the complicated, competitive gaokao and now face additional stress preparing for new reform models.\",\n    \"rewritten\": \"Students will be more stressed because students have spent time preparing for one set of tests that were not reformed, and then the school changes the whole system so students must prepare for a new set of tests. In the current world the stress of getting high scores stays the same, and the reform adds stress because students must learn new skills such as journalism skills and speaking skills. This added stress is really bad for students, and this added stress is the last thing anxious students want, since students already have enough stress preparing for the complicated and competitive gaokao and now face additional stress preparing for new reform models that the government imposes on students.\"\n  },\n  {\n    \"id\": 17,\n    \"original\": \"The biggest problem this brings is inequality: if reform is trialed in one region (e.g., Shanghai first), it is unfair to other regions because students in the same year are admitted on the same score; if it is a full reform across China, it is unfair to the next year of students who prepared for the old test and must suddenly start over; and even if done well and gradually, the first cohort is like lab mice facing uncertainty and confusion.\",\n    \"rewritten\": \"The biggest problem the reform brings is inequality: if the reform is trialed in one region first, for example Shanghai first, the trial is unfair to other regions because students in the same year are admitted to university on the same score; if the reform is a full reform across all of China, the full reform is unfair to the next year of students, who prepared for the old test and must suddenly start over; and even if the reform is done well and done gradually, the first cohort of students is like lab mice facing a lot of uncertainty and confusion.\"\n  },\n  {\n    \"id\": 22,\n    \"original\": \"Rich schools and rich people adapt faster because they have resources—they can afford tutors and many people to help them adapt, and can get tutors to predict next year's reform—while poor schools and rural areas only know what the textbooks look like and lack the ability to change quickly because their teachers also don't know what the reform will look like. Those with the least resources are simply excluded from the gaokao system, which is principally wrong because the gaokao is meant to be the most unified, standardized system that does not look at how rich or poor you are or how many skills or tutors you have.\",\n    \"rewritten\": \"Rich schools and rich people adapt faster to the reform because rich schools and rich people have resources: rich schools and rich people can afford tutors and can afford many people to help rich schools and rich people adapt, and rich schools and rich people can get tutors to predict what next year's reform will look like. In contrast, poor schools and rural areas only know what the textbooks look like, and poor schools and rural areas lack the ability to change quickly because the teachers in poor schools and rural areas also do not know what the reform will look like. Those with the least resources are simply excluded from the gaokao system, which is principally wrong because the gaokao is meant to be the most unified and most standardized system, a system that does not look at how rich or poor a student is or how many skills or tutors a student has.\"\n  },\n  {\n    \"id\": 26,\n    \"original\": \"The status quo is good enough because even if a government system is not perfect, it is proven suitable in the status quo; it is also the least unjust way of facing inequality because you only focus on academic scores and don't have to attend classes to get admitted to university (as seen in U.S. school admissions).\",\n    \"rewritten\": \"The status quo is good enough because even if the current government system is not perfect, the current government system is proven to be suitable in the status quo; the status quo is also the least unjust way of facing inequality because under the status quo students only focus on academic scores and students do not have to attend classes in order to get admitted to university, as is seen in U.S. school admissions.\"\n  },\n  {\n    \"id\": 28,\n    \"original\": \"Even if the reform is beneficial, it is not enough to outweigh the harms: students will still be more stressed, and therefore stability should be the most important thing for students and stakeholders.\",\n    \"rewritten\": \"Even if the proposed education reform is beneficial, the benefit of the reform is not enough to outweigh the harms of the reform: students will still be more stressed, and therefore stability should be the most important thing for students and for the stakeholders.\"\n  }\n]",
+      "step4": "{\"main_conclusion_id\": 1, \"explanation\": \"The central claim is that the debate motion is unbalanced from the outset because the government side bears a very low burden in choosing which education reform to carry out. The other components—such as the limited constraints on the government's characterization of reform, the opposition's three burdens, the high transition costs and feasibility concerns, the added student stress, the inequality harms, the status quo defense, and the intermediate claim that harms outweigh benefits—all function as reasons or supporting analysis ultimately reinforcing the overarching thesis that the motion is unbalanced.\"}",
+      "step5:1": "{\"target_id\": 1, \"supports\": [{\"id\": 3, \"text\": \"Even though the government has the authority to characterize the reform model, the government cannot be as creative as the government wants when defining what the reform will look like; the government still has to defend why the government has the incentive and the capability to carry out the reform in the manner the government itself characterizes, because otherwise the entire reform plan exists in a vacuum and is merely utopian.\"}], \"attacks\": []}",
+      "step5:3": "{\"target_id\": 3, \"supports\": [], \"attacks\": []}",
+      "step6": "{\n  \"attachments\": [\n    {\"component_id\": 5, \"target_id\": 1, \"relation\": \"support\"},\n    {\"component_id\": 9, \"target_id\": 5, \"relation\": \"support\"},\n    {\"component_id\": 14, \"target_id\": 28, \"relation\": \"support\"},\n    {\"component_id\": 17, \"target_id\": 28, \"relation\": \"support\"},\n    {\"component_id\": 22, \"target_id\": 17, \"relation\": \"support\"},\n    {\"component_id\": 26, \"target_id\": 28, \"relation\": \"support\"}\n  ],\n  \"merges\": []\n}",
+      "step7:1": "{\n  \"type\": \"json_object\",\n  \"value\": [\n    {\n      \"premise_ids\": [3, 5],\n      \"type\": \"linked\",\n      \"justification\": \"Premise 3 explains that the government cannot freely define the reform and must defend its incentive and capability, while premise 5 lists the three burdens the opposition must prove. Together, they jointly establish that the government side bears a very low burden compared to the opposition, making the debate unbalanced. Removing either premise would weaken the argument because the contrast between the government's minimal constraints and the opposition's multiple burdens is essential to the conclusion.\"\n    }\n  ]\n}",
+      "step7:5": "{\"type\": \"json_object\", \"premises\": [{\"premise_ids\": [9], \"type\": \"convergent\", \"justification\": \"Only one premise is provided, so it stands alone as independent support for the conclusion. It directly argues that the reform's high transition costs make it infeasible, which supports the first burden (proving the reform is not feasible). Since there are no other premises to combine with, it is classified as convergent.\"}]}",
+      "step7:28": "{\n  \"type\": \"json_object\",\n  \"value\": [\n    {\n      \"premise_ids\": [14],\n      \"type\": \"convergent\",\n      \"justification\": \"Premise 14 independently supports the conclusion by arguing that the reform increases student stress, which is a harm that outweighs the benefit. It does not rely on other premises to establish this point.\"\n    },\n    {\n      \"premise_ids\": [17],\n      \"type\": \"convergent\",\n      \"justification\": \"Premise 17 independently supports the conclusion by highlighting inequality as a major harm of the reform. This harm alone can contribute to the conclusion that the benefit is insufficient, without needing other premises.\"\n    },\n    {\n      \"premise_ids\": [26],\n      \"type\": \"convergent\",\n      \"justification\": \"Premise 26 independently supports the conclusion by arguing that the status quo is good enough and less unjust, implying that stability should be prioritized. It provides a separate reason for the conclusion.\"\n    }\n  ]\n}",
+      "step7:17": "{\"type\": \"json_object\", \"premises\": [{\"premise_ids\": [22], \"type\": \"convergent\", \"justification\": \"Premise 22 is a single, self-contained argument that independently supports the conclusion about inequality. It explains that rich schools and individuals adapt faster due to resources (tutors, prediction of reform), while poor/rural schools lack such capacity, leading to exclusion of the least-resourced from the gaokao system. This reasoning stands on its own and does not require any other premise to support the inequality conclusion; removing it would not invalidate other potential premises, and it independently reinforces the claim that the reform's biggest problem is inequality.\"}]}",
+      "step8": "[\n  {\n    \"text\": \"The government's low burden in choosing which reform to carry out is a source of unfairness or imbalance in the debate, rather than a legitimate feature of the motion.\",\n    \"role\": \"implicit_premise\",\n    \"justification\": \"The conclusion labels the motion 'unbalanced' because of the government's low burden, but nothing explicit states that a low burden on the government side is itself a defect or imbalance; this evaluative bridge is required for the inference.\"\n  },\n  {\n    \"text\": \"The burdens that the opposition must prove (feasibility, necessity, and trend/badness) are not matched by comparably heavy burdens on the government side.\",\n    \"role\": \"implicit_premise\",\n    \"justification\": \"The stated premise lists the opposition's three burdens, but the conclusion about imbalance only follows if these opposition burdens are heavier than or not offset by the government's burdens; this comparison is unstated.\"\n  }\n]",
+      "step10": "{\n  \"nodes\": [\n    {\"id\": 1, \"text\": \"This debate motion is very unbalanced from the outset because the government side bears a very low burden in choosing which education reform the government wants to carry out.\", \"type\": \"conclusion\"},\n    {\"id\": 3, \"text\": \"Even though the government has the authority to characterize the reform model, the government cannot be as creative as the government wants when defining what the reform will look like; the government still has to defend why the government has the incentive and the capability to carry out the reform in the manner the government itself characterizes, because otherwise the entire reform plan exists in a vacuum and is merely utopian.\", \"type\": \"premise\"},\n    {\"id\": 5, \"text\": \"The opposition must prove three burdens in order to win this debate: first, the opposition must prove why the proposed education reform is not feasible; second, the opposition must prove why the proposed education reform is not a necessity; and third, the opposition must prove what the likely trend of the proposed education reform is and why that trend will be bad.\", \"type\": \"premise\"},\n    {\"id\": 9, \"text\": \"Education reform is top-down: the government makes changes and everyone else must change accordingly. China has a very large population and a very complicated system, so even a small change forces a huge number of people to change—for example, the Ministry of Education must change policies, school administrations must change textbooks and curricula, students must change how they study, tutoring institutions must change, and school administrative processes must change as well. This means the reform is a very long process that takes time, money, manpower, and resources, all of which are high transition costs, so the feasibility of the reform is relatively low.\", \"type\": \"premise\"},\n    {\"id\": 14, \"text\": \"Students will be more stressed because students have spent time preparing for one set of tests that were not reformed, and then the school changes the whole system so students must prepare for a new set of tests. In the current world the stress of getting high scores stays the same, and the reform adds stress because students must learn new skills such as journalism skills and speaking skills. This added stress is really bad for students, and this added stress is the last thing anxious students want, since students already have enough stress preparing for the complicated and competitive gaokao and now face additional stress preparing for new reform models that the government imposes on students.\", \"type\": \"premise\"},\n    {\"id\": 17, \"text\": \"The biggest problem the reform brings is inequality: if the reform is trialed in one region first, for example Shanghai first, the trial is unfair to other regions because students in the same year are admitted to university on the same score; if the reform is a full reform across all of China, the full reform is unfair to the next year of students, who prepared for the old test and must suddenly start over; and even if the reform is done well and done gradually, the first cohort of students is like lab mice facing a lot of uncertainty and confusion.\", \"type\": \"premise\"},\n    {\"id\": 22, \"text\": \"Rich schools and rich people adapt faster to the reform because rich schools and rich people have resources: rich schools and rich people can afford tutors and can afford many people to help rich schools and rich people adapt, and rich schools and rich people can get tutors to predict what next year's reform will look like. In contrast, poor schools and rural areas only know what the textbooks look like, and poor schools and rural areas lack the ability to change quickly because the teachers in poor schools and rural areas also do not know what the reform will look like. Those with the least resources are simply excluded from the gaokao system, which is principally wrong because the gaokao is meant to be the most unified and most standardized system, a system that does not look at how rich or poor a student is or how many skills or tutors a student has.\", \"type\": \"premise\"},\n    {\"id\": 26, \"text\": \"The status quo is good enough because even if the current government system is not perfect, the current government system is proven to be suitable in the status quo; the status quo is also the least unjust way of facing inequality because under the status quo students only focus on academic scores and students do not have to attend classes in order to get admitted to university, as is seen in U.S. school admissions.\", \"type\": \"premise\"},\n    {\"id\": 28, \"text\": \"Even if the proposed education reform is beneficial, the benefit of the reform is not enough to outweigh the harms of the reform: students will still be more stressed, and therefore stability should be the most important thing for students and for the stakeholders.\", \"type\": \"premise\"},\n    {\"id\": 29, \"text\": \"The government's low burden in choosing which reform to carry out is a source of unfairness or imbalance in the debate, rather than a legitimate feature of the motion.\", \"type\": \"implicit_premise\"},\n    {\"id\": 30, \"text\": \"The burdens that the opposition must prove (feasibility, necessity, and trend/badness) are not matched by comparably heavy burdens on the government side.\", \"type\": \"implicit_premise\"}\n  ],\n  \"edges\": [\n    {\"from\": 3, \"to\": 1, \"relation\": \"support\"},\n    {\"from\": 5, \"to\": 1, \"relation\": \"support\"},\n    {\"from\": 9, \"to\": 5, \"relation\": \"support\"},\n    {\"from\": 14, \"to\": 28, \"relation\": \"support\"},\n    {\"from\": 17, \"to\": 28, \"relation\": \"support\"},\n    {\"from\": 22, \"to\": 17, \"relation\": \"support\"},\n    {\"from\": 26, \"to\": 28, \"relation\": \"support\"},\n    {\"from\": 29, \"to\": 1, \"relation\": \"support\"},\n    {\"from\": 30, \"to\": 1, \"relation\": \"support\"}\n  ]\n}",
+      "step11": "{\n  \"reduced_edges\": [\n    {\"from\": 3, \"to\": 1, \"relation\": \"support\"},\n    {\"from\": 5, \"to\": 1, \"relation\": \"support\"},\n    {\"from\": 9, \"to\": 5, \"relation\": \"support\"},\n    {\"from\": 14, \"to\": 28, \"relation\": \"support\"},\n    {\"from\": 17, \"to\": 28, \"relation\": \"support\"},\n    {\"from\": 22, \"to\": 17, \"relation\": \"support\"},\n    {\"from\": 26, \"to\": 28, \"relation\": \"support\"},\n    {\"from\": 29, \"to\": 1, \"relation\": \"support\"},\n    {\"from\": 30, \"to\": 1, \"relation\": \"support\"}\n  ],\n  \"removed_edges\": []\n}",
+      "step12": "{\n  \"diagram_nodes\": [\n    {\"id\": 1, \"label\": \"This debate motion is very unbalanced from the outset because the government side bears a very low burden in choosing which education reform the government wants to carry out.\", \"color\": \"blue\"},\n    {\"id\": 3, \"label\": \"Even though the government has the authority to characterize the reform model, the government cannot be as creative as the government wants when defining what the reform will look like; the government still has to defend why the government has the incentive and the capability to carry out the reform in the manner the government itself characterizes, because otherwise the entire reform plan exists in a vacuum and is merely utopian.\", \"color\": \"black\"},\n    {\"id\": 5, \"label\": \"The opposition must prove three burdens in order to win this debate: first, the opposition must prove why the proposed education reform is not feasible; second, the opposition must prove why the proposed education reform is not a necessity; and third, the opposition must prove what the likely trend of the proposed education reform is and why that trend will be bad.\", \"color\": \"black\"},\n    {\"id\": 9, \"label\": \"Education reform is top-down: the government makes changes and everyone else must change accordingly. China has a very large population and a very complicated system, so even a small change forces a huge number of people to change—for example, the Ministry of Education must change policies, school administrations must change textbooks and curricula, students must change how they study, tutoring institutions must change, and school administrative processes must change as well. This means the reform is a very long process that takes time, money, manpower, and resources, all of which are high transition costs, so the feasibility of the reform is relatively low.\", \"color\": \"black\"},\n    {\"id\": 14, \"label\": \"Students will be more stressed because students have spent time preparing for one set of tests that were not reformed, and then the school changes the whole system so students must prepare for a new set of tests. In the current world the stress of getting high scores stays the same, and the reform adds stress because students must learn new skills such as journalism skills and speaking skills. This added stress is really bad for students, and this added stress is the last thing anxious students want, since students already have enough stress preparing for the complicated and competitive gaokao and now face additional stress preparing for new reform models that the government imposes on students.\", \"color\": \"black\"},\n    {\"id\": 17, \"label\": \"The biggest problem the reform brings is inequality: if the reform is trialed in one region first, for example Shanghai first, the trial is unfair to other regions because students in the same year are admitted to university on the same score; if the reform is a full reform across all of China, the full reform is unfair to the next year of students, who prepared for the old test and must suddenly start over; and even if the reform is done well and done gradually, the first cohort of students is like lab mice facing a lot of uncertainty and confusion.\", \"color\": \"black\"},\n    {\"id\": 22, \"label\": \"Rich schools and rich people adapt faster to the reform because rich schools and rich people have resources: rich schools and rich people can afford tutors and can afford many people to help rich schools and rich people adapt, and rich schools and rich people can get tutors to predict what next year's reform will look like. In contrast, poor schools and rural areas only know what the textbooks look like, and poor schools and rural areas lack the ability to change quickly because the teachers in poor schools and rural areas also do not know what the reform will look like. Those with the least resources are simply excluded from the gaokao system, which is principally wrong because the gaokao is meant to be the most unified and most standardized system, a system that does not look at how rich or poor a student is or how many skills or tutors a student has.\", \"color\": \"black\"},\n    {\"id\": 26, \"label\": \"The status quo is good enough because even if the current government system is not perfect, the current government system is proven to be suitable in the status quo; the status quo is also the least unjust way of facing inequality because under the status quo students only focus on academic scores and students do not have to attend classes in order to get admitted to university, as is seen in U.S. school admissions.\", \"color\": \"black\"},\n    {\"id\": 28, \"label\": \"Even if the proposed education reform is beneficial, the benefit of the reform is not enough to outweigh the harms of the reform: students will still be more stressed, and therefore stability should be the most important thing for students and for the stakeholders.\", \"color\": \"black\"},\n    {\"id\": 29, \"label\": \"The government's low burden in choosing which reform to carry out is a source of unfairness or imbalance in the debate, rather than a legitimate feature of the motion.\", \"color\": \"gray\"},\n    {\"id\": 30, \"label\": \"The burdens that the opposition must prove (feasibility, necessity, and trend/badness) are not matched by comparably heavy burdens on the government side.\", \"color\": \"gray\"}\n  ],\n  \"diagram_edges\": [\n    {\"from\": 3, \"to\": 1, \"color\": \"black\", \"style\": \"solid\"},\n    {\"from\": 5, \"to\": 1, \"color\": \"black\", \"style\": \"solid\"},\n    {\"from\": 9, \"to\": 5, \"color\": \"black\", \"style\": \"solid\"},\n    {\"from\": 14, \"to\": 28, \"color\": \"black\", \"style\": \"solid\"},\n    {\"from\": 17, \"to\": 28, \"color\": \"black\", \"style\": \"solid\"},\n    {\"from\": 22, \"to\": 17, \"color\": \"black\", \"style\": \"solid\"},\n    {\"from\": 26, \"to\": 28, \"color\": \"black\", \"style\": \"solid\"},\n    {\"from\": 29, \"to\": 1, \"color\": \"black\", \"style\": \"solid\"},\n    {\"from\": 30, \"to\": 1, \"color\": \"black\", \"style\": \"solid\"}\n  ],\n  \"legend\": {\n    \"black_node\": \"explicit premise\",\n    \"gray_node\": \"implicit premise\",\n    \"blue_node\": \"main conclusion\",\n    \"black_edge\": \"support\",\n    \"red_edge\": \"attack\"\n  }\n}",
+      "roles": "{\n  \"position\": {\"id\": 1, \"text\": \"This debate motion is very unbalanced from the outset because the government side bears a very low burden in choosing which education reform the government wants to carry out.\"},\n  \"claims\": [\n    {\"id\": 5, \"text\": \"The opposition must prove three burdens in order to win this debate: first, the opposition must prove why the proposed education reform is not feasible; second, the opposition must prove why the proposed education reform is not a necessity; and third, the opposition must prove what the likely trend of the proposed education reform is and why that trend will be bad.\", \"claim_line\": \"反对党举证责任\", \"gap_note\": \"\"},\n    {\"id\": 9, \"text\": \"Education reform is top-down: the government makes changes and everyone else must change accordingly. China has a very large population and a very complicated system, so even a small change forces a huge number of people to change—for example, the Ministry of Education must change policies, school administrations must change textbooks and curricula, students must change how they study, tutoring institutions must change, and school administrative processes must change as well. This means the reform is a very long process that takes time, money, manpower, and resources, all of which are high transition costs, so the feasibility of the reform is relatively low.\", \"claim_line\": \"改革不可行性\", \"gap_note\": \"\"},\n    {\"id\": 14, \"text\": \"Students will be more stressed because students have spent time preparing for one set of tests that were not reformed, and then the school changes the whole system so students must prepare for a new set of tests. In the current world the stress of getting high scores stays the same, and the reform adds stress because students must learn new skills such as journalism skills and speaking skills. This added stress is really bad for students, and this added stress is the last thing anxious students want, since students already have enough stress preparing for the complicated and competitive gaokao and now face additional stress preparing for new reform models that the government imposes on students.\", \"claim_line\": \"学生压力\", \"gap_note\": \"\"},\n    {\"id\": 17, \"text\": \"The biggest problem the reform brings is inequality: if the reform is trialed in one region first, for example Shanghai first, the trial is unfair to other regions because students in the same year are admitted to university on the same score; if the reform is a full reform across all of China, the full reform is unfair to the next year of students, who prepared for the old test and must suddenly start over; and even if the reform is done well and done gradually, the first cohort of students is like lab mice facing a lot of uncertainty and confusion.\", \"claim_line\": \"改革不平等\", \"gap_note\": \"\"},\n    {\"id\": 22, \"text\": \"Rich schools and rich people adapt faster to the reform because rich schools and rich people have resources: rich schools and rich people can afford tutors and can afford many people to help rich schools and rich people adapt, and rich schools and rich people can get tutors to predict what next year's reform will look like. In contrast, poor schools and rural areas only know what the textbooks look like, and poor schools and rural areas lack the ability to change quickly because the teachers in poor schools and rural areas also do not know what the reform will look like. Those with the least resources are simply excluded from the gaokao system, which is principally wrong because the gaokao is meant to be the most unified and most standardized system, a system that does not look at how rich or poor a student is or how many skills or tutors a student has.\", \"claim_line\": \"改革不平等\", \"gap_note\": \"\"},\n    {\"id\": 26, \"text\": \"The status quo is good enough because even if the current government system is not perfect, the current government system is proven to be suitable in the status quo; the status quo is also the least unjust way of facing inequality because under the status quo students only focus on academic scores and students do not have to attend classes in order to get admitted to university, as is seen in U.S. school admissions.\", \"claim_line\": \"现状优越性\", \"gap_note\": \"\"},\n    {\"id\": 28, \"text\": \"Even if the proposed education reform is beneficial, the benefit of the reform is not enough to outweigh the harms of the reform: students will still be more stressed, and therefore stability should be the most important thing for students and for the stakeholders.\", \"claim_line\": \"改革弊大于利\", \"gap_note\": \"\"}\n  ],\n  \"mechanisms\": [\n    {\"id\": 3, \"text\": \"Even though the government has the authority to characterize the reform model, the government cannot be as creative as the government wants when defining what the reform will look like; the government still has to defend why the government has the incentive and the capability to carry out the reform in the manner the government itself characterizes, because otherwise the entire reform plan exists in a vacuum and is merely utopian.\", \"claim_line\": \"反对党举证责任\"},\n    {\"id\": 29, \"text\": \"The government's low burden in choosing which reform to carry out is a source of unfairness or imbalance in the debate, rather than a legitimate feature of the motion.\", \"claim_line\": \"反对党举证责任\"},\n    {\"id\": 30, \"text\": \"The burdens that the opposition must prove (feasibility, necessity, and trend/badness) are not matched by comparably heavy burdens on the government side.\", \"claim_line\": \"反对党举证责任\"}\n  ],\n  \"impacts\": [\n    {\"id\": 14, \"text\": \"Students will be more stressed because students have spent time preparing for one set of tests that were not reformed, and then the school changes the whole system so students must prepare for a new set of tests. In the current world the stress of getting high scores stays the same, and the reform adds stress because students must learn new skills such as journalism skills and speaking skills. This added stress is really bad for students, and this added stress is the last thing anxious students want, since students already have enough stress preparing for the complicated and competitive gaokao and now face additional stress preparing for new reform models that the government imposes on students.\", \"claim_line\": \"学生压力\", \"stakeholder\": \"学生\", \"evidence_from_original\": \"students are going to be more stressed in their world because they have spent time preparing for one set of tests that have not been reformed... it's going to give them additional stress... this is the last thing that anxious students want because they already have enough stress for trying to prepare for golf because it's a very complicated and competitive thing\"},\n    {\"id\": 17, \"text\": \"The biggest problem the reform brings is inequality: if the reform is trialed in one region first, for example Shanghai first, the trial is unfair to other regions because students in the same year are admitted to university on the same score; if the reform is a full reform across all of China, the full reform is unfair to the next year of students, who prepared for the old test and must suddenly start over; and even if the reform is done well and done gradually, the first cohort of students is like lab mice facing a lot of uncertainty and confusion.\", \"claim_line\": \"改革不平等\", \"stakeholder\": \"其他地区学生、下一届学生、首批改革学生\", \"evidence_from_original\": \"it's probably going to be unfair to other regions because when you're in the same year and you're going to be admitted to university in the same... it's going to be unfair to the next year of students... the first cohort that's going to like for example relive the reform is going to be like lab vise right because those first ones they're going to face a lot of uncertainty a lot of confusion\"},\n    {\"id\": 22, \"text\": \"Rich schools and rich people adapt faster to the reform because rich schools and rich people have resources: rich schools and rich people can afford tutors and can afford many people to help rich schools and rich people adapt, and rich schools and rich people can get tutors to predict what next year's reform will look like. In contrast, poor schools and rural areas only know what the textbooks look like, and poor schools and rural areas lack the ability to change quickly because the teachers in poor schools and rural areas also do not know what the reform will look like. Those with the least resources are simply excluded from the gaokao system, which is principally wrong because the gaokao is meant to be the most unified and most standardized system, a system that does not look at how rich or poor a student is or how many skills or tutors a student has.\", \"claim_line\": \"改革不平等\", \"stakeholder\": \"贫困学校和农村地区学生\", \"evidence_from_original\": \"in poor schools and rural areas, They're the ones who only know what the textbooks look like... They're the ones with the least resources are going to be, for example, simply excluded from the godfather system\"},\n    {\"id\": 26, \"text\": \"The status quo is good enough because even if the current government system is not perfect, the current government system is proven to be suitable in the status quo; the status quo is also the least unjust way of facing inequality because under the status quo students only focus on academic scores and students do not have to attend classes in order to get admitted to university, as is seen in U.S. school admissions.\", \"claim_line\": \"现状优越性\", \"stakeholder\": \"学生\", \"evidence_from_original\": \"it's the least unjust way facing inequality, right? Because you only focus on academic scores. You don't have to go to, for example, go to classes in order to get admitted to a university\"},\n    {\"id\": 28, \"text\": \"Even if the proposed education reform is beneficial, the benefit of the reform is not enough to outweigh the harms of the reform: students will still be more stressed, and therefore stability should be the most important thing for students and for the stakeholders.\", \"claim_line\": \"改革弊大于利\", \"stakeholder\": \"学生\", \"evidence_from_original\": \"The students are still going to be more stressed on their side of health, and therefore stability should be the most important thing for students at the stakeholders\"}\n  ],\n  \"chains\": [\n    {\"claim_line\": \"反对党举证责任\", \"path\": [5, 3, 29, 30, 1], \"complete\": false},\n    {\"claim_line\": \"改革不可行性\", \"path\": [9, 5, 1], \"complete\": false},\n    {\"claim_line\": \"学生压力\", \"path\": [14, 28, 1], \"complete\": false},\n    {\"claim_line\": \"改革不平等\", \"path\": [22, 17, 28, 1], \"complete\": false},\n    {\"claim_line\": \"现状优越性\", \"path\": [26, 28, 1], \"complete\": false}\n  ],\n  \"structural_notes\": [\n    \"所有链条均未以 impact 收尾：position（id 1）是辩论结构判断，不是群体利益受损/受益的 impact；id 14、17、22、26、28 虽含 stakeholder 信息，但被归为 claim 或 mechanism 后，链条终点仍是 position，故 complete=false。\",\n    \"id 5 是光杆 claim：它作为反对党举证责任的核心判断，被 id 9 支撑，但自身没有直接连到 impact；其下游 id 1 是 position 而非 impact。\",\n    \"id 9 是光杆 claim：它陈述改革不可行性，但未在原文中明确落到某一群体受益/受损，故无 impact 可接。\",\n    \"id 26 是独立 status quo claim，未与改革不平等链合并；其下游 id 28 是“弊大于利”判断，仍非 impact。\",\n    \"id 3、29、30 作为 mechanism 支撑 id 1，但 id 1 是 position，不构成完整因果链。\"\n  ]\n}"
+    }
+  }
+}

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OO1 · 反方一辩 · 矩形图预览</title>
+<style>
+  :root{
+    --bg:#0f1420; --panel:#151c2b; --line:#2b3752; --text:#e9eff9; --dim:#8b9ab5;
+    --edge:#5a6a88; --accent:#6aa9ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,"Noto Sans SC","PingFang SC",Arial,sans-serif}
+  header{padding:14px 20px 10px;border-bottom:1px solid var(--line)}
+  .brand{font-size:10px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+  h1{font-size:17px;margin-top:4px;font-weight:700}
+  .sub{color:var(--dim);font-size:12px;margin-top:4px;line-height:1.6}
+  .creis{display:flex;flex-wrap:wrap;gap:8px;padding:10px 20px;border-bottom:1px solid var(--line);background:#121927}
+  .crei{flex:1 1 190px;min-width:170px;border:1px solid var(--line);background:var(--panel);padding:7px 9px}
+  .crei .ch{display:flex;align-items:baseline;gap:6px;font-size:12px}
+  .crei .ch b{font-size:15px;color:var(--accent);font-weight:700;width:13px}
+  .crei .ch span{color:var(--text)}
+  .crei .ch em{margin-left:auto;font-style:normal;color:var(--dim);font-size:11px}
+  .crei .cd{color:var(--dim);font-size:10.5px;margin-top:2px;line-height:1.45}
+  .crei .ce{color:#b8c6de;font-size:11px;margin-top:3px}
+  #stage{display:flex;height:calc(100vh - 168px);min-height:420px}
+  #canvas{flex:1;position:relative;overflow:hidden;cursor:grab}
+  #canvas.dragging{cursor:grabbing}
+  svg{width:100%;height:100%;display:block}
+  .edge{fill:none;stroke:var(--edge);stroke-width:1.5;opacity:.7}
+  .edge.attack{stroke:#8a7a7a;stroke-width:1.6;opacity:.8}
+  .node rect{fill:#1a2233;stroke:#3a4761;stroke-width:1}
+  .node{cursor:pointer}
+  .node:hover rect{stroke:var(--accent)}
+  .node.sel rect{stroke:var(--accent);stroke-width:2}
+  .tag{fill:var(--dim);font-size:10px;font-family:inherit}
+  .lbl{fill:var(--text);font-size:12px;font-family:inherit}
+  .band line{stroke:#2b3752;stroke-dasharray:4 6}
+  .band text{fill:var(--dim);font-size:11px;font-family:inherit}
+  #side{width:318px;flex-shrink:0;border-left:1px solid var(--line);background:var(--panel);
+         padding:12px 14px;overflow-y:auto;font-size:12px}
+  #side h2{font-size:11px;color:var(--dim);letter-spacing:.08em;margin:12px 0 5px;font-weight:600}
+  #side h2:first-child{margin-top:0}
+  #side .full{line-height:1.65;color:#dbe5f4}
+  #side .kv{color:var(--dim);line-height:1.8}
+  #side .kv b{color:var(--text);font-weight:600}
+  #side .links div{padding:3px 0;color:#b8c6de;cursor:pointer;border-bottom:1px dashed #24304a}
+  #side .links div:hover{color:var(--accent)}
+  .muted{color:var(--dim)}
+  .hint{position:absolute;right:10px;bottom:8px;font-size:10.5px;color:#5f6f8c;pointer-events:none}
+  @media (max-width:760px){
+    header{padding:12px 14px 8px}
+    h1{font-size:15px}
+    .creis{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 12px}
+    .crei{min-width:0;padding:6px 8px}
+    .crei .cd{display:none}
+    .crei .ce{font-size:10px}
+    #stage{flex-direction:column;height:auto}
+    #canvas{height:68vh}
+    #side{width:auto;border-left:0;border-top:1px solid var(--line);max-height:40vh}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">AMdebate · 论证图（矩形版预览）</div>
+  <h1>OO1 · 反方一辩 · 矩形图预览</h1>
+  <div class="sub">同一段发言（S1 话语顺序版）。全部矩形，只靠文字区分：C 主张 / R 推理 / E 证据 / I 影响；边带箭头，虚线为攻击；C* 为主结论。结论在上，前提向下展开。</div>
+</header>
+<div class="creis"><div class="crei"><div class="ch"><b>C</b><span>claim</span><em>12</em></div><div class="cd">主张：要你接受、可被反驳的结论</div><div class="ce">例：动议初始即不平衡</div></div><div class="crei"><div class="ch"><b>R</b><span>reasoning</span><em>12</em></div><div class="cd">推理：因为/所以/意味着 的中间步骤</div><div class="ce">例：政府须论证改革动机与能力</div></div><div class="crei"><div class="ch"><b>E</b><span>evidence</span><em>2</em></div><div class="cd">证据：外部可核查的事实、数据、例子</div><div class="ce">例：人口多教育系统复杂</div></div><div class="crei"><div class="ch"><b>I</b><span>impact</span><em>5</em></div><div class="cd">影响：落到具体主体的后果，用来权衡</div><div class="ce">例：试点改革对同年考生不公</div></div></div>
+<div id="stage">
+  <div id="canvas">
+    <div class="hint">拖动平移 · 滚轮/双指缩放</div>
+    <svg id="svg" viewBox="0 0 1462 822" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <marker id="arrow" markerWidth="7" markerHeight="7" refX="6.2" refY="2.5" orient="auto">
+          <path d="M0,0 L0,5 L6.5,2.5 z" fill="#7c8cab"/>
+        </marker>
+        <marker id="arrow-attack" markerWidth="7" markerHeight="7" refX="6.2" refY="2.5" orient="auto">
+          <path d="M0,0 L0,5 L6.5,2.5 z" fill="#a08a8a"/>
+        </marker>
+      </defs>
+      <g id="edges"><path d="M548.0,157.0 C594.0,157.0 607.0,69.0 653.0,69.0" class="edge" marker-end="url(#arrow)"/><path d="M722.0,157.0 C768.0,157.0 607.0,69.0 653.0,69.0" class="edge" marker-end="url(#arrow)"/><path d="M566.0,245.0 C520.0,245.0 594.0,157.0 548.0,157.0" class="edge" marker-end="url(#arrow)"/><path d="M740.0,245.0 C694.0,245.0 594.0,157.0 548.0,157.0" class="edge" marker-end="url(#arrow)"/><path d="M914.0,245.0 C868.0,245.0 594.0,157.0 548.0,157.0" class="edge" marker-end="url(#arrow)"/><path d="M1088.0,245.0 C1042.0,245.0 594.0,157.0 548.0,157.0" class="edge" marker-end="url(#arrow)"/><path d="M1262.0,245.0 C1216.0,245.0 594.0,157.0 548.0,157.0" class="edge" marker-end="url(#arrow)"/><path d="M470.0,728.0 C470.0,700.0 644.0,806.0 644.0,778.0" class="edge" marker-end="url(#arrow)"/><path d="M818.0,728.0 C818.0,700.0 644.0,806.0 644.0,778.0" class="edge attack" stroke-dasharray="6 5" marker-end="url(#arrow-attack)"/><path d="M992.0,728.0 C992.0,700.0 818.0,806.0 818.0,778.0" class="edge" marker-end="url(#arrow)"/><path d="M374.0,157.0 C420.0,157.0 607.0,69.0 653.0,69.0" class="edge" marker-end="url(#arrow)"/><path d="M200.0,245.0 C246.0,245.0 172.0,157.0 218.0,157.0" class="edge" marker-end="url(#arrow)"/><path d="M218.0,245.0 C172.0,245.0 420.0,157.0 374.0,157.0" class="edge" marker-end="url(#arrow)"/><path d="M392.0,245.0 C346.0,245.0 420.0,157.0 374.0,157.0" class="edge" marker-end="url(#arrow)"/><path d="M287.0,421.0 C333.0,421.0 433.0,333.0 479.0,333.0" class="edge" marker-end="url(#arrow)"/><path d="M479.0,333.0 C433.0,333.0 246.0,245.0 200.0,245.0" class="edge" marker-end="url(#arrow)"/><path d="M461.0,421.0 C507.0,421.0 433.0,333.0 479.0,333.0" class="edge" marker-end="url(#arrow)"/><path d="M653.0,509.0 C607.0,509.0 507.0,421.0 461.0,421.0" class="edge" marker-end="url(#arrow)"/><path d="M653.0,597.0 C607.0,597.0 855.0,509.0 809.0,509.0" class="edge" marker-end="url(#arrow)"/><path d="M827.0,333.0 C781.0,333.0 594.0,245.0 548.0,245.0" class="edge" marker-end="url(#arrow)"/><path d="M809.0,421.0 C855.0,421.0 781.0,333.0 827.0,333.0" class="edge" marker-end="url(#arrow)"/><path d="M827.0,421.0 C781.0,421.0 1029.0,333.0 983.0,333.0" class="edge" marker-end="url(#arrow)"/><path d="M1001.0,421.0 C955.0,421.0 1029.0,333.0 983.0,333.0" class="edge" marker-end="url(#arrow)"/><path d="M1175.0,421.0 C1129.0,421.0 1029.0,333.0 983.0,333.0" class="edge" marker-end="url(#arrow)"/><path d="M653.0,333.0 C607.0,333.0 420.0,245.0 374.0,245.0" class="edge" marker-end="url(#arrow)"/><path d="M635.0,421.0 C681.0,421.0 607.0,333.0 653.0,333.0" class="edge" marker-end="url(#arrow)"/><path d="M740.0,157.0 C694.0,157.0 855.0,69.0 809.0,69.0" class="edge" marker-end="url(#arrow)"/><path d="M914.0,157.0 C868.0,157.0 855.0,69.0 809.0,69.0" class="edge" marker-end="url(#arrow)"/><path d="M1088.0,157.0 C1042.0,157.0 855.0,69.0 809.0,69.0" class="edge" marker-end="url(#arrow)"/></g>
+      <g id="nodes"><g class="band"><line x1="44" y1="694" x2="1418" y2="694"/><text x="44" y="684">旁支 · 与主结论无连接（程序性开场）</text></g><g class="node" data-id="1" transform="translate(392.0,728.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">C</text><text class="lbl" x="26" y="30.0">动议初始即不平衡</text></g><g class="node" data-id="2" transform="translate(566.0,728.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">C</text><text class="lbl" x="26" y="30.0">政府选择改革负担很低</text></g><g class="node" data-id="3" transform="translate(740.0,728.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">R</text><text class="lbl" x="26" y="20.0">政府须论证改</text><text class="lbl" x="26" y="35.0">革动机与能力</text></g><g class="node" data-id="4" transform="translate(914.0,728.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">R</text><text class="lbl" x="26" y="30.0">否则改革方案空想化</text></g><g class="node" data-id="5" transform="translate(218.0,132.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">C</text><text class="lbl" x="26" y="30.0">反方须证三项举证责任</text></g><g class="node" data-id="6" transform="translate(44.0,220.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">C</text><text class="lbl" x="26" y="30.0">反方须证改革不可行</text></g><g class="node" data-id="7" transform="translate(218.0,220.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">C</text><text class="lbl" x="26" y="30.0">反方须证改革不必要</text></g><g class="node" data-id="8" transform="translate(392.0,220.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">C</text><text class="lbl" x="26" y="30.0">反方须证趋势及其危害</text></g><g class="node" data-id="9" transform="translate(131.0,396.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">R</text><text class="lbl" x="26" y="20.0">教育改革是自</text><text class="lbl" x="26" y="35.0">上而下推行</text></g><g class="node" data-id="10" transform="translate(479.0,308.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">C</text><text class="lbl" x="26" y="30.0">改革可行性相对较低</text></g><g class="node" data-id="11" transform="translate(305.0,396.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">E</text><text class="lbl" x="26" y="30.0">人口多教育系统复杂</text></g><g class="node" data-id="12" transform="translate(653.0,484.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">R</text><text class="lbl" x="26" y="20.0">多层级主体均</text><text class="lbl" x="26" y="35.0">须相应改变</text></g><g class="node" data-id="13" transform="translate(653.0,572.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">R</text><text class="lbl" x="26" y="30.0">改革周期长转型成本高</text></g><g class="node" data-id="14" transform="translate(566.0,220.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">R</text><text class="lbl" x="26" y="20.0">学生须重备新</text><text class="lbl" x="26" y="35.0">考试增压力</text></g><g class="node" data-id="15" transform="translate(740.0,220.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">R</text><text class="lbl" x="26" y="20.0">改革叠加新技</text><text class="lbl" x="26" y="35.0">能学习压力</text></g><g class="node" data-id="16" transform="translate(392.0,132.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">C</text><text class="lbl" x="26" y="30.0">改革对学生本身很不利</text></g><g class="node" data-id="17" transform="translate(914.0,220.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">I</text><text class="lbl" x="26" y="20.0">试点改革对同</text><text class="lbl" x="26" y="35.0">年考生不公</text></g><g class="node" data-id="18" transform="translate(1088.0,220.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">I</text><text class="lbl" x="26" y="20.0">全面改革对下</text><text class="lbl" x="26" y="35.0">届考生不公</text></g><g class="node" data-id="19" transform="translate(1262.0,220.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">I</text><text class="lbl" x="26" y="30.0">首批改革学生如实验鼠</text></g><g class="node" data-id="20" transform="translate(566.0,132.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">R</text><text class="lbl" x="26" y="20.0">焦虑学生最不</text><text class="lbl" x="26" y="35.0">需额外不确定</text></g><g class="node" data-id="21" transform="translate(827.0,308.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">C</text><text class="lbl" x="26" y="30.0">改革最大问题是不平等</text></g><g class="node" data-id="22" transform="translate(653.0,396.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">R</text><text class="lbl" x="26" y="30.0">富校富人资源多适应快</text></g><g class="node" data-id="23" transform="translate(827.0,396.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">R</text><text class="lbl" x="26" y="30.0">穷校农村缺能力难快变</text></g><g class="node" data-id="24" transform="translate(1001.0,396.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">I</text><text class="lbl" x="26" y="20.0">最缺资源学生</text><text class="lbl" x="26" y="35.0">被排除高考</text></g><g class="node" data-id="25" transform="translate(1175.0,396.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">R</text><text class="lbl" x="26" y="30.0">富人可请家教预测改革</text></g><g class="node" data-id="26" transform="translate(653.0,308.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">C</text><text class="lbl" x="26" y="20.0">现状虽不完美</text><text class="lbl" x="26" y="35.0">却最不不公</text></g><g class="node" data-id="27" transform="translate(479.0,396.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">E</text><text class="lbl" x="26" y="20.0">高考无需额外</text><text class="lbl" x="26" y="35.0">补课即可升学</text></g><g class="node" data-id="28" transform="translate(740.0,132.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">C</text><text class="lbl" x="26" y="30.0">改革收益不抵其害</text></g><g class="node is-conclusion" data-id="29" transform="translate(653.0,44.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">C</text><text class="lbl" x="26" y="20.0">稳定应成为学</text><text class="lbl" x="26" y="35.0">生首要考量</text></g><g class="node" data-id="30" transform="translate(914.0,132.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">R</text><text class="lbl" x="26" y="30.0">压力增大则稳定优先</text></g><g class="node" data-id="31" transform="translate(1088.0,132.0)"><rect width="156" height="50"/><text class="tag" x="9" y="20">I</text><text class="lbl" x="26" y="20.0">学生压力增大</text><text class="lbl" x="26" y="35.0">构成改革之害</text></g></g>
+    </svg>
+  </div>
+  <aside id="side">
+    <h2>节点</h2>
+    <div id="detail" class="muted">点一个矩形</div>
+  </aside>
+</div>
+<script>
+const DATA = {"title": "OO1 · 反方一辩 · 矩形图预览", "nodes": [{"id": 1, "text": "This debate motion is very unbalanced from the outset because the government bears a very low burden in choosing which education reform the government wants to carry out.", "label": "动议初始即不平衡", "crei": "C", "type": "premise", "is_conclusion": false, "in": [], "out": [2], "attacks": []}, {"id": 2, "text": "The government bears a very low burden in choosing which education reform the government wants to carry out.", "label": "政府选择改革负担很低", "crei": "C", "type": "premise", "is_conclusion": false, "in": [1, 3], "out": [], "attacks": [3]}, {"id": 3, "text": "Even though the government has the authority to characterize the reform model, the government cannot be as creative as the government wants when defining what the reform will look like; the government still has to defend why the government has the incentive and the capability to carry out the reform in the manner that the government itself characterizes.", "label": "政府须论证改革动机与能力", "crei": "R", "type": "premise", "is_conclusion": false, "in": [4], "out": [2], "attacks": []}, {"id": 4, "text": "Otherwise, the reform plan will exist in a vacuum and will be merely utopian.", "label": "否则改革方案空想化", "crei": "R", "type": "premise", "is_conclusion": false, "in": [], "out": [3], "attacks": []}, {"id": 5, "text": "The opposition must prove three burdens in order to win this debate.", "label": "反方须证三项举证责任", "crei": "C", "type": "premise", "is_conclusion": false, "in": [6, 7, 8], "out": [29], "attacks": []}, {"id": 6, "text": "The first burden the opposition must prove is why the reform is not feasible.", "label": "反方须证改革不可行", "crei": "C", "type": "premise", "is_conclusion": false, "in": [10], "out": [5], "attacks": []}, {"id": 7, "text": "The second burden the opposition must prove is why the reform is not necessary.", "label": "反方须证改革不必要", "crei": "C", "type": "premise", "is_conclusion": false, "in": [26], "out": [5], "attacks": []}, {"id": 8, "text": "The third burden the opposition must prove is what the likely trend of the reform is and why that trend will be bad.", "label": "反方须证趋势及其危害", "crei": "C", "type": "premise", "is_conclusion": false, "in": [21], "out": [5], "attacks": []}, {"id": 9, "text": "Education reform is top-down: the government makes changes, and everyone else must make changes accordingly.", "label": "教育改革是自上而下推行", "crei": "R", "type": "premise", "is_conclusion": false, "in": [], "out": [10], "attacks": []}, {"id": 10, "text": "Therefore, the feasibility of the education reform will be relatively low.", "label": "改革可行性相对较低", "crei": "C", "type": "premise", "is_conclusion": false, "in": [9, 11], "out": [6], "attacks": []}, {"id": 11, "text": "China has a very large population and a very complicated education system; when a small change is made, a huge number of people must change accordingly.", "label": "人口多教育系统复杂", "crei": "E", "type": "premise", "is_conclusion": false, "in": [12], "out": [10], "attacks": []}, {"id": 12, "text": "The Ministry of Education must change policies, school administrations must change textbooks and curricula, students must change accordingly, and tutoring institutions and school administration processes must change as well.", "label": "多层级主体均须相应改变", "crei": "R", "type": "premise", "is_conclusion": false, "in": [13], "out": [11], "attacks": []}, {"id": 13, "text": "This means the reform will be a very long process that takes a lot of time, money, manpower, and resources; all of these constitute a high transition cost.", "label": "改革周期长转型成本高", "crei": "R", "type": "premise", "is_conclusion": false, "in": [], "out": [12], "attacks": []}, {"id": 14, "text": "Students will be more stressed because students have spent time preparing for one set of tests that had not been reformed, and then the school changes the whole system and students have to prepare for a new set of systems, which gives students additional stress.", "label": "学生须重备新考试增压力", "crei": "R", "type": "premise", "is_conclusion": false, "in": [], "out": [16], "attacks": []}, {"id": 15, "text": "Under the current system, the stress of getting high scores remains the same; when a reform occurs, students have the additional stress of learning, for example, journalism skills and speaking skills.", "label": "改革叠加新技能学习压力", "crei": "R", "type": "premise", "is_conclusion": false, "in": [], "out": [16], "attacks": []}, {"id": 16, "text": "The education reform will be really, really bad for students themselves.", "label": "改革对学生本身很不利", "crei": "C", "type": "premise", "is_conclusion": false, "in": [14, 15, 17, 18, 19], "out": [29], "attacks": []}, {"id": 17, "text": "If the reform is carried out as a trial, for example with Shanghai implementing the reform first, then the reform will probably be unfair to other regions because students in the same year who are admitted to university on the same score basis are treated unfairly.", "label": "试点改革对同年考生不公", "crei": "I", "type": "premise", "is_conclusion": false, "in": [], "out": [16], "attacks": []}, {"id": 18, "text": "If the reform is a full reform, for example with all of China changing the system, the reform will be unfair to the next year of students because those students spent all their time preparing for the current test and then the government suddenly changes the test; those students have to start over and adapt to a new set of rules.", "label": "全面改革对下届考生不公", "crei": "I", "type": "premise", "is_conclusion": false, "in": [], "out": [16], "attacks": []}, {"id": 19, "text": "Even if the reform is done well and gradually, the first cohort of students that experiences the reform will be like laboratory mice because those students face a lot of uncertainty and confusion.", "label": "首批改革学生如实验鼠", "crei": "I", "type": "premise", "is_conclusion": false, "in": [], "out": [16], "attacks": []}, {"id": 20, "text": "Added uncertainty is the last thing that anxious students want because students already have enough stress preparing for the gaokao, a very complicated and competitive examination, and students also have additional stress preparing for new reform models.", "label": "焦虑学生最不需额外不确定", "crei": "R", "type": "premise", "is_conclusion": false, "in": [], "out": [29], "attacks": []}, {"id": 21, "text": "The biggest problem that the education reform brings is inequality.", "label": "改革最大问题是不平等", "crei": "C", "type": "premise", "is_conclusion": false, "in": [22, 23, 24, 25], "out": [8], "attacks": []}, {"id": 22, "text": "Rich schools and rich people can adapt faster to the reform because rich schools and rich people have a lot of resources; rich schools and rich people can afford tutors and have many people helping them adapt to the new reform.", "label": "富校富人资源多适应快", "crei": "R", "type": "premise", "is_conclusion": false, "in": [], "out": [21], "attacks": []}, {"id": 23, "text": "In poor schools and rural areas, students and teachers only know what the current textbooks look like; poor schools and rural areas do not have the ability to change quickly because their teachers also do not know what the reform will look like.", "label": "穷校农村缺能力难快变", "crei": "R", "type": "premise", "is_conclusion": false, "in": [], "out": [21], "attacks": []}, {"id": 24, "text": "Students with the least resources will be simply excluded from the gaokao system, which is principally wrong because the gaokao system is meant to be the most unified and most standardized system, one that does not look at how rich or poor a student is or how many skills or tutors a student has.", "label": "最缺资源学生被排除高考", "crei": "I", "type": "premise", "is_conclusion": false, "in": [], "out": [21], "attacks": []}, {"id": 25, "text": "Inequality is a very big problem on the opposition side of the debate because rich people can get tutors to predict what the reform will be like next year, while poor people do not have the ability to do that.", "label": "富人可请家教预测改革", "crei": "R", "type": "premise", "is_conclusion": false, "in": [], "out": [21], "attacks": []}, {"id": 26, "text": "The opposition proves why the status quo is good enough because even if the current government system is not perfect, the current system is proven to be already suitable in the status quo, and the current system is the least unjust way of facing inequality because the current system focuses only on academic scores.", "label": "现状虽不完美却最不不公", "crei": "C", "type": "premise", "is_conclusion": false, "in": [27], "out": [7], "attacks": []}, {"id": 27, "text": "Students do not have to take extra classes in order to get admitted to a university under the gaokao, in contrast to what is already seen in, for example, U.S. school admissions.", "label": "高考无需额外补课即可升学", "crei": "E", "type": "premise", "is_conclusion": false, "in": [], "out": [26], "attacks": []}, {"id": 28, "text": "Even if the education reform is beneficial, the benefits of the reform are not enough to outweigh the harms of the reform.", "label": "改革收益不抵其害", "crei": "C", "type": "premise", "is_conclusion": false, "in": [], "out": [29], "attacks": []}, {"id": 29, "text": "Students will still be more stressed on the opposition side of the debate, and therefore stability should be the most important thing for students and stakeholders.", "label": "稳定应成为学生首要考量", "crei": "C", "type": "conclusion", "is_conclusion": true, "in": [16, 20, 5, 28, 30, 31], "out": [], "attacks": []}, {"id": 30, "text": "If students will be more stressed under the reform, then stability should be the most important thing for students and stakeholders.", "label": "压力增大则稳定优先", "crei": "R", "type": "implicit_premise", "is_conclusion": false, "in": [], "out": [29], "attacks": []}, {"id": 31, "text": "Increased stress on students is a harm that counts against adopting the reform.", "label": "学生压力增大构成改革之害", "crei": "I", "type": "implicit_premise", "is_conclusion": false, "in": [], "out": [29], "attacks": []}]};
+const byId = Object.fromEntries(DATA.nodes.map(n => [n.id, n]));
+const svg = document.getElementById("svg");
+const canvas = document.getElementById("canvas");
+const detail = document.getElementById("detail");
+const CREI = {"C": "claim", "R": "reasoning", "E": "evidence", "I": "impact"};
+
+let vb = svg.viewBox.baseVal;
+let view = {x: 0, y: 0, w: vb.width, h: vb.height};
+function apply() { svg.setAttribute("viewBox", `${view.x} ${view.y} ${view.w} ${view.h}`); }
+const isNarrow = window.innerWidth < 760;
+if (isNarrow) {
+  const c = DATA.nodes.find(n => n.is_conclusion) || DATA.nodes[0];
+  const g = document.querySelector(`.node[data-id="${c.id}"]`);
+  if (g) {
+    const nums = (g.getAttribute("transform") || "").replace(/[^0-9.,-]/g, "").split(",").map(Number);
+    if (nums.length === 2) {
+      const cx = nums[0] + 78, cy = nums[1] + 25;
+      view.w = vb.width * 0.36; view.h = vb.height * 0.36;
+      view.x = cx - view.w / 2; view.y = cy - view.h / 2;
+      apply();
+    }
+  }
+}
+let drag = null;
+canvas.addEventListener("pointerdown", e => {
+  if (e.target.closest(".node")) return;
+  drag = {x: e.clientX, y: e.clientY, vx: view.x, vy: view.y};
+  canvas.classList.add("dragging"); canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener("pointermove", e => {
+  if (!drag) return;
+  const r = canvas.getBoundingClientRect();
+  const sx = view.w / r.width, sy = view.h / r.height;
+  view.x = drag.vx - (e.clientX - drag.x) * sx;
+  view.y = drag.vy - (e.clientY - drag.y) * sy;
+  apply();
+});
+canvas.addEventListener("pointerup", () => { drag = null; canvas.classList.remove("dragging"); });
+canvas.addEventListener("wheel", e => {
+  e.preventDefault();
+  const r = canvas.getBoundingClientRect();
+  const mx = view.x + (e.clientX - r.left) / r.width * view.w;
+  const my = view.y + (e.clientY - r.top) / r.height * view.h;
+  const k = e.deltaY > 0 ? 1.12 : 0.89;
+  view.w *= k; view.h *= k;
+  view.x = mx - (mx - view.x) * k; view.y = my - (my - view.y) * k;
+  apply();
+}, {passive: false});
+
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function chip(n) { return `<span class="muted">#${n.id}</span> ${esc(n.label)}`; }
+function upstream(id) {
+  const seen = new Set(), stack = [...(byId[id]?.in || [])];
+  while (stack.length) {
+    const x = stack.pop();
+    if (seen.has(x)) continue;
+    seen.add(x);
+    for (const y of (byId[x]?.in || [])) if (!seen.has(y)) stack.push(y);
+  }
+  const c = {C:0, R:0, E:0, I:0};
+  for (const x of seen) c[byId[x].crei] = (c[byId[x].crei] || 0) + 1;
+  return {n: seen.size, c};
+}
+function select(id) {
+  document.querySelectorAll(".node").forEach(g => g.classList.toggle("sel", +g.dataset.id === id));
+  const n = byId[id];
+  if (!n) return;
+  const ins = n.in.map(i => byId[i]).filter(Boolean);
+  const outs = n.out.map(i => byId[i]).filter(Boolean);
+  const up = upstream(id);
+  const upLine = up.n
+    ? `<div class="kv" style="margin-top:6px">上游 ${up.n} 个：<b>C ${up.c.C||0}</b> · R ${up.c.R||0} · E ${up.c.E||0} · I ${up.c.I||0}</div>`
+    : "";
+  detail.innerHTML = `
+    <div class="kv"><b>${n.crei} · ${CREI[n.crei]}</b> · #${n.id}${n.is_conclusion ? " · 主结论" : ""}</div>
+    ${upLine}
+    <h2>概括</h2><div class="full">${esc(n.label)}</div>
+    <h2>原文</h2><div class="full">${esc(n.text)}</div>
+    <h2>支持它的（${ins.length}）</h2><div class="links">${ins.map(x => `<div data-go="${x.id}">${chip(x)}</div>`).join("") || '<span class="muted">无</span>'}</div>
+    <h2>它支持的（${outs.length}）</h2><div class="links">${outs.map(x => `<div data-go="${x.id}">${chip(x)}</div>`).join("") || '<span class="muted">无</span>'}</div>
+    ${n.attacks.length ? `<h2>被攻击</h2><div class="links">${n.attacks.map(i => `<div data-go="${i}">${chip(byId[i])}</div>`).join("")}</div>` : ""}
+  `;
+  detail.querySelectorAll("[data-go]").forEach(el => el.addEventListener("click", () => select(+el.dataset.go)));
+}
+document.querySelectorAll(".node").forEach(g => {
+  g.addEventListener("click", e => { e.stopPropagation(); select(+g.dataset.id); });
+});
+</script>
+</body>
+</html>

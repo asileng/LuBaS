@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMdebate · 单设备录音</title>
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/rec.css">
+</head>
+<body>
+<div class="rec-wrap">
+  <header class="rec-head">
+    <div class="brand">AMdebate · 单设备录音</div>
+    <h1>主持人<span>代录</span></h1>
+    <p class="hint">不用每个人点进入。主持人按顺序录每一段，转写和 B 结果自动归到对应席位。</p>
+  </header>
+
+  <section class="panel" id="setupBox">
+    <div class="panel-title">开一场</div>
+    <input id="motionInput" placeholder="辩题，例如 Should we privatize prisons?" style="width:100%">
+    <div class="row" style="margin-top:12px">
+      <label class="field-inline">赛制模板
+        <select id="templateSelect">
+          <option value="8">BP 8 席</option>
+          <option value="4">BP 4 席</option>
+        </select>
+      </label>
+      <button class="primary" id="openBtn">开新场（接管全部席位）</button>
+    </div>
+    <p class="hint">开新场会清空当前房间，并用这台主持人设备接管全部席位；辩手/观众不用点进入。</p>
+  </section>
+
+  <section id="matchBox" class="hidden">
+    <section class="rec-now">
+      <div class="rec-label">当前 / 下一位</div>
+      <div class="rec-seat" id="nowSeat">—</div>
+      <div class="rec-type" id="nowType"></div>
+      <div class="rec-clock" id="clock">--:--</div>
+      <div class="level"><i id="level"></i></div>
+      <button class="primary rec-main" id="mainBtn" disabled>开始</button>
+      <div class="row" style="justify-content:center;margin-top:10px">
+        <button id="pauseBtn" class="hidden">暂停</button>
+        <button id="endBtn" disabled>结束整场</button>
+        <button id="newBtn">换一场</button>
+      </div>
+      <div class="hint" id="stateText"></div>
+      <div class="hint">换人顺序：先点「结束第 N 段」，等上一位完全讲完，再点「开始第 N+1 段」。<br>
+        单麦会录到全场声音；点早了会把上一位的收尾录进下一段。</div>
+      <div class="hint" id="micState">麦克风未启用</div>
+      <a class="hint" id="micTestLink" href="/mic?role=host&back=/rec">先试音</a>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">发言顺序 <span class="hint" id="planSummary"></span></div>
+      <div id="turns"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">转写 <span class="hint">仅主持人可见</span></div>
+      <div id="transcript"><div class="empty">还没有转写。</div></div>
+    </section>
+
+    <p class="hint" style="text-align:center">
+      <a href="/review">复盘</a> · <a href="/b">全员 B 图</a> · <a href="/judge">评委打分</a>
+    </p>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/static/rec.js"></script>
+<script src="/static/back-home.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+{
+  "prompt_version": "labels-v2-zh-en",
+  "conclusion_id": 1,
+  "nodes": {
+    "1": {
+      "label": "考试是最平等的评价方式",
+      "label_en": "Exams Most Equal Evaluation",
+      "crei": "C",
+      "why": "结论主张考试平等"
+    },
+    "2": {
+      "label": "考试历史上被证明有效",
+      "label_en": "Exams Proven Effective Historically",
+      "crei": "C",
+      "why": "分论点历史有效性"
+    },
+    "3": {
+      "label": "引入多次考试机会",
+      "label_en": "Introduce Multiple Exam Chances",
+      "crei": "C",
+      "why": "政策主张多次考试"
+    },
+    "4": {
+      "label": "上海春考两次英语取高分",
+      "label_en": "Shanghai Spring Exam Two Chances",
+      "crei": "E",
+      "why": "上海春考实例证据"
+    },
+    "5": {
+      "label": "多次机会改变一考定终身",
+      "label_en": "Multiple Chances End One-Exam Life",
+      "crei": "R",
+      "why": "解释多次机会改变现状"
+    },
+    "6": {
+      "label": "多次机会增加尝试次数",
+      "label_en": "More Chances More Attempts",
+      "crei": "R",
+      "why": "解释多次机会增加尝试"
+    },
+    "7": {
+      "label": "多次机会不增不平等因考试仍公平",
+      "label_en": "Multiple Chances Keep Fair Testing",
+      "crei": "R",
+      "why": "解释多次机会不增不平等"
+    },
+    "8": {
+      "label": "避免一次失误毁掉一生",
+      "label_en": "Avoid One Mistake Ruining Life",
+      "crei": "I",
+      "why": "对学生具体后果"
+    },
+    "9": {
+      "label": "多次机会缓解学生压力",
+      "label_en": "Relieve Student Stress",
+      "crei": "I",
+      "why": "对学生压力影响"
+    },
+    "10": {
+      "label": "期末考引入健康标准",
+      "label_en": "Add Health Criteria to Finals",
+      "crei": "C",
+      "why": "政策主张健康标准"
+    },
+    "11": {
+      "label": "健康保险低则扣分",
+      "label_en": "Deduct Points for Low Health Insurance",
+      "crei": "C",
+      "why": "具体扣分规则主张"
+    },
+    "12": {
+      "label": "健康标准非极端健康而是自主目标",
+      "label_en": "Health Criteria Not Extreme Health",
+      "crei": "R",
+      "why": "澄清健康标准含义"
+    },
+    "13": {
+      "label": "历史有效即最平等评价法",
+      "label_en": "Historical Effectiveness Means Equality",
+      "crei": "R",
+      "why": "连接历史有效与平等"
+    },
+    "14": {
+      "label": "多次考试不损评价平等",
+      "label_en": "Multiple Chances Preserve Equality",
+      "crei": "C",
+      "why": "主张多次考试不损平等"
+    },
+    "15": {
+      "label": "健康标准不损评价平等",
+      "label_en": "Health Criteria Preserve Equality",
+      "crei": "C",
+      "why": "主张健康标准不损平等"
+    }
+  },
+  "line_en": {
+    "历史有效性": "Historical Effectiveness",
+    "多次考试机会": "Multiple Exam Chances",
+    "健康标准": "Health Criteria"
+  },
+  "problems": [],
+  "line_missing": []
+}

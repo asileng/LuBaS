@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OG1 · am12</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,"Noto Sans SC",sans-serif;background:#1a1a2e;color:#eee;height:100vh;overflow:hidden}
+#top{display:flex;align-items:center;background:#16213e;border-bottom:2px solid #333;padding:0 16px;height:46px;gap:8px;flex-shrink:0}
+#top h1{color:#e94560;font-size:15px;white-space:nowrap;margin-right:8px}
+.tab,.btn{padding:6px 12px;cursor:pointer;font-size:12px;color:#aaa;border:1px solid transparent;background:none;border-radius:4px}
+.tab:hover,.btn:hover{color:#eee;background:#0f3460}
+.tab.active,.btn.active{color:#fff;background:#0f3460;border-color:#e94560}
+#wrap{display:flex;height:calc(100vh - 46px)}
+#stage{flex:1;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 20%,#1f2947,#14182b 70%)}
+#svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+#svg.dragging{cursor:grabbing}
+#side{width:320px;background:#16213e;border-left:1px solid #333;padding:12px;overflow-y:auto;flex-shrink:0;font-size:12px}
+#side h2{color:#e94560;font-size:12px;letter-spacing:.08em;margin:14px 0 6px}
+#side h2:first-child{margin-top:0}
+.cardrow{display:flex;flex-wrap:wrap;gap:6px}
+.card{background:#0f3460;border-radius:6px;padding:6px 9px;min-width:72px}
+.card b{display:block;font-size:15px;color:#fff}
+.card span{font-size:10px;color:#8fa3c8}
+.legend{display:flex;align-items:center;margin:4px 0;color:#b9c7e2;font-size:11px}
+.legend .sw{width:20px;height:10px;margin-right:7px;border-radius:2px;flex-shrink:0}
+.legend .ln{width:24px;height:3px;margin-right:7px;flex-shrink:0}
+#detail{background:#0f1b36;border:1px solid #26395f;border-radius:6px;padding:9px;line-height:1.5;min-height:70px}
+#detail .k{color:#8fa3c8}
+.chip{display:inline-block;padding:1px 6px;border-radius:9px;font-size:10px;margin:0 3px 3px 0;background:#0f3460;color:#cfd9ee}
+#merges div.m{border-bottom:1px solid #22304d;padding:5px 0;color:#b9c7e2}
+#merges .src{font-size:10px;color:#6d7fa3}
+.tooltip{position:fixed;background:#0f3460;border:1px solid #e94560;padding:9px 11px;border-radius:6px;font-size:12px;max-width:400px;display:none;pointer-events:none;z-index:200;line-height:1.5;color:#eee;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.muted{color:#6d7fa3}
+.warn{color:#fbbf24}
+.bad{color:#f87171}
+.good{color:#34d399}
+.node-label{fill:#cfd9ee;font-size:10px;pointer-events:none;text-anchor:middle}
+.node-sub{fill:#ff6b6b;font-size:9px;font-weight:bold;pointer-events:none;text-anchor:middle}
+
+</style></head><body>
+<div id="top">
+  <h1>am12 · Argument Graph</h1>
+  <span id="tabs"></span>
+  <a class="btn" href="index.html">总览</a>
+  <a class="btn" href="quadrants.html">四象限</a>
+  <span style="flex:1"></span>
+  <button class="btn active" data-filter="all" onclick="setFilter('all')">全部</button>
+  <button class="btn" data-filter="support" onclick="setFilter('support')">只看支持</button>
+  <button class="btn" data-filter="attack" onclick="setFilter('attack')">只看攻击</button>
+  <button class="btn" id="toggle-implicit" onclick="toggleImplicit()">隐藏隐性</button>
+  <button class="btn" id="toggle-labels" onclick="toggleLabels()">隐藏文字</button>
+</div>
+<div id="wrap">
+  <div id="stage">
+    <svg id="svg"><g id="viewport"></g></svg>
+    <div class="tooltip" id="tip"></div>
+  </div>
+  <div id="side">
+    <h2>概览</h2>
+    <div class="cardrow" id="cards"></div>
+    <div id="degraded" style="margin-top:6px"></div>
+    <h2>图例</h2>
+    <div id="legend"></div>
+    <h2>选中的节点</h2>
+    <div id="detail"><span class="muted">点图上的节点</span></div>
+    <h2>论点链</h2>
+    <div id="chains"></div>
+    <h2>结构缺口</h2>
+    <div id="gaps"></div>
+    <h2>合并组</h2>
+    <div id="merges"></div>
+    <h2>全部组件</h2>
+    <div id="components"></div>
+  </div>
+</div>
+<script>
+const DATA = [{"speaker": "OG1", "side": "gov", "speech_type": "立论", "motion": "This house regrets the emphasis on sacrificing when determining the moral value of actions.", "degraded": false, "nodes": [{"id": 1, "text": "Calling death for one's country the ultimate sacrifice is an assertion of power, and the opposition is lying when the opposition frames sacrifice as people dying for other people.", "type": "premise", "explicit": true, "role": "claim", "claim_line": "牺牲话语是权力工具", "stakeholder": "", "gap_note": ""}, {"id": 3, "text": "Sacrifice is manipulative because sacrifice is impossible to argue against, given that life is all-depleting and finalizing.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "牺牲话语是权力工具", "stakeholder": "", "gap_note": ""}, {"id": 5, "text": "The discourse of sacrifice has corrupted people's ability to see evil, and we prefer a world where the finalizing nature of sacrifice does not hijack the moral value of actions.", "type": "premise", "explicit": true, "role": "claim", "claim_line": "牺牲话语遮蔽恶", "stakeholder": "", "gap_note": ""}, {"id": 7, "text": "Life is the only thing people have, so the loss of life becomes an automatic moral metric; therefore martyrdom, motherhood, and soldiers' voluntary self-sacrifice are used to justify the actions of martyrs, mothers, and soldiers.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "牺牲话语是权力工具", "stakeholder": "", "gap_note": ""}, {"id": 9, "text": "The moral worth of sacrifice has played out throughout human history, and we argue that sacrifice has been weaponized in a fundamentally manipulative manner that allowed states to commit injustice and atrocity across the world.", "type": "premise", "explicit": true, "role": "claim", "claim_line": "牺牲被国家武器化", "stakeholder": "", "gap_note": ""}, {"id": 10, "text": "Pain is incomprehensible, alienating, and dehumanizing because no one else understands an individual's pain, so it is fundamentally unjust to prioritize the pain of sacrifice over the pain of other people.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "牺牲话语是权力工具", "stakeholder": "", "gap_note": ""}, {"id": 12, "text": "The emphasis on sacrifice has skewed moral consideration for the pain of others in three ways, and the first way is that weaponized sacrifice is bound to structures of power and privilege.", "type": "premise", "explicit": true, "role": "claim", "claim_line": "牺牲绑定权力结构", "stakeholder": "", "gap_note": ""}, {"id": 14, "text": "Powerful nations conscripted soldiers and used propaganda to justify wars despite atrocities, because sacrifice skewed moral consideration toward dying soldiers and away from the reasons the war was justified.", "type": "premise", "explicit": true, "role": "impact", "claim_line": "牺牲被国家武器化", "stakeholder": "被侵略国家的平民与士兵", "gap_note": ""}, {"id": 16, "text": "Mother Teresa giving up her life in Calcutta, child labor being tolerated, and mothers being asked to sacrifice more and give up more of their time are ways in which the patriarchy and internal power structures continuously coerce individuals to give up more in ways to which those individuals do not consent.", "type": "premise", "explicit": true, "role": "impact", "claim_line": "牺牲被国家武器化", "stakeholder": "被父权与权力结构胁迫牺牲的妇女和儿童", "gap_note": ""}, {"id": 17, "text": "Sacrifice emphasizes voluntary death while obscuring subjugation, as when the us-versus-them narrative of Christian martyrs justified colonialism on the basis that lives were being sacrificed.", "type": "premise", "explicit": true, "role": "impact", "claim_line": "牺牲被国家武器化", "stakeholder": "被殖民的有色人种", "gap_note": ""}, {"id": 19, "text": "Sacrifice is the fastest and most visceral way to see the pain of others, which makes certain deaths more important and more usable as evidence by states, while other burial sites are systematically buried.", "type": "premise", "explicit": true, "role": "impact", "claim_line": "牺牲绑定权力结构", "stakeholder": "暴行中未被看见的受害者", "gap_note": ""}, {"id": 21, "text": "War and humanitarian intervention can be justified in other ways that are not bounded by sacrifice, so arguing for war on the basis of sacrifice is far worse.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "牺牲话语是权力工具", "stakeholder": "", "gap_note": ""}, {"id": 23, "text": "The counterfactual rejects the belief that a person should sacrifice for other people, because glorifying sacrifice, as in the example of the Filipino priest, undercuts the excess pain and self-exhaustion that people are made to endure while climbing the social ladder.", "type": "premise", "explicit": true, "role": "claim", "claim_line": "牺牲美化自我耗尽", "stakeholder": "", "gap_note": ""}, {"id": 25, "text": "Activists are pressured to exhaust themselves and become martyrs for social progress, and this pressure is fundamentally immoral because activists are made to exhaust themselves in ways that most people would not.", "type": "premise", "explicit": true, "role": "impact", "claim_line": "牺牲美化自我耗尽", "stakeholder": "社会正义运动中的行动者", "gap_note": ""}, {"id": 27, "text": "We prefer life as a fundamental good and death as bad, but sacrifice distorts this metric into a shortcut and a harder path for people to attain the good of life.", "type": "premise", "explicit": true, "role": "mechanism", "claim_line": "牺牲美化自我耗尽", "stakeholder": "", "gap_note": ""}, {"id": 29, "text": "Because sacrifice has been manipulated and weaponized throughout human history in a manner that skews moral decision-making, we argue for opening government.", "type": "conclusion", "explicit": true, "role": "position", "claim_line": "", "stakeholder": "", "gap_note": ""}, {"id": 30, "text": "If a moral concept has been manipulated and weaponized throughout human history in a manner that skews moral decision-making, then we should adopt the position of opening government.", "type": "implicit_premise", "explicit": false, "role": "implicit", "claim_line": "", "stakeholder": "", "gap_note": ""}, {"id": 31, "text": "Skewing moral decision-making is a harm that ought to be opposed or corrected.", "type": "implicit_premise", "explicit": false, "role": "implicit", "claim_line": "", "stakeholder": "", "gap_note": ""}], "edges": [{"from": 9, "to": 29, "relation": "support"}, {"from": 12, "to": 29, "relation": "support"}, {"from": 1, "to": 9, "relation": "support"}, {"from": 14, "to": 9, "relation": "support"}, {"from": 16, "to": 9, "relation": "support"}, {"from": 17, "to": 9, "relation": "support"}, {"from": 3, "to": 1, "relation": "support"}, {"from": 7, "to": 1, "relation": "support"}, {"from": 10, "to": 1, "relation": "support"}, {"from": 21, "to": 1, "relation": "support"}, {"from": 23, "to": 1, "relation": "support"}, {"from": 25, "to": 1, "relation": "support"}, {"from": 27, "to": 1, "relation": "support"}, {"from": 5, "to": 29, "relation": "support"}, {"from": 19, "to": 12, "relation": "support"}, {"from": 30, "to": 29, "relation": "support"}, {"from": 31, "to": 29, "relation": "support"}], "components": [{"id": 1, "role": "premise", "text": "To call dying for one's country the ultimate sacrifice is a power assertion, and the opposition lies when it frames sacrifice as people dying for others.", "merged_into": null}, {"id": 2, "role": "premise", "text": "Opposition will lie to you in this debate when they say that people sacrifice themselves to die for others.", "merged_into": 1}, {"id": 3, "role": "claim", "text": "Sacrifice is manipulative because it is impossible to argue against, given the all-depleting, finalizing nature of life.", "merged_into": null}, {"id": 4, "role": "premise", "text": "It is impossible to argue against because of the all depleting nature of life.", "merged_into": 3}, {"id": 5, "role": "claim", "text": "The sacrifice discourse has corrupted our ability to see evil, and we prefer a world where moral value is not hijacked by the finalizing nature of sacrifice.", "merged_into": null}, {"id": 6, "role": "premise", "text": "Without the emphasis on sacrifice as defining the moral value of actions, we prefer a world where the moral determination of actions does not get hijacked by the ultimate and finalizing nature of sacrifice.", "merged_into": 5}, {"id": 7, "role": "premise", "text": "Life is the only thing we have, so its loss becomes an automatic moral metric; thus martyrdom, motherhood, and soldiers' voluntary self-sacrifice are used to justify their actions.", "merged_into": null}, {"id": 8, "role": "premise", "text": "Martyrdom, motherhood, soldiers—the circumstances of all these actions and all these individuals in the way in which they sacrifice their time, their effort and their lives for the sacrifice that they do, inherit the activities of these individuals are justified because of the voluntary self-inflicting nature of sacrifice.", "merged_into": 7}, {"id": 9, "role": "premise", "text": "Sacrifice's moral worth has played out throughout moral history, or throughout human history and we argue this has been done and weaponized in a fundamentally manipulative, in a weaponizing manner that allowed states to commit injustice and atrocity across the world.", "merged_into": null}, {"id": 10, "role": "premise", "text": "Pain is incomprehensible, alienating, and dehumanizing because no one else understands it, so it is fundamentally unjust to prioritize sacrifice's pain over others'.", "merged_into": null}, {"id": 11, "role": "claim", "text": "It is fundamentally unjust to prioritize individualizing and centralizing sacrifice pain over others.", "merged_into": 10}, {"id": 12, "role": "claim", "text": "The emphasis on sacrifice has skewed moral consideration for others' pain in three ways, the first being that weaponized sacrifice is bound to structures of power and privilege.", "merged_into": null}, {"id": 13, "role": "premise", "text": "Sacrifice in the way it has been weaponized has been bound to structures of power and privilege.", "merged_into": 12}, {"id": 14, "role": "premise", "text": "Conscripted soldiers from powerful nations were used with propaganda to justify wars despite atrocities, because sacrifice skewed moral consideration toward dying soldiers and away from why the war was justified.", "merged_into": null}, {"id": 15, "role": "premise", "text": "This sacrifice made it harder and harder for us to consider the moral circumstances of why this war was justified because it is skewed by sacrifice, because it is skewed by those soldiers that were dying.", "merged_into": 14}, {"id": 16, "role": "premise", "text": "Mother Teresa, giving up her life in Calcutta which is tolerated in humane child labor or even when mothers are asked to sacrifice more and give up more of their time, these are ways in which the patriarchy, internal power structures continuously coerced individuals in people to continuously give up in ways in which they do not consent.", "merged_into": null}, {"id": 17, "role": "premise", "text": "Sacrifice emphasizes voluntary death while obscuring subjugation, as when Christian martyrs' us-versus-them narrative justified colonialism on the basis that lives were being sacrificed.", "merged_into": null}, {"id": 18, "role": "premise", "text": "The us versus them narrative that is created by Christian martyrs when they entered into the Philippines, when they argued that it is so easy for us to fight against individuals of color, individuals who were savages, individuals who were threatening a Christian social order of God by saying that you need to try and change these nations. You need to justify colonialism on the basis that people's lives were being sacrificed.", "merged_into": 17}, {"id": 19, "role": "premise", "text": "Sacrifice is the fastest, most visceral way to see others' pain, making certain deaths more important and usable as state evidence, while other burial sites are systematically buried.", "merged_into": null}, {"id": 20, "role": "premise", "text": "When all the evidence of other burial sites get systematically buried as a consequence of those atrocities, but it is only those coffins, only those particular sacrifices that are shown more and more over others.", "merged_into": 19}, {"id": 21, "role": "premise", "text": "War and humanitarian intervention can be justified in other ways not bounded by sacrifice, so arguing war on the basis of sacrifice is far worse.", "merged_into": null}, {"id": 22, "role": "claim", "text": "It is far worse for you to argue war on that basis because of sacrifice.", "merged_into": 21}, {"id": 23, "role": "claim", "text": "The counterfactual rejects the belief that one should sacrifice for others, since glorifying sacrifice (as in the Filipino priest example) undercuts excess pain and self-exhaustion people are made to endure climbing the social ladder.", "merged_into": null}, {"id": 24, "role": "premise", "text": "The best case of opposition in this world is the Filipino priest that runs up to agronate and holds it to their own to sacrifice themselves for protecting school children. But what does the glorification of sacrifice undermine? It undercuts the excess pain and sacrifice that otherwise individuals would not have made and are made to make as a consequence of lifting themselves into social ladder.", "merged_into": 23}, {"id": 25, "role": "premise", "text": "Activists are pressured to exhaust themselves and become martyrs for social progress, which is fundamentally immoral because they are made to exhaust themselves in ways most people would not.", "merged_into": null}, {"id": 26, "role": "claim", "text": "We argue that this is fundamentally immoral because the way in which those individuals are made to exhaust themselves in ways that a lot of people would otherwise not.", "merged_into": 25}, {"id": 27, "role": "premise", "text": "We prefer life as a fundamental good and death as bad, but sacrifice distorts this metric into a shortcut and a harder path for people to attain it.", "merged_into": null}, {"id": 28, "role": "premise", "text": "The way in which sacrifice changes that metric, it makes it a shortcut and a harder way for people to try and get that metric for themselves.", "merged_into": 27}, {"id": 29, "role": "major_claim", "text": "Because we argue that the way in which sacrifice is paid out to our human history and the way in which it has been manipulated and weaponized in this particular manner to skew moral decision making, we argue for opening government.", "merged_into": null}], "merges": [{"ids": [3, 4], "representative": 3, "source": "model", "text": "Sacrifice is manipulative because it is impossible to argue against, given the all-depleting, finalizing nature of life."}, {"ids": [1, 2], "representative": 1, "source": "model", "text": "To call dying for one's country the ultimate sacrifice is a power assertion, and the opposition lies when it frames sacrifice as people dying for others."}, {"ids": [5, 6], "representative": 5, "source": "model", "text": "The sacrifice discourse has corrupted our ability to see evil, and we prefer a world where moral value is not hijacked by the finalizing nature of sacrifice."}, {"ids": [7, 8], "representative": 7, "source": "model", "text": "Life is the only thing we have, so its loss becomes an automatic moral metric; thus martyrdom, motherhood, and soldiers' voluntary self-sacrifice are used to justify their actions."}, {"ids": [10, 11], "representative": 10, "source": "model", "text": "Pain is incomprehensible, alienating, and dehumanizing because no one else understands it, so it is fundamentally unjust to prioritize sacrifice's pain over others'."}, {"ids": [12, 13], "representative": 12, "source": "model", "text": "The emphasis on sacrifice has skewed moral consideration for others' pain in three ways, the first being that weaponized sacrifice is bound to structures of power and privilege."}, {"ids": [14, 15], "representative": 14, "source": "model", "text": "Conscripted soldiers from powerful nations were used with propaganda to justify wars despite atrocities, because sacrifice skewed moral consideration toward dying soldiers and away from why the war was justified."}, {"ids": [17, 18], "representative": 17, "source": "model", "text": "Sacrifice emphasizes voluntary death while obscuring subjugation, as when Christian martyrs' us-versus-them narrative justified colonialism on the basis that lives were being sacrificed."}, {"ids": [19, 20], "representative": 19, "source": "model", "text": "Sacrifice is the fastest, most visceral way to see others' pain, making certain deaths more important and usable as state evidence, while other burial sites are systematically buried."}, {"ids": [21, 22], "representative": 21, "source": "model", "text": "War and humanitarian intervention can be justified in other ways not bounded by sacrifice, so arguing war on the basis of sacrifice is far worse."}, {"ids": [23, 24], "representative": 23, "source": "model", "text": "The counterfactual rejects the belief that one should sacrifice for others, since glorifying sacrifice (as in the Filipino priest example) undercuts excess pain and self-exhaustion people are made to endure climbing the social ladder."}, {"ids": [25, 26], "representative": 25, "source": "model", "text": "Activists are pressured to exhaust themselves and become martyrs for social progress, which is fundamentally immoral because they are made to exhaust themselves in ways most people would not."}, {"ids": [27, 28], "representative": 27, "source": "model", "text": "We prefer life as a fundamental good and death as bad, but sacrifice distorts this metric into a shortcut and a harder path for people to attain it."}], "implicit": [{"text": "If a moral concept has been manipulated and weaponized throughout human history in a manner that skews moral decision-making, then we should adopt the position of opening government.", "role": "implicit_premise", "justification": "The conclusion moves from descriptive claims about sacrifice's historical manipulation to a normative advocacy for 'opening government.' Nothing in the stated premises explicitly links the diagnosis of sacrifice's weaponization to the policy/position of opening government, so this bridging premise is required for the inference to be valid."}, {"text": "Skewing moral decision-making is a harm that ought to be opposed or corrected.", "role": "implicit_premise", "justification": "The premises establish that sacrifice skews moral decision-making, but the normative conclusion that we should therefore argue for opening government requires the unstated evaluative assumption that such skewing is bad and warrants correction."}], "chains": [{"claim_line": "牺牲话语是权力工具", "path": [1, 3, 7, 10, 21], "complete": false}, {"claim_line": "牺牲被国家武器化", "path": [9, 14, 16, 17], "complete": true}, {"claim_line": "牺牲绑定权力结构", "path": [12, 19], "complete": true}, {"claim_line": "牺牲美化自我耗尽", "path": [23, 25, 27], "complete": true}, {"claim_line": "牺牲话语遮蔽恶", "path": [5], "complete": false}], "gaps": ["「牺牲话语是权力工具」链缺 impact：组件 1、3、7、10、21 均为前提/机制，未落到明确群体受益或受损；原文中该链的损害表述停留在「corrupted our ability to see evil」层面，未指定 stakeholder。", "「牺牲话语遮蔽恶」是光杆 claim：组件 5 既无 mechanism 支撑也无 impact，保留为 claim。", "组件 9 与 12 均直接支持主结论 29，但 9 同时是「牺牲被国家武器化」链的起点 claim，12 是「牺牲绑定权力结构」链的起点 claim。", "组件 14、16、17 在 Step5 中被标为支持 9，但原文中它们各自包含明确的群体受损描述，故同时列为 impact。", "组件 19 在 Step5 中支持 12，原文明确提到「other burial sites get systematically buried」，故列为 impact。", "组件 25 在 Step5 中支持 1，但原文明确提到社会正义运动者被压迫耗尽，故列为 impact。", "隐式前提 30、31 支持主结论 29，未单独成链。"], "meta": {"prompt_version": "46db922c", "llm_calls": 28, "elapsed_sec": 71.32, "steps_ok": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "steps_failed": [], "errors": {}, "asr_corrections": [{"from": "\\bour Cuban history\\b", "to": "our human history", "count": 1, "note": "ASR 把 human 听成 Cuban"}], "duplicate_unmerged": []}}];
+const PALETTE = ["#2ecc71","#9b59b6","#e67e22","#38bdf8","#f472b6","#a3e635","#fbbf24","#22d3ee","#fb923c","#c084fc"];
+const ROLE_COLOR = {position:"#4a90d9", implicit:"#6b7280", unclassified:"#94a3b8"};
+const ROLE_LABEL = {position:"POSITION", claim:"CLAIM", mechanism:"MECHANISM", impact:"IMPACT", implicit:"IMPLICIT", unclassified:"COMPONENT"};
+let current = 0, filter = "all", hideImplicit = false, hideLabels = false, selected = null, chainHighlight = null;
+let scale = 1, tx = 0, ty = 0;
+const svg = document.getElementById("svg");
+const viewport = document.getElementById("viewport");
+const tip = document.getElementById("tip");
+
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function wrap(text,n){const words=String(text||"").split(/\s+/);const lines=[];let line="";for(const w of words){if((line+" "+w).trim().length>n&&line){lines.push(line);line=w;}else{line=(line+" "+w).trim();}}if(line)lines.push(line);if(lines.length>4){lines.length=4;lines[3]=lines[3].slice(0,Math.max(0,n-1))+"…";}return lines;}
+
+function claimColors(ds){
+  const map={};let i=0;
+  for(const n of ds.nodes){if(n.claim_line&&!(n.claim_line in map)){map[n.claim_line]=PALETTE[i++%PALETTE.length];}}
+  return map;
+}
+function colorOf(n,colors){
+  if(n.role==="position")return ROLE_COLOR.position;
+  if(n.role==="implicit")return ROLE_COLOR.implicit;
+  if(n.claim_line&&colors[n.claim_line])return colors[n.claim_line];
+  return ROLE_COLOR.unclassified;
+}
+function levels(ds){
+  const incoming={};for(const e of ds.edges){(incoming[e.to]=incoming[e.to]||[]).push(e.from);}
+  const lv={};const main=(ds.nodes.find(n=>n.role==="position")||ds.nodes.find(n=>n.type==="conclusion")||{}).id;
+  if(main==null)return lv;
+  lv[main]=0;const q=[main];
+  while(q.length){const t=q.shift();for(const s of (incoming[t]||[])){const cand=lv[t]+1;if(lv[s]===undefined||cand>lv[s]){lv[s]=cand;q.push(s);}}}
+  for(const n of ds.nodes){if(lv[n.id]===undefined)lv[n.id]=Math.max(1,...Object.values(lv),1);}
+  return lv;
+}
+function shapeFor(n,x,y,color,ds){
+  const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+  const shape=document.createElementNS("http://www.w3.org/2000/svg","g");
+  shape.style.cursor="pointer";
+  shape.addEventListener("click",ev=>{ev.stopPropagation();selectNode(n.id);});
+  shape.addEventListener("mouseenter",ev=>showTip(ev,n));
+  shape.addEventListener("mousemove",ev=>moveTip(ev));
+  shape.addEventListener("mouseleave",hideTip);
+  const half=24;
+  if(n.role==="position"||n.role==="claim"){
+    const r=n.role==="position"?30:23;
+    const p=document.createElementNS("http://www.w3.org/2000/svg","polygon");
+    p.setAttribute("points",`${x},${y-r} ${x+r},${y} ${x},${y+r} ${x-r},${y}`);
+    p.setAttribute("fill",color);p.setAttribute("stroke",selected===n.id?"#fff":"rgba(255,255,255,.55)");
+    p.setAttribute("stroke-width",selected===n.id?"3":"1.6");
+    shape.appendChild(p);
+  } else if(n.role==="impact"){
+    const r=26,pts=[];
+    for(let i=0;i<6;i++){const a=Math.PI/3*i-Math.PI/2;pts.push(`${x+r*Math.cos(a)},${y+r*Math.sin(a)}`);}
+    const p=document.createElementNS("http://www.w3.org/2000/svg","polygon");
+    p.setAttribute("points",pts.join(" "));p.setAttribute("fill",color);
+    p.setAttribute("stroke",selected===n.id?"#fff":"rgba(255,255,255,.55)");p.setAttribute("stroke-width",selected===n.id?"3":"1.6");
+    shape.appendChild(p);
+  } else {
+    const w=n.role==="mechanism"?118:126,h=44;
+    const r=document.createElementNS("http://www.w3.org/2000/svg","rect");
+    r.setAttribute("x",x-w/2);r.setAttribute("y",y-h/2);r.setAttribute("width",w);r.setAttribute("height",h);r.setAttribute("rx",8);
+    const implicit=n.role==="implicit"||!n.explicit;
+    r.setAttribute("fill",implicit?"rgba(107,114,128,.35)":color);
+    r.setAttribute("stroke",selected===n.id?"#fff":(implicit?"#9ca3af":"rgba(255,255,255,.45)"));
+    r.setAttribute("stroke-width",selected===n.id?"3":"1.5");
+    if(implicit)r.setAttribute("stroke-dasharray","6 4");
+    shape.appendChild(r);
+  }
+  g.appendChild(shape);
+  if(!hideLabels){
+    const lines=wrap(n.text,20);
+    const top=y+(n.role==="position"||n.role==="claim"?34:28);
+    lines.forEach((line,i)=>{
+      const t=document.createElementNS("http://www.w3.org/2000/svg","text");
+      t.setAttribute("x",x);t.setAttribute("y",top+i*12);t.setAttribute("class","node-label");
+      if(i===0){
+        const badge=document.createElementNS("http://www.w3.org/2000/svg","tspan");
+        badge.setAttribute("fill","#8fa3c8");badge.setAttribute("font-size","8.5");badge.textContent="#" + n.id + " ";
+        t.appendChild(badge);
+      }
+      t.appendChild(document.createTextNode(line));
+      g.appendChild(t);
+    });
+    if(n.stakeholder){
+      const t=document.createElementNS("http://www.w3.org/2000/svg","text");
+      t.setAttribute("x",x);t.setAttribute("y",top+lines.length*12+3);t.setAttribute("class","node-sub");t.textContent="SH: "+n.stakeholder;g.appendChild(t);
+    }
+  }
+  return g;
+}
+function render(){
+  const ds=DATA[current];const colors=claimColors(ds);const lv=levels(ds);
+  const byLevel={};for(const n of ds.nodes){(byLevel[lv[n.id]]=byLevel[lv[n.id]]||[]).push(n);}
+  const maxLevel=Math.max(0,...Object.keys(byLevel).map(Number));
+  const maxRow=Math.max(1,...Object.values(byLevel).map(a=>a.length));
+  const W=Math.max(1180,maxRow*200),HH=140+(maxLevel+1)*160;
+  const pos={};
+  for(const key of Object.keys(byLevel)){
+    const level=Number(key);const arr=byLevel[level].sort((a,b)=>a.id-b.id);
+    arr.forEach((n,i)=>{pos[n.id]={x:(i+.5)*W/arr.length,y:80+(maxLevel-level)*160};});
+  }
+  viewport.innerHTML="";
+  const defs=document.createElementNS("http://www.w3.org/2000/svg","defs");
+  defs.innerHTML='<marker id="arr" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#8fa3c8"/></marker><marker id="arr-red" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#e74c3c"/></marker>';
+  viewport.appendChild(defs);
+  const nodes={};for(const n of ds.nodes)nodes[n.id]=n;
+  for(const e of ds.edges){
+    if(filter!=="all"&&e.relation!==filter)continue;
+    const a=pos[e.from],b=pos[e.to];if(!a||!b)continue;
+    const na=nodes[e.from],nb=nodes[e.to];
+    if(hideImplicit&&(na.role==="implicit"||nb.role==="implicit"))continue;
+    const attack=e.relation==="attack";
+    const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+    const x1=a.x,y1=a.y-30,x2=b.x,y2=b.y+30,my=(y1+y2)/2;
+    path.setAttribute("d",`M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`);
+    path.setAttribute("fill","none");path.setAttribute("stroke",attack?"#e74c3c":"#8fa3c8");
+    path.setAttribute("stroke-width",attack?"2.4":"1.8");path.setAttribute("opacity",attack?".95":".65");
+    if(attack)path.setAttribute("stroke-dasharray","7 5");
+    path.setAttribute("marker-end",attack?"url(#arr-red)":"url(#arr)");
+    viewport.appendChild(path);
+  }
+  for(const n of ds.nodes){
+    if(hideImplicit&&n.role==="implicit")continue;
+    const p=pos[n.id];if(!p)continue;
+    if(chainHighlight&&!chainHighlight.includes(n.id))continue;
+    viewport.appendChild(shapeFor(n,p.x,p.y,colorOf(n,colors),ds));
+  }
+  viewport.setAttribute("transform",`translate(${tx},${ty}) scale(${scale})`);
+  renderSide(ds,colors);
+  document.getElementById("tabs").innerHTML=DATA.map((d,i)=>`<button class="tab ${i===current?"active":""}" onclick="setTab(${i})">${esc(d.speaker)} · ${esc(d.speech_type)}</button>`).join("");
+}
+function renderSide(ds,colors){
+  document.getElementById("cards").innerHTML=[
+    ["组件",ds.components.length],["合并",ds.merges.length],["节点",ds.nodes.length],
+    ["边",ds.edges.length],["隐性",ds.implicit.length],["调用",ds.meta.llm_calls]
+  ].map(([k,v])=>`<div class="card"><b>${v}</b><span>${k}</span></div>`).join("");
+  const dg=document.getElementById("degraded");
+  if(ds.degraded){
+    const fails=(ds.meta.steps_failed||[]).join(", ")||"—";
+    dg.innerHTML=`<div class="warn">degraded=true · 失败步骤 ${esc(fails)}</div><div class="muted">有步骤失败或模型结果被拒绝后回退；不是分数。原因在结果 JSON 的 meta.errors 里。</div>`;
+  } else {
+    dg.innerHTML=`<div class="good">全部 12 步完成，无回退</div>`;
+  }
+  const roleLegend=[["position","POSITION / 总论点","#4a90d9"],["claim","CLAIM / 链条起点","#2ecc71"],["mechanism","MECHANISM / 中间环节","#9b59b6"],["impact","IMPACT / 链条终点","#e67e22"],["implicit","IMPLICIT / 隐性前提","#6b7280"]];
+  const lines=ds.edges.some(e=>e.relation==="attack")?[["support","support","#8fa3c8"],["attack","attack","#e74c3c"]]:[["support","support","#8fa3c8"]];
+  document.getElementById("legend").innerHTML=
+    roleLegend.map(([r,l,c])=>`<div class="legend"><span class="sw" style="background:${c}"></span>${l}</div>`).join("")+
+    lines.map(([r,l,c])=>`<div class="legend"><span class="ln" style="background:${c}"></span>${l}</div>`).join("")+
+    Object.entries(colors).map(([k,c])=>`<div class="legend"><span class="sw" style="background:${c}"></span>${esc(k)}</div>`).join("");
+  document.getElementById("chains").innerHTML=ds.chains.length?ds.chains.map((c,i)=>
+    `<div class="legend" style="cursor:pointer" onclick="highlightChain(${i})"><span class="sw" style="background:${colors[c.claim_line]||"#888"}"></span>${esc(c.claim_line)} · ${c.path.map(x=>"#"+x).join(" → ")} ${c.complete?'<span class="good">✓</span>':'<span class="warn">断</span>'}</div>`
+  ).join(""):'<span class="muted">未标注</span>';
+  document.getElementById("gaps").innerHTML=ds.gaps.length?ds.gaps.map(g=>`<div class="muted" style="margin:4px 0">· ${esc(g)}</div>`).join(""):'<span class="muted">无</span>';
+  document.getElementById("merges").innerHTML=ds.merges.map(m=>
+    `<div class="m"><b>${m.ids.map(x=>"#"+x).join(", ")}</b> → #${m.representative}<br>${esc(m.text.slice(0,150))}<div class="src">${esc(m.source)}</div></div>`
+  ).join("")||'<span class="muted">无</span>';
+  document.getElementById("components").innerHTML=ds.components.map(c=>
+    `<div style="margin:3px 0;color:${c.merged_into?"#6d7fa3":"#cfd9ee"}">#${c.id} ${c.merged_into?"→ #"+c.merged_into:""} <span class="chip">${esc(c.role)}</span>${esc(c.text.slice(0,70))}</div>`
+  ).join("");
+  if(selected!=null)selectNode(selected,true);
+}
+function selectNode(id,keep){
+  const ds=DATA[current];const n=ds.nodes.find(x=>x.id===id);if(!n)return;
+  selected=id;
+  const ins=ds.edges.filter(e=>e.to===id),outs=ds.edges.filter(e=>e.from===id);
+  const rel=(e,dir)=>`${dir==="in"?"←":"→"} #${dir==="in"?e.from:e.to} <span class="muted">${e.relation}</span>`;
+  document.getElementById("detail").innerHTML=
+    `<div><b>#${n.id}</b> <span class="chip" style="background:${ROLE_COLOR[n.role]||"#0f3460"};color:#0b1220">${ROLE_LABEL[n.role]||n.role}</span>${n.claim_line?`<span class="chip">${esc(n.claim_line)}</span>`:""}</div>
+     <div style="margin-top:6px;line-height:1.45">${esc(n.text)}</div>
+     ${n.stakeholder?`<div class="node-sub" style="text-align:left;margin-top:5px">Stakeholder: ${esc(n.stakeholder)}</div>`:""}
+     ${n.gap_note?`<div class="warn" style="margin-top:5px">缺口：${esc(n.gap_note)}</div>`:""}
+     <div class="muted" style="margin-top:6px">${ins.map(e=>rel(e,"in")).join(" · ")||"无入边"}</div>
+     <div class="muted">${outs.map(e=>rel(e,"out")).join(" · ")||"无出边"}</div>`;
+  if(!keep)render();
+}
+function highlightChain(i){
+  const c=DATA[current].chains[i];chainHighlight=chainHighlight?null:c.path;selected=null;render();
+  if(chainHighlight){document.getElementById("detail").innerHTML=`<b>链条：${esc(c.claim_line)}</b><div class="muted" style="margin-top:5px">${c.path.map(x=>"#"+x).join(" → ")}</div><div style="margin-top:5px">${c.complete?'<span class="good">完整</span>':'<span class="warn">未落到 impact</span>'}</div>`;}
+}
+function showTip(ev,n){
+  tip.innerHTML=`<b>[${ROLE_LABEL[n.role]||n.role}] #${n.id}</b><br>${esc(n.text)}`+
+    (n.claim_line?`<br><span style="color:#8fa3c8">claim_line: ${esc(n.claim_line)}</span>`:"")+
+    (n.stakeholder?`<br><span style="color:#ff6b6b;font-weight:bold">Stakeholder: ${esc(n.stakeholder)}</span>`:"");
+  tip.style.display="block";moveTip(ev);
+}
+function moveTip(ev){tip.style.left=(ev.clientX+15)+"px";tip.style.top=(ev.clientY-10)+"px";}
+function hideTip(){tip.style.display="none";}
+function setTab(i){current=i;selected=null;chainHighlight=null;scale=1;tx=0;ty=0;render();}
+function setFilter(f){filter=f;document.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b.dataset.filter===f));render();}
+function toggleImplicit(){hideImplicit=!hideImplicit;document.getElementById("toggle-implicit").classList.toggle("active",hideImplicit);render();}
+function toggleLabels(){hideLabels=!hideLabels;document.getElementById("toggle-labels").classList.toggle("active",hideLabels);render();}
+
+// pan / zoom
+let dragging=false,lastX=0,lastY=0;
+svg.addEventListener("pointerdown",e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;svg.classList.add("dragging");});
+svg.addEventListener("pointermove",e=>{if(!dragging)return;tx+=e.clientX-lastX;ty+=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;viewport.setAttribute("transform",`translate(${tx},${ty}) scale(${scale})`);});
+window.addEventListener("pointerup",()=>{dragging=false;svg.classList.remove("dragging");});
+svg.addEventListener("wheel",e=>{e.preventDefault();const f=e.deltaY<0?1.1:.9;const ns=Math.min(3,Math.max(.35,scale*f));const r=svg.getBoundingClientRect();const mx=e.clientX-r.left,my=e.clientY-r.top;tx=mx-(mx-tx)*(ns/scale);ty=my-(my-ty)*(ns/scale);scale=ns;viewport.setAttribute("transform",`translate(${tx},${ty}) scale(${scale})`);},{passive:false});
+window.addEventListener("resize",()=>render());
+render();
+</script></body></html>

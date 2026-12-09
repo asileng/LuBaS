@@ -1,0 +1,83 @@
+{
+  "prompt_version": "labels-v2-zh-en",
+  "conclusion_id": 1,
+  "nodes": {
+    "1": {
+      "label": "高考按国情公平分配有限机会",
+      "label_en": "Gaokao Distributes Limited Opportunities",
+      "crei": "C",
+      "why": "结论：高考是分配机会的选拔机制"
+    },
+    "4": {
+      "label": "政府假设大学想选有能力学生",
+      "label_en": "Government Assumes Universities Select Capable",
+      "crei": "R",
+      "why": "解释选拔标准背后的政府假设"
+    },
+    "5": {
+      "label": "农村女孩靠高考改变命运",
+      "label_en": "Village Girl Changes Fate Via Gaokao",
+      "crei": "I",
+      "why": "落到农村女孩的具体后果"
+    },
+    "6": {
+      "label": "学生入学前不懂AI难改命运",
+      "label_en": "Students Lack Prior AI Exposure",
+      "crei": "R",
+      "why": "以缺乏AI接触推理资源差距"
+    },
+    "8": {
+      "label": "加小测面试加重健康焦虑",
+      "label_en": "Extra Tests Worsen Health Anxiety",
+      "crei": "R",
+      "why": "解释加试增加准备负担的机制"
+    },
+    "11": {
+      "label": "教育目的与选拔机制被混淆",
+      "label_en": "Education Purpose Confused With Selection",
+      "crei": "C",
+      "why": "主张教育目的被选拔机制混淆"
+    },
+    "14": {
+      "label": "富家富区学生请得起面试教练",
+      "label_en": "Rich Students Afford Interview Coaches",
+      "crei": "E",
+      "why": "外部可核查的资源差距例子"
+    },
+    "16": {
+      "label": "多轮竞争因攀比加剧焦虑",
+      "label_en": "Multiple Rounds Extend Student Pressure",
+      "crei": "R",
+      "why": "解释多轮竞争引发焦虑的机制"
+    },
+    "18": {
+      "label": "可另寻专业教育机会替代高考",
+      "label_en": "Find Alternative Professional Education Paths",
+      "crei": "C",
+      "why": "主张不必依赖高考的替代路径"
+    },
+    "19": {
+      "label": "国情下选拔机制适合分配机会",
+      "label_en": "Selection Mechanism Suits National Conditions",
+      "crei": "C",
+      "why": "结论：选拔机制适合中国国情"
+    },
+    "20": {
+      "label": "公平分配需稳定可管理方法",
+      "label_en": "Fair Distribution Needs Manageable Method",
+      "crei": "R",
+      "why": "推理公平分配要求稳定方法"
+    }
+  },
+  "line_en": {
+    "选拔目的": "Selection Purpose",
+    "公平流动": "Fair Mobility",
+    "资源差距": "Resource Gap",
+    "健康负担": "Health Burden",
+    "教育目的混淆": "Purpose Confusion",
+    "竞争压力": "Competition Pressure",
+    "替代路径": "Alternatives"
+  },
+  "problems": [],
+  "line_missing": []
+}

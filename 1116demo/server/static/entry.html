@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AMdebate · 选择身份</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="join-wrap">
+  <header class="top">
+    <div>
+      <div class="brand">AMdebate</div>
+      <h1>请选择<span>你的身份</span></h1>
+      <div class="motion" id="motion">连接中…</div>
+      <div class="hint" id="roomSummary"></div>
+      <div class="hint"><a href="/">← 返回首页</a></div>
+    </div>
+  </header>
+
+  <section class="panel">
+    <div id="claimBox">
+      <label class="field">
+        <span>身份</span>
+        <select id="roleSelect"></select>
+      </label>
+      <p class="role-desc" id="roleDesc"></p>
+      <button class="primary" id="enterBtn" style="width:100%;margin-top:6px">进入</button>
+    </div>
+    <div id="directBox" class="hidden">
+      <p class="hint">免学生进入已开启：点席位直链即可录音，不用选身份、不用绑定设备。</p>
+      <div id="directSeats"></div>
+    </div>
+    <p class="hint" id="hint">主持人还没开房；可以先以主持人身份进去开房。</p>
+    <p class="hint">没有二维码，没有口令。主持人/裁判看赛制、计时与实时转写；辩手只看自己的席位与麦克风；观众看席位与转写。</p>
+    <p class="hint"><a href="/rooms">房间档案：查看旧房间转写 / 分析 →</a></p>
+    <p class="hint"><a href="/rec">主持人：单设备代录（不用每个人点进入）→</a></p>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/static/entry.js"></script>
+<script src="/static/back-home.js"></script>
+</body>
+</html>

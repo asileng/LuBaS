@@ -1,0 +1,1767 @@
+{
+  "relations": [
+    {
+      "from": "CO2:19",
+      "to": "OG1:16",
+      "type": "clash",
+      "from_speaker": "CO2",
+      "to_speaker": "OG1",
+      "bench_from": "co",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO2 批评反对党模式不重视尊重本身，而 OG1 认为牺牲叙事通过父权与权力结构胁迫妇女儿童非自愿放弃，双方对牺牲规范下弱势者处境的判断相反。"
+    },
+    {
+      "from": "CO2:1",
+      "to": "OG1:29",
+      "type": "clash",
+      "from_speaker": "CO2",
+      "to_speaker": "OG1",
+      "bench_from": "co",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO2 认为爱与关怀同牺牲的历史交织是最重要的影响，而 OG1 认为牺牲被操纵和武器化以扭曲道德决策，因此应反对牺牲。"
+    },
+    {
+      "from": "CG2:1",
+      "to": "OG1:29",
+      "type": "cross_extension",
+      "from_speaker": "CG2",
+      "to_speaker": "OG1",
+      "bench_from": "cg",
+      "bench_to": "og",
+      "cross_bench": true,
+      "desc": "同方后续发言；模型未给出更具体的节点对应，按 case-level 延伸记一条。",
+      "inferred": true,
+      "explicit": false
+    },
+    {
+      "from": "CO1:10",
+      "to": "OG1:9",
+      "type": "clash",
+      "from_speaker": "CO1",
+      "to_speaker": "OG1",
+      "bench_from": "co",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO1 主张牺牲是形成并维系社群的根本善，而 OG1 主张牺牲已被武器化、被国家用来为不义与暴行辩护。"
+    },
+    {
+      "from": "CO1:25",
+      "to": "OG1:12",
+      "type": "clash",
+      "from_speaker": "CO1",
+      "to_speaker": "OG1",
+      "bench_from": "co",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO1 主张牺牲使集体化与合作成为可能，而 OG1 主张牺牲被绑定于权力与特权结构。"
+    },
+    {
+      "from": "CO1:12",
+      "to": "OG1:5",
+      "type": "clash",
+      "from_speaker": "CO1",
+      "to_speaker": "OG1",
+      "bench_from": "co",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO1 主张爱与牺牲同一、牺牲承载真正的道德价值，而 OG1 主张牺牲话语腐蚀了人们看见恶的能力、劫持了行动的道德价值。"
+    },
+    {
+      "from": "CO1:20",
+      "to": "OG1:3",
+      "type": "clash",
+      "from_speaker": "CO1",
+      "to_speaker": "OG1",
+      "bench_from": "co",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO1 把牺牲规范视为纠正自利默认的必要手段，而 OG1 把牺牲话语视为无法反驳、因而具有操纵性的工具。"
+    },
+    {
+      "from": "CO1:28",
+      "to": "OG1:27",
+      "type": "clash",
+      "from_speaker": "CO1",
+      "to_speaker": "OG1",
+      "bench_from": "co",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO1 主张不教孩子牺牲就会退回动物式自利、集体化失败，而 OG1 主张牺牲扭曲了以生命为善、死亡为恶的基本尺度。"
+    },
+    {
+      "from": "CG1:23",
+      "to": "OG1:12",
+      "type": "cross_extension",
+      "from_speaker": "CG1",
+      "to_speaker": "OG1",
+      "bench_from": "cg",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": true,
+      "desc": "CG1 明确接续 OG1 关于牺牲绑定权力与特权的论证线，进一步说明特权者被灌输牺牲叙事而自认高贵。"
+    },
+    {
+      "from": "CG1:33",
+      "to": "OG1:16",
+      "type": "cross_extension",
+      "from_speaker": "CG1",
+      "to_speaker": "OG1",
+      "bench_from": "cg",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CG1 延伸 OG1 关于权力结构胁迫弱势者牺牲的论证，补充特权者以牺牲为名干预反而剥夺最弱势者自主。"
+    },
+    {
+      "from": "CG1:38",
+      "to": "OG1:5",
+      "type": "cross_extension",
+      "from_speaker": "CG1",
+      "to_speaker": "OG1",
+      "bench_from": "cg",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CG1 延伸 OG1 关于牺牲话语遮蔽恶的论证，具体化为牺牲叙事使行为者免于问责、以牺牲替代后果评价。"
+    },
+    {
+      "from": "CG1:36",
+      "to": "OG1:23",
+      "type": "cross_extension",
+      "from_speaker": "CG1",
+      "to_speaker": "OG1",
+      "bench_from": "cg",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CG1 延伸 OG1 关于牺牲美化自我耗尽的论证线，指出特权干预以牺牲为名造成创伤并剥夺儿童自主。"
+    },
+    {
+      "from": "OO2:14",
+      "to": "OG1:23",
+      "type": "clash",
+      "from_speaker": "OO2",
+      "to_speaker": "OG1",
+      "bench_from": "oo",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG1 认为美化牺牲掩盖了自我耗尽的过度痛苦，OO2 则认为被迫牺牲者可从被视为道德行动者中获得满足，二者对牺牲美化对弱势者的影响给出相反判断。"
+    },
+    {
+      "from": "OO2:31",
+      "to": "OG1:5",
+      "type": "rebuttal",
+      "from_speaker": "OO2",
+      "to_speaker": "OG1",
+      "bench_from": "oo",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": true,
+      "desc": "OO2 明确点名“opening government did not pre-empt this point”，直接否认 OG1 关于牺牲话语腐蚀道德判断的论证已得到充分回应。"
+    },
+    {
+      "from": "OO2:8",
+      "to": "OG1:12",
+      "type": "clash",
+      "from_speaker": "OO2",
+      "to_speaker": "OG1",
+      "bench_from": "oo",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG1 认为牺牲被绑定于权力结构并成为压迫工具，而 OO2 认为权力结构本身才是压迫根源，牺牲只是被用来为既存压迫辩护，二者对“牺牲与权力结构谁是压迫根源”给出相反判断。"
+    },
+    {
+      "from": "OO2:2",
+      "to": "OG1:29",
+      "type": "clash",
+      "from_speaker": "OO2",
+      "to_speaker": "OG1",
+      "bench_from": "oo",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG1 主张牺牲话语被操纵因而应反对牺牲，OO2 则主张牺牲本身是万恶之源、问题在于权力结构而非牺牲话语，二者对“是否应反对牺牲”给出相反立场。"
+    },
+    {
+      "from": "OO2:32",
+      "to": "OG1:21",
+      "type": "rebuttal",
+      "from_speaker": "OO2",
+      "to_speaker": "OG1",
+      "bench_from": "oo",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG1 称战争可用非牺牲理由辩护，OO2 则称对手以牺牲为附带伤害辩护、且牺牲义务通常最贴近个人，直接否认以牺牲为战争辩护的可行性。"
+    },
+    {
+      "from": "OO2:6",
+      "to": "OG1:5",
+      "type": "clash",
+      "from_speaker": "OO2",
+      "to_speaker": "OG1",
+      "bench_from": "oo",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG1 认为牺牲话语腐蚀人看见恶的能力，OO2 则认为关键分界在于社会是否宽恕或美化牺牲，且即使失败被迫牺牲者仍感到人生有价值，二者对牺牲话语的道德效果给出相反判断。"
+    },
+    {
+      "from": "OG2:2",
+      "to": "OG1:12",
+      "type": "extension",
+      "from_speaker": "OG2",
+      "to_speaker": "OG1",
+      "bench_from": "og",
+      "bench_to": "og",
+      "cross_bench": false,
+      "explicit": false,
+      "desc": "OG2 补强 OG1 关于牺牲绑定权力与特权的论证线，进一步说明牺牲标准如何偏袒军人等特权群体。"
+    },
+    {
+      "from": "OG2:9",
+      "to": "OG1:16",
+      "type": "extension",
+      "from_speaker": "OG2",
+      "to_speaker": "OG1",
+      "bench_from": "og",
+      "bench_to": "og",
+      "cross_bench": false,
+      "explicit": false,
+      "desc": "OG2 延伸 OG1 关于权力结构胁迫个体牺牲的论点，指出集中化的牺牲无法被审视，因而女性在产假等议题上不被优先考虑。"
+    },
+    {
+      "from": "OG2:1",
+      "to": "OG1:10",
+      "type": "extension",
+      "from_speaker": "OG2",
+      "to_speaker": "OG1",
+      "bench_from": "og",
+      "bench_to": "og",
+      "cross_bench": false,
+      "explicit": false,
+      "desc": "OG2 补强 OG1 关于牺牲之痛不可通约、无法被他人理解的机制，主张对他人牺牲的共情不可能。"
+    },
+    {
+      "from": "OG2:28",
+      "to": "OG1:19",
+      "type": "extension",
+      "from_speaker": "OG2",
+      "to_speaker": "OG1",
+      "bench_from": "og",
+      "bench_to": "og",
+      "cross_bench": false,
+      "explicit": false,
+      "desc": "OG2 延伸 OG1 关于牺牲使某些死亡更可见、更可被国家利用的论点，指出从政府视角看待牺牲必然偏斜。"
+    },
+    {
+      "from": "OG2:31",
+      "to": "OG1:9",
+      "type": "extension",
+      "from_speaker": "OG2",
+      "to_speaker": "OG1",
+      "bench_from": "og",
+      "bench_to": "og",
+      "cross_bench": false,
+      "explicit": false,
+      "desc": "OG2 补强 OG1 关于牺牲被国家武器化的论证，说明国家英雄崇拜使道德价值系于国家且免于审视。"
+    },
+    {
+      "from": "OG2:38",
+      "to": "OG1:5",
+      "type": "extension",
+      "from_speaker": "OG2",
+      "to_speaker": "OG1",
+      "bench_from": "og",
+      "bench_to": "og",
+      "cross_bench": false,
+      "explicit": false,
+      "desc": "OG2 延伸 OG1 关于牺牲话语腐蚀道德判断的论点，指出牺牲的情感性会推动狂热并使人免于问责。"
+    },
+    {
+      "from": "OG2:17",
+      "to": "OG1:21",
+      "type": "extension",
+      "from_speaker": "OG2",
+      "to_speaker": "OG1",
+      "bench_from": "og",
+      "bench_to": "og",
+      "cross_bench": false,
+      "explicit": false,
+      "desc": "OG2 补强 OG1 关于战争可依牺牲之外的理由被正当化的论点，主张以具体后果而非流动的牺牲来审视战争。"
+    },
+    {
+      "from": "OG2:41",
+      "to": "OG1:14",
+      "type": "extension",
+      "from_speaker": "OG2",
+      "to_speaker": "OG1",
+      "bench_from": "og",
+      "bench_to": "og",
+      "cross_bench": false,
+      "explicit": false,
+      "desc": "OG2 延伸 OG1 关于牺牲使道德考量偏离战争正当理由的论点，主张后果框架能更好审视战争的必要性与道德价值。"
+    },
+    {
+      "from": "OO1:15",
+      "to": "OG1:23",
+      "type": "clash",
+      "from_speaker": "OO1",
+      "to_speaker": "OG1",
+      "bench_from": "oo",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": true,
+      "desc": "OO1 明确引用 OG1 的反事实，指出若去强调牺牲，人们将不愿承担士兵、母亲等必要角色，与 OG1 认为美化牺牲只会加重自我耗尽的判断相反。"
+    },
+    {
+      "from": "OO1:3",
+      "to": "OG1:5",
+      "type": "rebuttal",
+      "from_speaker": "OO1",
+      "to_speaker": "OG1",
+      "bench_from": "oo",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": true,
+      "desc": "OO1 明确指出 OG1 案例缺失对“强调牺牲具体做了什么”的讨论，并否认辩题是关于牺牲是否应作为道德价值，直接否认 OG1 的框架。"
+    },
+    {
+      "from": "OO1:8",
+      "to": "OG1:9",
+      "type": "clash",
+      "from_speaker": "OO1",
+      "to_speaker": "OG1",
+      "bench_from": "oo",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG1 主张牺牲话语被国家武器化以实施不义，OO1 则主张强调牺牲是功利善、能产出国家安保等道德善，对牺牲话语的道德价值给出相反判断。"
+    },
+    {
+      "from": "OO1:34",
+      "to": "OG1:16",
+      "type": "clash",
+      "from_speaker": "OO1",
+      "to_speaker": "OG1",
+      "bench_from": "oo",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG1 称牺牲叙事强化父权、胁迫女性多付出，OO1 则称牺牲叙事并未强化或加剧父权、双方在女性生育数量上无明确差距，对同一命题给出相反判断。"
+    },
+    {
+      "from": "OO1:4",
+      "to": "OG1:27",
+      "type": "rebuttal",
+      "from_speaker": "OO1",
+      "to_speaker": "OG1",
+      "bench_from": "oo",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OO1 追问在去强调牺牲的反事实下战争者与牺牲事业的女性会怎样，否认 OG1 所谓牺牲扭曲生命为善之度量的机制。"
+    },
+    {
+      "from": "OO1:19",
+      "to": "OG1:3",
+      "type": "rebuttal",
+      "from_speaker": "OO1",
+      "to_speaker": "OG1",
+      "bench_from": "oo",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG1 称牺牲因生命全然耗尽而无法被反对、故具操纵性，OO1 则称牺牲由经济必然与情感等不可逃避之力驱动，直接否认其操纵性前提。"
+    },
+    {
+      "from": "OO1:42",
+      "to": "OG1:23",
+      "type": "rebuttal",
+      "from_speaker": "OO1",
+      "to_speaker": "OG1",
+      "bench_from": "oo",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG1 称美化牺牲掩盖过度痛苦与自我耗尽，OO1 则称去强调牺牲反而无法抵消牺牲带来的痛苦、家人与退伍军人得不到情感补偿，直接否认其机制。"
+    },
+    {
+      "from": "OO1:46",
+      "to": "OG1:16",
+      "type": "rebuttal",
+      "from_speaker": "OO1",
+      "to_speaker": "OG1",
+      "bench_from": "oo",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG1 称牺牲叙事被权力结构用来胁迫弱势者多付出，OO1 则称正是牺牲者的道德感知推动了对母亲、士兵的福利与支持性政策，直接否认其压迫机制。"
+    },
+    {
+      "from": "CO2:1",
+      "to": "OO1:50",
+      "type": "cross_extension",
+      "from_speaker": "CO2",
+      "to_speaker": "OO1",
+      "bench_from": "co",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "desc": "同方后续发言；模型未给出更具体的节点对应，按 case-level 延伸记一条。",
+      "inferred": true,
+      "explicit": false
+    },
+    {
+      "from": "CG2:19",
+      "to": "OO1:46",
+      "type": "rebuttal",
+      "from_speaker": "CG2",
+      "to_speaker": "OO1",
+      "bench_from": "cg",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": true,
+      "desc": "OO1 claims emphasizing sacrifice drives demand for structures/benefits for vulnerable people; CG2 directly denies this impact, saying OO's only impact is making oppressed people feel better and is non-unique due to existing defense mechanisms."
+    },
+    {
+      "from": "CG2:14",
+      "to": "OO1:42",
+      "type": "clash",
+      "from_speaker": "CG2",
+      "to_speaker": "OO1",
+      "bench_from": "cg",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OO1 claims emphasis on sacrifice provides emotional compensation/recognition to sacrificers; CG2 argues people do expect reciprocity and recognition is not guaranteed, undercutting the claimed emotional benefit."
+    },
+    {
+      "from": "CG2:24",
+      "to": "OO1:8",
+      "type": "clash",
+      "from_speaker": "CG2",
+      "to_speaker": "OO1",
+      "bench_from": "cg",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OO1 claims emphasis on sacrifice is a utilitarian good producing moral goods; CG2 argues that when sacrifice is perceived as non-autonomous (no other choice), people will not perceive it as moral, negating the claimed good."
+    },
+    {
+      "from": "CO1:10",
+      "to": "OO1:8",
+      "type": "cross_extension",
+      "from_speaker": "CO1",
+      "to_speaker": "OO1",
+      "bench_from": "co",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO1 补强 OO1 关于强调牺牲是功利善、能产生道德善（如国家安全、家庭服务）的论证线，补充说明牺牲是形成和维系社群的原因。"
+    },
+    {
+      "from": "CO1:12",
+      "to": "OO1:19",
+      "type": "cross_extension",
+      "from_speaker": "CO1",
+      "to_speaker": "OO1",
+      "bench_from": "co",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO1 通过主张爱与牺牲交织、爱实际上就是牺牲，来补强 OO1 关于牺牲由情感（如对家人的爱）驱动的论证。"
+    },
+    {
+      "from": "CO1:20",
+      "to": "OO1:15",
+      "type": "cross_extension",
+      "from_speaker": "CO1",
+      "to_speaker": "OO1",
+      "bench_from": "co",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO1 补强 OO1 关于取消对牺牲的强调会使人不愿承担必要角色的观点，解释人们默认追求自利，因此需要牺牲规范。"
+    },
+    {
+      "from": "CG1:23",
+      "to": "OO1:15",
+      "type": "clash",
+      "from_speaker": "CG1",
+      "to_speaker": "OO1",
+      "bench_from": "cg",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": true,
+      "desc": "CG1 明确引用 OO1 的最佳情形（特权白人被告知牺牲是高尚的），并主张该叙事实际服务于特权者；OO1 则主张淡化牺牲会移除牺牲是善的认知，导致必要岗位无人承担，双方对强调牺牲的社会效果给出相反判断。"
+    },
+    {
+      "from": "CG1:33",
+      "to": "OO1:46",
+      "type": "clash",
+      "from_speaker": "CG1",
+      "to_speaker": "OO1",
+      "bench_from": "cg",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OO1 认为牺牲叙事提升道德感知，从而推动对母亲、士兵等弱势牺牲者的支持性政策；CG1 则主张特权者以牺牲为名的干预剥夺最弱势者的自主权，且后者最了解自身利益，因此该叙事对弱势者有害而非有益。"
+    },
+    {
+      "from": "CG1:26",
+      "to": "OO1:8",
+      "type": "rebuttal",
+      "from_speaker": "CG1",
+      "to_speaker": "OO1",
+      "bench_from": "cg",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OO1 将强调牺牲视为产出道德善的功利工具；CG1 直接否认该机制，主张特权者以牺牲为名干预他人是出于救世主快感、寻求尊重等自利动机，而非产出道德善。"
+    },
+    {
+      "from": "CG1:12",
+      "to": "OO1:19",
+      "type": "clash",
+      "from_speaker": "CG1",
+      "to_speaker": "OO1",
+      "bench_from": "cg",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OO1 主张牺牲由经济必然、情感等不可逃避的力量驱动，因而强调牺牲是必要的；CG1 则主张牺牲发生在边缘情境而非生死攸关的场合，且战争并非牺牲最重要的影响领域，从而否认牺牲具有 OO1 所赋予的核心地位。"
+    },
+    {
+      "from": "CG1:36",
+      "to": "OO1:42",
+      "type": "rebuttal",
+      "from_speaker": "CG1",
+      "to_speaker": "OO1",
+      "bench_from": "cg",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OO1 主张淡化牺牲无法抵消牺牲带来的痛苦，牺牲者需要情感补偿；CG1 直接否认这一补偿逻辑，主张特权干预（以牺牲为名）造成创伤并剥夺儿童自主探索的能力，比不作为更糟。"
+    },
+    {
+      "from": "OO2:2",
+      "to": "OO1:50",
+      "type": "extension",
+      "from_speaker": "OO2",
+      "to_speaker": "OO1",
+      "bench_from": "oo",
+      "bench_to": "oo",
+      "cross_bench": false,
+      "desc": "同方后续发言；模型未给出更具体的节点对应，按 case-level 延伸记一条。",
+      "inferred": true,
+      "explicit": false
+    },
+    {
+      "from": "OG2:17",
+      "to": "OO1:15",
+      "type": "clash",
+      "from_speaker": "OG2",
+      "to_speaker": "OO1",
+      "bench_from": "og",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG2 主张以具体可量化的后果取代流动的牺牲概念，OO1 则称去强调牺牲会移除牺牲是善的认知、使人不愿承担必要岗位，二者对去强调牺牲是否优于后果指标判断相反。"
+    },
+    {
+      "from": "OG2:15",
+      "to": "OO1:42",
+      "type": "clash",
+      "from_speaker": "OG2",
+      "to_speaker": "OO1",
+      "bench_from": "og",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG2 认为人们会觉得牺牲者已在道德上得到回报、不需额外帮助，OO1 则认为去强调牺牲会让牺牲者及其家庭更少感到爱与肯定，二者对牺牲叙事给牺牲者的情感补偿效果判断相反。"
+    },
+    {
+      "from": "OG2:2",
+      "to": "OO1:8",
+      "type": "clash",
+      "from_speaker": "OG2",
+      "to_speaker": "OO1",
+      "bench_from": "og",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG2 主张牺牲体系由特权建构、偏袒军方男性等特权群体，OO1 则主张强调牺牲是产生国家安保等道德善的功利善，双方对牺牲体系是否真正利社会给出相反判断。"
+    },
+    {
+      "from": "OG2:9",
+      "to": "OO1:46",
+      "type": "clash",
+      "from_speaker": "OG2",
+      "to_speaker": "OO1",
+      "bench_from": "og",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG2 称牺牲被集中化后无法被审视，女性不会通过产假被优先照顾，OO1 则称强调牺牲会提升道德感知、推动产假与士兵福利等支持性政策，二者对牺牲叙事是否改善弱势牺牲者处境判断相反。"
+    },
+    {
+      "from": "OG2:28",
+      "to": "OO1:3",
+      "type": "clash",
+      "from_speaker": "OG2",
+      "to_speaker": "OO1",
+      "bench_from": "og",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG2 称从政府视角看牺牲必然偏斜、无法公正，OO1 则称真正要讨论的是强调牺牲对社会规范的具体作用而非牺牲是否应作为道德价值，二者对以牺牲为道德标准是否可被公正运作给出相反判断。"
+    },
+    {
+      "from": "OG2:34",
+      "to": "OO1:8",
+      "type": "rebuttal",
+      "from_speaker": "OG2",
+      "to_speaker": "OO1",
+      "bench_from": "og",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG2 直接否认以社会效用衡量会令女性无价值，称那是错误解读功利主义，从而否认 OO1 以功利善为牺牲辩护所依赖的效用框架。"
+    },
+    {
+      "from": "OG2:12",
+      "to": "OO1:15",
+      "type": "rebuttal",
+      "from_speaker": "OG2",
+      "to_speaker": "OO1",
+      "bench_from": "og",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG2 承认人仍会选择牺牲，但否认 OO1 所说去强调牺牲会让人不愿承担必要岗位的机制，称人们本就会主动选择并认同牺牲。"
+    },
+    {
+      "from": "CO2:10",
+      "to": "OG2:8",
+      "type": "clash",
+      "from_speaker": "CO2",
+      "to_speaker": "OG2",
+      "bench_from": "co",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO2 主张爱与关怀只有通过牺牲才成立；OG2 主张人们无论如何都会牺牲（仍想赚钱、照顾子女），即牺牲并非爱与关怀的必要条件，二者对牺牲必要性判断相反。"
+    },
+    {
+      "from": "CO2:12",
+      "to": "OG2:15",
+      "type": "clash",
+      "from_speaker": "CO2",
+      "to_speaker": "OG2",
+      "bench_from": "co",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO2 认为牺牲叙事无边界地加剧自我与他人的不必要痛苦；OG2 认为牺牲者被感知为已获道德回报而无需额外帮助，二者对牺牲规范的实际后果判断相反。"
+    },
+    {
+      "from": "CO2:16",
+      "to": "OG2:2",
+      "type": "clash",
+      "from_speaker": "CO2",
+      "to_speaker": "OG2",
+      "bench_from": "co",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO2 主张牺牲规范主要来自强者与有权者，且他们牺牲更多；OG2 则主张牺牲体系由特权建构、标准偏袒特权群体，二者对谁承担牺牲给出相反判断。"
+    },
+    {
+      "from": "CO2:13",
+      "to": "OG2:9",
+      "type": "clash",
+      "from_speaker": "CO2",
+      "to_speaker": "OG2",
+      "bench_from": "co",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO2 认为集体决策使多数（穷人）受益于牺牲叙事；OG2 认为牺牲被集中化后由多数/特权者收编，女性等反而不被优先，二者对牺牲体系受益者判断相反。"
+    },
+    {
+      "from": "CO2:17",
+      "to": "OG2:18",
+      "type": "clash",
+      "from_speaker": "CO2",
+      "to_speaker": "OG2",
+      "bench_from": "co",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO2 主张只有强者与有权者因牺牲道德规范才自愿牺牲；OG2 主张牺牲被视为有价值且流动时其他人缺乏贡献激励，二者对牺牲规范的激励效果判断相反。"
+    },
+    {
+      "from": "CO2:20",
+      "to": "OG2:34",
+      "type": "rebuttal",
+      "from_speaker": "CO2",
+      "to_speaker": "OG2",
+      "bench_from": "co",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG2 称以社会效用衡量会让弱者与女性无价值；CO2 直接否认该反事实后果，主张无牺牲规范时才会转向效用衡量并伤害弱者，否认 OG2 的推理结论。"
+    },
+    {
+      "from": "CG2:1",
+      "to": "OG2:45",
+      "type": "cross_extension",
+      "from_speaker": "CG2",
+      "to_speaker": "OG2",
+      "bench_from": "cg",
+      "bench_to": "og",
+      "cross_bench": true,
+      "desc": "同方后续发言；模型未给出更具体的节点对应，按 case-level 延伸记一条。",
+      "inferred": true,
+      "explicit": false
+    },
+    {
+      "from": "CO1:10",
+      "to": "OG2:2",
+      "type": "clash",
+      "from_speaker": "CO1",
+      "to_speaker": "OG2",
+      "bench_from": "co",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO1 主张牺牲是形成并维系社群的核心道德价值，而 OG2 主张牺牲体系由特权建构、偏袒特权群体，二者对牺牲的社会价值给出相反判断。"
+    },
+    {
+      "from": "CO1:25",
+      "to": "OG2:9",
+      "type": "clash",
+      "from_speaker": "CO1",
+      "to_speaker": "OG2",
+      "bench_from": "co",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO1 主张牺牲规范使人类得以集体化并形成比较优势，OG2 则主张牺牲被集中化后无法被审视、反而使女性等群体不被优先考虑，二者对牺牲体系的社会后果判断相反。"
+    },
+    {
+      "from": "CO1:12",
+      "to": "OG2:1",
+      "type": "rebuttal",
+      "from_speaker": "CO1",
+      "to_speaker": "OG2",
+      "bench_from": "co",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO1 主张爱与牺牲同一、牺牲是给予他人利益的可理解行为，直接否认 OG2 关于牺牲无法量化、无法被共情理解的机制。"
+    },
+    {
+      "from": "CO1:20",
+      "to": "OG2:18",
+      "type": "rebuttal",
+      "from_speaker": "CO1",
+      "to_speaker": "OG2",
+      "bench_from": "co",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO1 认为人默认自利、正需牺牲规范推动才会关心他人，直接否认 OG2 关于牺牲被高估会削弱他人贡献激励的机制。"
+    },
+    {
+      "from": "CO1:16",
+      "to": "OG2:28",
+      "type": "rebuttal",
+      "from_speaker": "CO1",
+      "to_speaker": "OG2",
+      "bench_from": "co",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO1 主张牺牲规范通过社会化与宗教等叙事内化为道德价值，直接否认 OG2 关于牺牲只能从政府视角被看待因而必然偏斜的机制。"
+    },
+    {
+      "from": "CG1:1",
+      "to": "OG2:45",
+      "type": "cross_extension",
+      "from_speaker": "CG1",
+      "to_speaker": "OG2",
+      "bench_from": "cg",
+      "bench_to": "og",
+      "cross_bench": true,
+      "desc": "同方后续发言；模型未给出更具体的节点对应，按 case-level 延伸记一条。",
+      "inferred": true,
+      "explicit": false
+    },
+    {
+      "from": "OO2:31",
+      "to": "OG2:2",
+      "type": "rebuttal",
+      "from_speaker": "OO2",
+      "to_speaker": "OG2",
+      "bench_from": "oo",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": true,
+      "desc": "OO2 明确说“the opening government did not pre-empt this point”，直接否认 OG2 关于牺牲规范可被社会建构改变、人不会趋向自私的立场，主张人天生、生物性、社会性地趋向自私。"
+    },
+    {
+      "from": "OO2:14",
+      "to": "OG2:15",
+      "type": "clash",
+      "from_speaker": "OO2",
+      "to_speaker": "OG2",
+      "bench_from": "oo",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG2 主张牺牲者被视为已获道德回报因而得不到额外帮助；OO2 主张被迫牺牲的最弱势者可通过视自己为有道德价值的行动者而获得满足，二者对牺牲对牺牲者的影响给出相反判断。"
+    },
+    {
+      "from": "OO2:12",
+      "to": "OG2:5",
+      "type": "clash",
+      "from_speaker": "OO2",
+      "to_speaker": "OG2",
+      "bench_from": "oo",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG2 主张后果/国家建构等指标优于牺牲，而 OO2 主张真正的临界点在于未来能对伤害做多少改革，而非牺牲是否发生，二者对“应以什么指标评判”给出相反判断。"
+    },
+    {
+      "from": "OO2:37",
+      "to": "OG2:1",
+      "type": "clash",
+      "from_speaker": "OO2",
+      "to_speaker": "OG2",
+      "bench_from": "oo",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG2 主张对他人牺牲的共情不可能，因为牺牲无法量化；OO2 则主张对手的宽恕社会依赖对被迫牺牲的共情，但该标准对弱势者最不公平，二者对“共情/宽恕能否作为评判基础”给出相反判断。"
+    },
+    {
+      "from": "OO2:8",
+      "to": "OG2:9",
+      "type": "rebuttal",
+      "from_speaker": "OO2",
+      "to_speaker": "OG2",
+      "bench_from": "oo",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG2 主张牺牲被集中化后无法被审视、女性不被优先；OO2 直接否认该机制，主张有权者仍会通过“强权即公理”、父权与暴力等方式强迫他人牺牲，问题根源在牺牲本身而非集中化。"
+    },
+    {
+      "from": "OO2:32",
+      "to": "OG2:19",
+      "type": "clash",
+      "from_speaker": "OO2",
+      "to_speaker": "OG2",
+      "bench_from": "oo",
+      "bench_to": "og",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OG2 主张应以一个人对世界的贡献与后果作道德判断；OO2 主张人对应就近亲属的义务大于对国家，牺牲常被用来为附带伤害辩护，二者对“应以贡献/后果还是牺牲关系评判道德”给出相反判断。"
+    },
+    {
+      "from": "CO2:1",
+      "to": "OO2:2",
+      "type": "cross_extension",
+      "from_speaker": "CO2",
+      "to_speaker": "OO2",
+      "bench_from": "co",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "desc": "同方后续发言；模型未给出更具体的节点对应，按 case-level 延伸记一条。",
+      "inferred": true,
+      "explicit": false
+    },
+    {
+      "from": "CG2:19",
+      "to": "OO2:14",
+      "type": "clash",
+      "from_speaker": "CG2",
+      "to_speaker": "OO2",
+      "bench_from": "cg",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": true,
+      "desc": "OO2 主张让被压迫者感到自己是道德行动者、人生有价值是核心收益，而 CG2 主张这种情感/心理层面的影响并不独特且不重要，因为人本来就有防御机制。"
+    },
+    {
+      "from": "CG2:23",
+      "to": "OO2:20",
+      "type": "clash",
+      "from_speaker": "CG2",
+      "to_speaker": "OO2",
+      "bench_from": "cg",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": true,
+      "desc": "OO2 主张弱势者内化牺牲规范后能通过道德优势重新诠释牺牲并推动改革，而 CG2 主张 OO 的这套影响含糊、依赖巨大前提，且 OO 承担着证明道德强调能改变整体结构以减轻压迫的沉重举证责任。"
+    },
+    {
+      "from": "CG2:29",
+      "to": "OO2:26",
+      "type": "clash",
+      "from_speaker": "CG2",
+      "to_speaker": "OO2",
+      "bench_from": "cg",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": true,
+      "desc": "OO2 主张被压迫者能把牺牲叙事当作推动改革的唯一途径，而 CG2 主张要求社会结构的草根运动在双方都存在，因此 OO 并未独特地保障这些社会结构。"
+    },
+    {
+      "from": "CG2:14",
+      "to": "OO2:16",
+      "type": "rebuttal",
+      "from_speaker": "CG2",
+      "to_speaker": "OO2",
+      "bench_from": "cg",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": true,
+      "desc": "CG2 直接否认 OO2 关于牺牲不期待回报的说法，主张人对他人的善行确实期待互惠。"
+    },
+    {
+      "from": "CG2:37",
+      "to": "OO2:6",
+      "type": "clash",
+      "from_speaker": "CG2",
+      "to_speaker": "OO2",
+      "bench_from": "cg",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "OO2 主张社会可以变得更宽容、更有同理心，而 CG2 主张弱势者的牺牲能否被承认并无保障，因为强者很可能不会觉得他们牺牲得足够。"
+    },
+    {
+      "from": "CG2:32",
+      "to": "OO2:20",
+      "type": "rebuttal",
+      "from_speaker": "CG2",
+      "to_speaker": "OO2",
+      "bench_from": "cg",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CG2 直接否认结构性改变与同情只属于反对方，主张 CG 一方也有替代性激励（公关、声誉、多数人觉得苦难是必然）让富人关心。"
+    },
+    {
+      "from": "CO1:1",
+      "to": "OO2:2",
+      "type": "cross_extension",
+      "from_speaker": "CO1",
+      "to_speaker": "OO2",
+      "bench_from": "co",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "desc": "同方后续发言；模型未给出更具体的节点对应，按 case-level 延伸记一条。",
+      "inferred": true,
+      "explicit": false
+    },
+    {
+      "from": "CG1:23",
+      "to": "OO2:16",
+      "type": "clash",
+      "from_speaker": "CG1",
+      "to_speaker": "OO2",
+      "bench_from": "cg",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": true,
+      "desc": "CG1 明确以“opening opposition's best case”指称特权白人被告知牺牲高尚的叙事并论证其有害；OO2 则主张牺牲规范是社会建构、人天然自利因而不会过度牺牲，二者对牺牲叙事作用于谁及后果判断相反。"
+    },
+    {
+      "from": "CG1:9",
+      "to": "OO2:31",
+      "type": "rebuttal",
+      "from_speaker": "CG1",
+      "to_speaker": "OO2",
+      "bench_from": "cg",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": true,
+      "desc": "CG1 直接指出 OO 一方对“人是否天然倾向牺牲”的表述自相矛盾，否认 OO2 关于人天然自利、对方未回应此点的说法。"
+    },
+    {
+      "from": "CG1:17",
+      "to": "OO2:20",
+      "type": "clash",
+      "from_speaker": "CG1",
+      "to_speaker": "OO2",
+      "bench_from": "cg",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CG1 主张最弱势者已被国家基础设施控制、缺乏行动能力，因此牺牲叙事不会主要落在他们身上；OO2 则主张弱势者会内化并武器化牺牲规范、以道德优势推动改革，二者对弱势者在牺牲叙事中的角色判断相反。"
+    },
+    {
+      "from": "CG1:32",
+      "to": "OO2:16",
+      "type": "rebuttal",
+      "from_speaker": "CG1",
+      "to_speaker": "OO2",
+      "bench_from": "cg",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CG1 直接否认“人天然自利”与“牺牲叙事针对特权者”之间存在矛盾，主张二者可以并存，从而拆解 OO2 以自利本性否定牺牲叙事有效性的推理前提。"
+    },
+    {
+      "from": "CG1:12",
+      "to": "OO2:2",
+      "type": "clash",
+      "from_speaker": "CG1",
+      "to_speaker": "OO2",
+      "bench_from": "cg",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CG1 认为牺牲主要发生在边际情境、战争并非最重要场域，且战争净后果不明；OO2 则把牺牲定位为世界问题的根源，二者对牺牲的核心场域与严重性判断相反。"
+    },
+    {
+      "from": "CG1:33",
+      "to": "OO2:30",
+      "type": "clash",
+      "from_speaker": "CG1",
+      "to_speaker": "OO2",
+      "bench_from": "cg",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CG1 认为特权者干预会剥夺最弱势者的自主、且干预者缺乏对其处境的了解；OO2 则主张应看帮助弱势者的后果来决定帮助是否道德，二者对特权干预的评价标准与结论相反。"
+    },
+    {
+      "from": "CG1:38",
+      "to": "OO2:6",
+      "type": "clash",
+      "from_speaker": "CG1",
+      "to_speaker": "OO2",
+      "bench_from": "cg",
+      "bench_to": "oo",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CG1 认为牺牲叙事使行为者免于问责、产生负面激励；OO2 则认为社会宽恕或颂扬牺牲能让被迫牺牲者感到人生有价值，二者对牺牲叙事的整体后果判断相反。"
+    },
+    {
+      "from": "CO2:11",
+      "to": "CG1:14",
+      "type": "clash",
+      "from_speaker": "CO2",
+      "to_speaker": "CG1",
+      "bench_from": "co",
+      "bench_to": "cg",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO2 主张爱与关怀与牺牲交织能把关怀扩展到陌生人并促成更好的社会，CG1 则把牺牲定位为边缘性负担，对牺牲叙事的社会效应判断相反。"
+    },
+    {
+      "from": "CO2:16",
+      "to": "CG1:33",
+      "type": "clash",
+      "from_speaker": "CO2",
+      "to_speaker": "CG1",
+      "bench_from": "co",
+      "bench_to": "cg",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO2 主张牺牲多来自强者且多数人获益大于受损，CG1 则主张特权者以牺牲为名的干预剥夺最弱势者的自主并造成伤害，对牺牲叙事的净效应判断相反。"
+    },
+    {
+      "from": "CO2:19",
+      "to": "CG1:33",
+      "type": "rebuttal",
+      "from_speaker": "CO2",
+      "to_speaker": "CG1",
+      "bench_from": "co",
+      "bench_to": "cg",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO2 称对方模型不赋予尊重本身以价值，直接否认 CG1 关于特权干预损害自主、尊重弱势者自主的核心主张。"
+    },
+    {
+      "from": "CG2:47",
+      "to": "CG1:10",
+      "type": "extension",
+      "from_speaker": "CG2",
+      "to_speaker": "CG1",
+      "bench_from": "cg",
+      "bench_to": "cg",
+      "cross_bench": false,
+      "explicit": false,
+      "desc": "CG2 补充说明道德只发生在私人场景中、由身边人塑造（如父母教导孩子），这与 CG1 关于道德在家庭朋友等非国家强制领域塑造日常选择的论证线一致，属同 bench 补强。"
+    },
+    {
+      "from": "CG2:42",
+      "to": "CG1:6",
+      "type": "extension",
+      "from_speaker": "CG2",
+      "to_speaker": "CG1",
+      "bench_from": "cg",
+      "bench_to": "cg",
+      "cross_bench": false,
+      "explicit": false,
+      "desc": "CG2 指出征兵等强制基础设施本就存在、OG 的强制影响非独特，这与 CG1 关于征兵因国家强制力而发生的对称性论证线一致，属同 bench 补强。"
+    },
+    {
+      "from": "CG2:39",
+      "to": "CG1:38",
+      "type": "extension",
+      "from_speaker": "CG2",
+      "to_speaker": "CG1",
+      "bench_from": "cg",
+      "bench_to": "cg",
+      "cross_bench": false,
+      "explicit": false,
+      "desc": "CG2 主张不应要求个人牺牲超出其能力或既有道德标准，呼应 CG1 关于牺牲叙事豁免问责、牺牲被当作免责理由的论证线，属同 bench 补强。"
+    },
+    {
+      "from": "CO1:12",
+      "to": "CG1:38",
+      "type": "clash",
+      "from_speaker": "CO1",
+      "to_speaker": "CG1",
+      "bench_from": "co",
+      "bench_to": "cg",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO1 主张爱与牺牲本质同一、牺牲是值得肯定的道德核心，而 CG1 主张牺牲叙事会遮蔽行为后果、让施害者免于问责，二者对牺牲的道德价值给出相反判断。"
+    },
+    {
+      "from": "CO1:20",
+      "to": "CG1:32",
+      "type": "rebuttal",
+      "from_speaker": "CO1",
+      "to_speaker": "CG1",
+      "bench_from": "co",
+      "bench_to": "cg",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO1 主张人默认追逐即时自利、必须靠社会推行的牺牲规范才学会关心他人，CG1 则称人天性自利与牺牲叙事针对特权者并不矛盾，直接否认前者关于自利默认需要被牺牲规范矫正的机制。"
+    },
+    {
+      "from": "CO1:16",
+      "to": "CG1:23",
+      "type": "clash",
+      "from_speaker": "CO1",
+      "to_speaker": "CG1",
+      "bench_from": "co",
+      "bench_to": "cg",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO1 主张社会通过童年教化与宗教等叙事把牺牲内化为规范道德价值、从而使人关心他人，CG1 则主张同一套牺牲叙事实际灌输给特权者、使其自认高贵并据此干预他人，二者对牺牲叙事的对象与效果判断相反。"
+    },
+    {
+      "from": "CO2:11",
+      "to": "CO1:10",
+      "type": "extension",
+      "from_speaker": "CO2",
+      "to_speaker": "CO1",
+      "bench_from": "co",
+      "bench_to": "co",
+      "cross_bench": false,
+      "explicit": false,
+      "desc": "CO1 主张牺牲维系社群形成；CO2 在同一 bench 内补强该线，说明爱与牺牲交织使关怀能扩展到陌生人、促成更好的社会。"
+    },
+    {
+      "from": "CO2:17",
+      "to": "CO1:11",
+      "type": "extension",
+      "from_speaker": "CO2",
+      "to_speaker": "CO1",
+      "bench_from": "co",
+      "bench_to": "co",
+      "cross_bench": false,
+      "explicit": false,
+      "desc": "CO1 举例强者保护族人、猎人分食；CO2 延伸该线，主张牺牲通常来自强者与有权者，因其有更多可牺牲之物。"
+    },
+    {
+      "from": "CO2:16",
+      "to": "CO1:7",
+      "type": "extension",
+      "from_speaker": "CO2",
+      "to_speaker": "CO1",
+      "bench_from": "co",
+      "bench_to": "co",
+      "cross_bench": false,
+      "explicit": false,
+      "desc": "CO1 举父母让食、战时牺牲等代价性牺牲；CO2 延伸该线，主张牺牲多来自强者，故多数人获益大于受损。"
+    },
+    {
+      "from": "CG2:14",
+      "to": "CO1:12",
+      "type": "clash",
+      "from_speaker": "CG2",
+      "to_speaker": "CO1",
+      "bench_from": "cg",
+      "bench_to": "co",
+      "cross_bench": true,
+      "explicit": true,
+      "desc": "CO1 主张爱即牺牲、牺牲不求回报，而 CG2 主张人做好事时期待互惠，因此牺牲并非不求回报。"
+    },
+    {
+      "from": "CG2:3",
+      "to": "CO1:20",
+      "type": "clash",
+      "from_speaker": "CG2",
+      "to_speaker": "CO1",
+      "bench_from": "cg",
+      "bench_to": "co",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO1 认为没有牺牲规范人就会自利，而 CG2 主张在权力平衡情境下，经济、关系与法律等替代激励已足以驱动牺牲，无需依赖牺牲规范。"
+    },
+    {
+      "from": "CG2:37",
+      "to": "CO1:16",
+      "type": "rebuttal",
+      "from_speaker": "CG2",
+      "to_speaker": "CO1",
+      "bench_from": "cg",
+      "bench_to": "co",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO1 认为社会规范与叙事能让牺牲被内化，而 CG2 直接否认这一机制，主张强者很可能不承认弱者的牺牲。"
+    },
+    {
+      "from": "CG2:41",
+      "to": "CO1:25",
+      "type": "rebuttal",
+      "from_speaker": "CG2",
+      "to_speaker": "CO1",
+      "bench_from": "cg",
+      "bench_to": "co",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CO1 认为牺牲推动集体化并带来比较优势，而 CG2 指出反对方的全部希望都寄托于多数人与强者，直接否认该集体化机制能兑现。"
+    },
+    {
+      "from": "CO2:10",
+      "to": "CG2:14",
+      "type": "clash",
+      "from_speaker": "CO2",
+      "to_speaker": "CG2",
+      "bench_from": "co",
+      "bench_to": "cg",
+      "cross_bench": true,
+      "explicit": true,
+      "desc": "CG2 主张道德善行会期待互惠回报，而 CO2 主张互惠无法解释牺牲，爱与关怀只能通过牺牲产生，二者对“牺牲是否以互惠为条件”给出相反判断。"
+    },
+    {
+      "from": "CO2:19",
+      "to": "CG2:32",
+      "type": "rebuttal",
+      "from_speaker": "CO2",
+      "to_speaker": "CG2",
+      "bench_from": "co",
+      "bench_to": "cg",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CG2 称 CG 有公关、声誉等替代激励使富人关怀，CO2 直接否认 CO 模型重视尊重本身，削弱以替代激励保障弱势者处境的推理。"
+    },
+    {
+      "from": "CO2:3",
+      "to": "CG2:3",
+      "type": "rebuttal",
+      "from_speaker": "CO2",
+      "to_speaker": "CG2",
+      "bench_from": "co",
+      "bench_to": "cg",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CG2 称权力平衡时牺牲有经济理性等替代激励，CO2 直接否认互惠/经济理性机制，称强者无需回报故合作无经济意义。"
+    },
+    {
+      "from": "CO2:6",
+      "to": "CG2:14",
+      "type": "rebuttal",
+      "from_speaker": "CO2",
+      "to_speaker": "CG2",
+      "bench_from": "co",
+      "bench_to": "cg",
+      "cross_bench": true,
+      "explicit": false,
+      "desc": "CG2 称人会期待并回报善意，CO2 直接否认互惠的驱动强度，指出回报不确定、遥远，故互惠无法激励行动。"
+    }
+  ],
+  "meta": {
+    "pairs": 28,
+    "llm_calls": 28,
+    "errors": {},
+    "rejected": [
+      {
+        "pair": "OG2->OO1",
+        "row": {
+          "from": "OG2:8",
+          "to": "OO1:19",
+          "type": "extension",
+          "explicit": false,
+          "desc": "OG2 引用并承接 OG 关于人无论如何仍愿赚钱、照顾子女的说法，补强牺牲动机不依赖强调牺牲这一论证线。"
+        },
+        "why": "类型不合法：extension"
+      },
+      {
+        "pair": "OO2->OO1",
+        "row": {
+          "from": "OO2:31",
+          "to": "OO1:19",
+          "type": "clash",
+          "explicit": false,
+          "desc": "OO1 claims sacrifice is driven by inescapable forces and that people do not simply trend toward selfishness, while OO2 asserts people are naturally and biologically selfish and that the claim people do not trend toward selfishness is unproven."
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "OO2->OO1",
+        "row": {
+          "from": "OO2:16",
+          "to": "OO1:19",
+          "type": "clash",
+          "explicit": false,
+          "desc": "OO1 treats sacrifice as an unavoidable force rooted in economic necessity and emotion, whereas OO2 argues the sacrifice norm is a socially constructed norm that changes over time and does not reflect a natural pull toward sacrifice."
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "OO2->OO1",
+        "row": {
+          "from": "OO2:8",
+          "to": "OO1:34",
+          "type": "clash",
+          "explicit": false,
+          "desc": "OO1 argues the sacrifice narrative does not clearly reinforce patriarchy and that there is no margin on women's outcomes, while OO2 claims powerful people use patriarchal ideology to force sacrificial behavior, so sacrifice sustains oppression."
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "OO2->OO1",
+        "row": {
+          "from": "OO2:6",
+          "to": "OO1:42",
+          "type": "clash",
+          "explicit": false,
+          "desc": "OO1 says de-emphasis fails to offset sacrificers' pain because emphasis gives them love and a sense of being good, while OO2 argues the decisive question is whether society forgives or glorifies sacrifice and that a forgiving society is the better path."
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "OO2->OO1",
+        "row": {
+          "from": "OO2:37",
+          "to": "OO1:38",
+          "type": "clash",
+          "explicit": false,
+          "desc": "OO1 claims emphasis on sacrifice increases forgiveness for crimes of circumstance and benefits illegal immigrants, whereas OO2 argues a forgiving society that judges actions on moral judgment alone is most unfair to disprivileged people."
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "OO2->OO1",
+        "row": {
+          "from": "OO2:14",
+          "to": "OO1:46",
+          "type": "clash",
+          "explicit": false,
+          "desc": "OO1 says emphasis on sacrifice drives demand for supportive structures and benefits for vulnerable sacrificers, while OO2 argues the least privileged can find fulfillment by seeing themselves as moral actors even if oppression persists, so structural benefits are not the decisive impact."
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CG1->OG1",
+        "row": {
+          "from": "CG1:12",
+          "to": "OG1:9",
+          "type": "clash",
+          "explicit": false,
+          "desc": "OG1 认为牺牲话语被国家武器化并造成暴行，而 CG1 认为牺牲主要发生在边际情境、战争并非最重要场域且战争后果好坏不明，从而否认牺牲话语的核心危害在于国家战争。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CG1->OG2",
+        "row": {
+          "from": "CG1:12",
+          "to": "OG2:5",
+          "type": "clash",
+          "explicit": false,
+          "desc": "CG1 主张牺牲的边际性使战争并非牺牲领域最重要的影响，而 OG2 主张国家建构、认同与人员代价等后果指标远优于牺牲，二者对“牺牲与后果指标何者更重要”给出相反判断。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CG1->OG2",
+        "row": {
+          "from": "CG1:12",
+          "to": "OG2:19",
+          "type": "clash",
+          "explicit": false,
+          "desc": "CG1 认为牺牲发生在边际情境且战争整体后果不明，OG2 则认为牺牲与后果和意图相比无关紧要、应优先看贡献后果，二者对牺牲是否应被后果指标取代给出相反判断。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CG1->OG2",
+        "row": {
+          "from": "CG1:23",
+          "to": "OG2:2",
+          "type": "clash",
+          "explicit": true,
+          "desc": "CG1 明确引用 OG 最佳情形（特权白人被告知牺牲高尚）来论证牺牲叙事针对特权者，而 OG2 主张牺牲系统由特权建构并偏袒特权群体，二者对牺牲叙事究竟服务还是偏袒特权给出相反判断。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CG1->OG2",
+        "row": {
+          "from": "CG1:33",
+          "to": "OG2:15",
+          "type": "clash",
+          "explicit": false,
+          "desc": "CG1 主张特权者以牺牲之名干预会剥夺最弱势者的自主且其最了解自身利益，OG2 则认为牺牲者因被视为已获道德回报而得不到额外帮助，二者对牺牲叙事对弱势者的实际后果给出相反判断。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CG1->OG2",
+        "row": {
+          "from": "CG1:38",
+          "to": "OG2:38",
+          "type": "clash",
+          "explicit": false,
+          "desc": "CG1 认为牺牲叙事以强调牺牲而非后果来豁免行为者问责，OG2 也认为牺牲使道德判断脱离失职与失败而逃避问责，但 CG1 将此作为反对牺牲叙事的理由而 OG2 将其归因于牺牲的情感化定义，二者对问责缺失的成因与评价给出相反判断。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CG1->OG2",
+        "row": {
+          "from": "CG1:26",
+          "to": "OG2:9",
+          "type": "clash",
+          "explicit": false,
+          "desc": "CG1 主张特权者会以牺牲之名主动干预他人事务，OG2 则主张牺牲被集中化后由多数与权势者把持、女性不被优先，二者对特权者在牺牲体系中的角色给出相反判断。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CO1->OO2",
+        "row": {
+          "from": "CO1:10",
+          "to": "OO2:2",
+          "type": "clash",
+          "explicit": false,
+          "desc": "CO1 主张牺牲是形成并维系社群、使人类得以存续的根本，而 OO2 主张牺牲是世界一切问题的根源，二者对牺牲的社会功能给出相反判断。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CO1->OO2",
+        "row": {
+          "from": "CO1:20",
+          "to": "OO2:16",
+          "type": "clash",
+          "explicit": false,
+          "desc": "CO1 认为人默认追逐短期自利，因此需要社会推动牺牲规范来学会关心他人；OO2 则认为人天生自利且不会趋向过度牺牲，二者对牺牲规范的必要性判断相反。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CO1->OO2",
+        "row": {
+          "from": "CO1:3",
+          "to": "OO2:16",
+          "type": "clash",
+          "explicit": false,
+          "desc": "CO1 称人虽源于动物式苦乐模型，但通过强调道德价值（如同意、牺牲）与动物区分；OO2 称人天生、生物性地趋向自保与自私，二者对人性是否可被道德规范提升给出相反判断。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CO1->OO2",
+        "row": {
+          "from": "CO1:16",
+          "to": "OO2:20",
+          "type": "clash",
+          "explicit": false,
+          "desc": "CO1 认为社会通过教化与宗教叙事把牺牲内化为规范价值，OO2 则认为牺牲规范是被弱势者武器化、用于道德制高点与改革的工具，二者对同一社会规范的运作方向判断相反。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CO1->OO2",
+        "row": {
+          "from": "CO1:25",
+          "to": "OO2:8",
+          "type": "clash",
+          "explicit": false,
+          "desc": "CO1 主张牺牲推动集体化并给人类带来比较优势，OO2 则主张牺牲被强者用作意识形态（如强权即公理、父权制）来压迫他人，二者对牺牲的社会后果判断相反。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CO1->OO2",
+        "row": {
+          "from": "CO1:28",
+          "to": "OO2:31",
+          "type": "rebuttal",
+          "explicit": false,
+          "desc": "OO2 称“人不会趋向自私”未被证明、人天生自私；CO1 直接以“若不教孩子牺牲，孩子会退回动物本能与自利、集体化失败”否认这一人性默认。"
+        },
+        "why": "类型不合法：rebuttal"
+      },
+      {
+        "pair": "CG2->OG1",
+        "row": {
+          "from": "CG2:42",
+          "to": "OG1:14",
+          "type": "clash",
+          "explicit": true,
+          "desc": "OG1 认为牺牲话语使国家得以发动不义战争并胁迫士兵；CG2 则主张征兵等强制性基础设施无论如何都会发生，因此 OG1 的胁迫影响并非独有。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CG2->OG1",
+        "row": {
+          "from": "CG2:8",
+          "to": "OG1:12",
+          "type": "clash",
+          "explicit": true,
+          "desc": "OG1 认为牺牲话语与权力和特权结构绑定，从而扭曲道德考量；CG2 则主张在其权力失衡情境中，道德被迫运作，并伴有对学校与慈善机构的问责结构。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CG2->OG1",
+        "row": {
+          "from": "CG2:47",
+          "to": "OG1:5",
+          "type": "clash",
+          "explicit": false,
+          "desc": "OG1 认为牺牲话语腐蚀了人们看见恶的能力；CG2 则主张道德只发生在私人、由周围人塑造的情境中，从而否认 OG1 所描述的那种广泛腐蚀。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CG2->OG1",
+        "row": {
+          "from": "CG2:29",
+          "to": "OG1:25",
+          "type": "clash",
+          "explicit": true,
+          "desc": "OG1 认为牺牲话语迫使行动者耗尽自身；CG2 则主张要求社会结构的草根运动在双方都存在，因此 OG1 的这项影响并非独有。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CG2->OG2",
+        "row": {
+          "from": "CG2:42",
+          "to": "OG2:2",
+          "type": "clash",
+          "explicit": false,
+          "desc": "OG2 主张牺牲系统偏袒特权并造成独特伤害，而 CG2 主张 OG 的强制基础设施影响是对称且非独特的，因为国家无论如何都会通过法律为其正当性辩护。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CG2->OG2",
+        "row": {
+          "from": "CG2:8",
+          "to": "OG2:2",
+          "type": "clash",
+          "explicit": true,
+          "desc": "OG2 认为牺牲系统偏袒特权，而 CG2 明确将 OG 的战壕场景与自身形成对比，主张在 OG 的场景中道德没有运作空间，而在 CG 的权力失衡场景中道德被迫运作。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CG2->OG2",
+        "row": {
+          "from": "CG2:47",
+          "to": "OG2:1",
+          "type": "clash",
+          "explicit": false,
+          "desc": "OG2 主张对牺牲的共情不可能，因为牺牲无法被量化；CG2 则主张道德发生在私人场景中，由周围的人塑造，例如父母教导孩子。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CG2->OG2",
+        "row": {
+          "from": "CG2:24",
+          "to": "OG2:4",
+          "type": "clash",
+          "explicit": false,
+          "desc": "OG2 主张如果牺牲是好的，那么当政府代表女性行动时牺牲会得到更好的认可；CG2 则主张当行为被视为非自主时，人们不会将其视为道德，因此牺牲不会得到认可。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CG2->OG2",
+        "row": {
+          "from": "CG2:29",
+          "to": "OG2:2",
+          "type": "clash",
+          "explicit": true,
+          "desc": "OG2 主张其框架独特地保障了社会结构，而 CG2 明确主张 OG 和 OO 面临同样的问题：要求社会结构的草根运动在双方都存在，因此 OG 并未独特地保障这些结构。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CG2->OG2",
+        "row": {
+          "from": "CG2:32",
+          "to": "OG2:18",
+          "type": "clash",
+          "explicit": false,
+          "desc": "OG2 主张将牺牲视为有价值且流动的会消除他人贡献的激励；CG2 则主张存在替代激励——公关、声誉以及多数人认为苦难是必要的——促使富人关心。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CG2->OG2",
+        "row": {
+          "from": "CG2:19",
+          "to": "OG2:15",
+          "type": "clash",
+          "explicit": false,
+          "desc": "OG2 主张做出牺牲的人被认为不值得额外帮助；CG2 则主张情感层面不重要，因为被压迫者已有防御机制，且与物质利益相比不重要。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CG2->OG2",
+        "row": {
+          "from": "CG2:23",
+          "to": "OG2:21",
+          "type": "clash",
+          "explicit": false,
+          "desc": "OG2 主张优先考虑少数群体在社会建构中是好的；CG2 则主张 OG 的影响模糊且依赖大前提，并承担巨大的举证责任。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CG2->CG1",
+        "row": {
+          "from": "CG2:8",
+          "to": "CG1:4",
+          "type": "clash",
+          "explicit": false,
+          "desc": "CG1 主张存在强制力时道德没有运作空间，而 CG2 主张在权力失衡情境中道德被迫运作，二者对道德在强制情境下是否仍起作用给出相反判断。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CO2->OO1",
+        "row": {
+          "from": "CO2:12",
+          "to": "OO1:8",
+          "type": "clash",
+          "explicit": false,
+          "desc": "OO1 认为强调牺牲是功利善、能带来国家安保与家庭服务等道德善；CO2 则认为牺牲叙事会无边界地加剧并放大对自己和他人的不必要痛苦，二者对强调牺牲的净效应给出相反判断。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CO2->OO1",
+        "row": {
+          "from": "CO2:10",
+          "to": "OO1:19",
+          "type": "clash",
+          "explicit": false,
+          "desc": "OO1 认为牺牲由经济必然、情感等不可逃避的力量驱动；CO2 则认为人不会在经济上合理时牺牲，爱与关怀的意愿只能通过牺牲产生，二者对牺牲的驱动机制给出相反判断。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CO2->OO1",
+        "row": {
+          "from": "CO2:3",
+          "to": "OO1:19",
+          "type": "rebuttal",
+          "explicit": false,
+          "desc": "OO1 将经济必然性列为牺牲的驱动因素，CO2 直接否认互惠原则能起作用，因为强者可独自生存、无需他人回报，从而否认经济互惠机制能驱动牺牲。"
+        },
+        "why": "类型不合法：rebuttal"
+      },
+      {
+        "pair": "CO2->OO1",
+        "row": {
+          "from": "CO2:18",
+          "to": "OO1:50",
+          "type": "rebuttal",
+          "explicit": true,
+          "desc": "CO2 明确质疑反对党模型下人们是否以同等程度选择同样的取舍，直接否认 OO1 关于强调牺牲能缓解人生消耗性处境的立场。"
+        },
+        "why": "类型不合法：rebuttal"
+      },
+      {
+        "pair": "CO2->OO1",
+        "row": {
+          "from": "CO2:19",
+          "to": "OO1:46",
+          "type": "rebuttal",
+          "explicit": true,
+          "desc": "CO2 明确称反对党模型不赋予尊重本身任何价值，直接否认 OO1 关于强调牺牲能推动支持弱势牺牲者的结构与福利的机制。"
+        },
+        "why": "类型不合法：rebuttal"
+      },
+      {
+        "pair": "CO2->OO1",
+        "row": {
+          "from": "CO2:20",
+          "to": "OO1:8",
+          "type": "clash",
+          "explicit": false,
+          "desc": "OO1 认为强调牺牲是功利善、能保护人的生命价值；CO2 则描绘一个按社会效用评价人的反事实世界，其中弱者与贡献较少者得不到保护，二者对强调牺牲的功利评价相反。"
+        },
+        "why": "类型不合法：clash"
+      },
+      {
+        "pair": "CO2->OO2",
+        "row": {
+          "from": "CO2:12",
+          "to": "OO2:14",
+          "type": "clash",
+          "explicit": false,
+          "desc": "CO2 认为牺牲叙事会无边界地加剧自我与他人的不必要痛苦，而 OO2 认为被迫牺牲者能从被视为道德行动者中获得满足与生命价值，二者对牺牲叙事对被迫牺牲者的净效应判断相反。"
+        },
+        "why": "类型不合法：clash"
+      }
+    ],
+    "speaker_order": [
+      "OG1",
+      "OO1",
+      "OG2",
+      "OO2",
+      "CG1",
+      "CO1",
+      "CG2",
+      "CO2"
+    ],
+    "order_source": "default",
+    "relations_before_prune": 126,
+    "relations_after_prune": 108
+  }
+}

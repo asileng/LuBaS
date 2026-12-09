@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OO1 · 反对党领袖 · 立论</title>
+<style>
+  :root{--bg:#0e131e;--panel:#131a27;--line:#242e42;--text:#e8eef8;--dim:#8494ae;--edge:#4a5a78;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,"Noto Sans SC","PingFang SC",Arial,sans-serif}
+  header{padding:12px 20px 10px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+  .ttl{flex:1 1 360px}
+  .brand{font-size:10px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+  h1{font-size:17px;margin-top:3px}
+  .sub{color:var(--dim);font-size:11.5px;margin-top:3px;line-height:1.5}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--dim)}
+  .lg i{display:inline-block;width:15px;height:15px;border-radius:3px;color:#08101c;font-style:normal;
+        font-size:10px;text-align:center;line-height:15px;margin-right:4px;font-weight:700}
+  .lg b{color:var(--text)}
+  .toggle{border:1px solid var(--line);background:#161e2d;color:var(--dim);font-size:11.5px;
+          padding:5px 9px;cursor:pointer;font-family:inherit}
+  .toggle:hover{color:var(--text);border-color:#3a4a68}
+  #stage{display:flex;align-items:flex-start}
+  #canvas{flex:1;min-width:0;overflow-x:auto;position:relative}
+  svg{width:100%;height:auto;display:block}
+  #stage.fit{height:calc(100vh - 108px)}
+  #stage.fit #canvas{height:100%;overflow:hidden}
+  #stage.fit svg{height:100%}
+  .edge{fill:none;stroke:var(--edge);stroke-width:1.3;opacity:.55}
+  .edge.stub{opacity:.46;stroke-width:1;stroke-dasharray:3 4}
+  .edge.down{opacity:.26;stroke-width:1;stroke-dasharray:2 6}
+  .junction{fill:#4a5a78;opacity:.6}
+  .edge.attack{stroke:#9d8282;stroke-width:1.4;opacity:.8}
+  .card .bg{fill:#19202f;stroke:#2f3b52;stroke-width:1}
+  .card.dim .bg{fill:#141a26;stroke:#26303f}
+  .card.dim .lbl{fill:#93a2b8}
+  .card{cursor:pointer}
+  .card:hover .bg{stroke:#5b8def}
+  .card.sel .bg{stroke:#6aa9ff;stroke-width:2}
+  .card.sel .lbl{fill:#fff}
+  .chipT{fill:#08101c;font-size:10px;font-weight:700;text-anchor:middle;font-family:inherit}
+  .lbl{fill:#dde6f4;font-size:12px;font-family:inherit}
+  .nid{fill:#4d5d78;font-size:8.5px;text-anchor:end;font-family:inherit}
+  .idx{fill:#47566f;font-size:9.5px;letter-spacing:.08em;font-family:inherit;
+        font-variant-numeric:tabular-nums}
+  .name{fill:#ccd8ea;font-size:13px;font-weight:600;font-family:inherit;letter-spacing:.01em}
+  .sub{fill:#5a6a85;font-size:9.5px;font-family:inherit;letter-spacing:.01em}
+  .gutter{stroke:#1a2333;stroke-width:1}
+  .le{display:none}
+  body.en .le{display:inline}
+  body.en .lz{display:none}
+  .lbl.en{font-size:10.5px}
+  body.en .name{font-size:11.5px;letter-spacing:0}
+  body.en .sub{font-size:9px}
+  body.en .barlbl{font-size:12px}
+  .laneline{stroke:#1e2839;stroke-width:1}
+  .foldbox rect{fill:#121924;fill-opacity:.55;stroke:#26314a;stroke-width:1;stroke-dasharray:4 5}
+  .foldbox text{fill:#5d6d89;font-size:9px;font-family:inherit}
+  .laneline.side{stroke-dasharray:5 6;stroke:#1a2333}
+  .bar .bg{fill:#1a2334;stroke:#35486b;stroke-width:1.2}
+  .bar.roadmap .bg{fill:#161d2a;stroke:#2b3a54;stroke-width:1}
+  .bar.roadmap .barlbl{font-size:12.5px;color:#cfdbef}
+  .barlbl{fill:#fff;font-size:13px;font-weight:700;font-family:inherit}
+  .barhint{fill:#78899f;font-size:10.5px;font-family:inherit}
+  #pop{position:absolute;display:none;z-index:6;max-width:330px;min-width:220px;
+        background:#101722;border:1px solid #33425e;border-radius:4px;padding:11px 13px;
+        font-size:12px;line-height:1.6;color:#d7e2f2;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+  #pop .ph{font-size:10px;letter-spacing:.06em;color:#7d8ea6;margin-bottom:6px;padding-right:14px}
+  #pop .pt{color:#c6d3e6}
+  #pop .px{position:absolute;top:6px;right:8px;cursor:pointer;color:#5f7090;font-size:11px;line-height:1}
+  #pop .px:hover{color:#9fb0c8}
+  #side{width:306px;flex-shrink:0;border-left:1px solid var(--line);background:var(--panel);
+         padding:12px 14px;overflow-y:auto;font-size:12px;position:sticky;top:0;max-height:100vh}
+  #side h2{font-size:10.5px;color:var(--dim);letter-spacing:.08em;margin:11px 0 4px;font-weight:600}
+  #side h2:first-child{margin-top:0}
+  #side .full{line-height:1.6;color:#dbe5f4}
+  #side .kv{color:var(--dim);line-height:1.7}
+  #side .kv b{color:var(--text)}
+  #side .links div{padding:3px 0;color:#b8c6de;cursor:pointer;border-bottom:1px dashed #222c40}
+  #side .links div:hover{color:#6aa9ff}
+  .muted{color:var(--dim)}
+  @media (max-width:820px){
+    header{padding:10px 14px 8px}
+    h1{font-size:15px}
+    #stage{flex-direction:column}
+    #canvas{width:100%}
+    #canvas svg{min-width:900px}
+    #side{width:auto;border-left:0;border-top:1px solid var(--line);position:static;max-height:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="ttl">
+    <div class="brand">AMdebate · 论证图</div>
+    <h1>OO1 · 反对党领袖 · 立论</h1>
+    <div class="sub">反方 · 立论。纵向 = 发言顺序，自上而下读到本席结论；横向 = 单条论点内部的推理展开。点卡片浮出原文；右上角可切中文/EN。</div>
+  </div>
+  <div class="legend"><span class="lg"><i style="background:#5b8def">C</i><span class="lz">主张</span><span class="le">claim</span> <b>5</b></span><span class="lg"><i style="background:#2fa98c">R</i><span class="lz">推理</span><span class="le">reasoning</span> <b>5</b></span><span class="lg"><i style="background:#d9a13b">E</i><span class="lz">证据</span><span class="le">evidence</span> <b>0</b></span><span class="lg"><i style="background:#d4636e">I</i><span class="lz">影响</span><span class="le">impact</span> <b>2</b></span></div>
+  <button class="toggle" id="fit">全图</button>
+  <button class="toggle" id="tg">显示：CREI</button>
+  <button class="toggle" id="lang">中文</button>
+</header>
+<div id="stage">
+  <div id="canvas">
+    <div id="pop"></div>
+    <svg id="svg" viewBox="0 0 924 618" preserveAspectRatio="xMidYMin meet">
+      <defs>
+        <marker id="arw" markerWidth="7" markerHeight="7" refX="6.2" refY="2.5" orient="auto">
+          <path d="M0,0 L0,5 L6.5,2.5 z" fill="#6b7c9b"/>
+        </marker>
+        <marker id="arw-a" markerWidth="7" markerHeight="7" refX="6.2" refY="2.5" orient="auto">
+          <path d="M0,0 L0,5 L6.5,2.5 z" fill="#9d8282"/>
+        </marker>
+      </defs>
+      <g id="lanes"><g class="lanehdr"><text class="idx" x="22" y="38">00</text><g class="lz"><text class="name" x="56" y="38">开场 · 程序性话语</text><text class="sub" x="56" y="54">与主结论无连接 · 6</text></g><g class="le"><text class="name" x="56" y="38">Opening</text><text class="sub" x="56" y="54">off the main chain · 6</text></g></g><line class="laneline side" x1="22" y1="12" x2="906" y2="12"/><line class="gutter" x1="178" y1="18" x2="178" y2="188"/><g class="lanehdr"><text class="idx" x="22" y="226">01</text><g class="lz"><text class="name" x="56" y="226">学生压力</text><text class="sub" x="56" y="242">#16 · 1 个组件</text></g><g class="le"><text class="name" x="56" y="226">Student Stress</text><text class="sub" x="56" y="242">#16 · 1 component</text></g></g><line class="laneline" x1="22" y1="200" x2="906" y2="200"/><line class="gutter" x1="178" y1="206" x2="178" y2="260"/><g class="lanehdr"><text class="idx" x="22" y="298">02</text><g class="lz"><text class="name" x="56" y="298">现状足够好</text><text class="sub" x="56" y="314">#28 · 1 个组件</text></g><g class="le"><text class="name" x="56" y="298">Status Quo Sufficient</text><text class="sub" x="56" y="314">#28 · 1 component</text></g></g><line class="laneline" x1="22" y1="272" x2="906" y2="272"/><line class="gutter" x1="178" y1="278" x2="178" y2="332"/><g class="lanehdr"><text class="idx" x="22" y="370">03</text><g class="lz"><text class="name" x="56" y="370">隐含前提</text><text class="sub" x="56" y="386">#31 学生额外压力足以抵… · 3</text></g><g class="le"><text class="name" x="56" y="370">Implicit premises</text><text class="sub" x="56" y="386">#31 Added Stress Counts… · 3</text></g></g><line class="laneline" x1="22" y1="344" x2="906" y2="344"/><line class="gutter" x1="178" y1="350" x2="178" y2="520"/></g>
+      <g id="folds"></g>
+      <g id="edges"><path class="edge" d="M362.0,45.0 C500.0,45.0 500.0,45.0 631.0,45.0" marker-end="url(#arw)"/><path class="edge" d="M584.0,45.0 C611.0,45.0 611.0,45.0 631.0,45.0" marker-end="url(#arw)"/><path class="edge" d="M362.0,103.0 C389.0,103.0 389.0,45.0 409.0,45.0" marker-end="url(#arw)"/><path class="edge" d="M362.0,161.0 C389.0,161.0 389.0,103.0 409.0,103.0" marker-end="url(#arw)"/><path class="edge stub" d="M362.0,233.0 H862"/><circle class="junction" cx="862" cy="233.0" r="2.4"/><path class="edge stub" d="M362.0,305.0 H862"/><circle class="junction" cx="862" cy="305.0" r="2.4"/><path class="edge stub" d="M362.0,377.0 H862"/><circle class="junction" cx="862" cy="377.0" r="2.4"/><path class="edge stub" d="M362.0,435.0 H862"/><circle class="junction" cx="862" cy="435.0" r="2.4"/><path class="edge stub" d="M362.0,493.0 H862"/><circle class="junction" cx="862" cy="493.0" r="2.4"/><path class="edge stub" d="M862,233.0 V541" marker-end="url(#arw)"/></g>
+      <g id="cards"><g class="card dim" data-id="1" data-crei="C" data-role="claim" transform="translate(638.0,22.0)" opacity=".74"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#5b8def"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#5b8def"/><text class="chipT" x="19" y="27">C</text><g class="lz"><text class="lbl" x="34" y="21">政府选择改革负</text><text class="lbl" x="34" y="37">担低致动议失衡</text></g><g class="le"><text class="lbl en" x="34" y="21">Low Government Burden</text><text class="lbl en" x="34" y="36">Unbalances Motion</text></g><text class="nid" x="161" y="41">#1</text></g><g class="card dim" data-id="3" data-crei="R" data-role="mechanism" transform="translate(194.0,22.0)" opacity=".74"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#2fa98c"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#2fa98c"/><text class="chipT" x="19" y="27">R</text><g class="lz"><text class="lbl" x="34" y="21">政府定义改革仍</text><text class="lbl" x="34" y="37">须证激励与能力</text></g><g class="le"><text class="lbl en" x="34" y="21">Government Must</text><text class="lbl en" x="34" y="36">Justify Reform Capacity</text></g><text class="nid" x="161" y="41">#3</text></g><g class="card dim" data-id="6" data-crei="C" data-role="claim" transform="translate(416.0,22.0)" opacity=".74"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#5b8def"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#5b8def"/><text class="chipT" x="19" y="27">C</text><g class="lz"><text class="lbl" x="34" y="21">反方须证不可行</text><text class="lbl" x="34" y="37">不必要及趋势坏</text></g><g class="le"><text class="lbl en" x="34" y="21">Opposition Three</text><text class="lbl en" x="34" y="36">Proof Burdens</text></g><text class="nid" x="161" y="41">#6</text></g><g class="card dim" data-id="10" data-crei="R" data-role="claim" transform="translate(194.0,80.0)" opacity=".74"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#2fa98c"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#2fa98c"/><text class="chipT" x="19" y="27">R</text><g class="lz"><text class="lbl" x="34" y="29">自上而下转型成本高</text></g><g class="le"><text class="lbl en" x="34" y="21">Top-Down Reform High</text><text class="lbl en" x="34" y="36">Transition Costs</text></g><text class="nid" x="161" y="41">#10</text></g><g class="card" data-id="16" data-crei="I" data-role="impact" transform="translate(194.0,210.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#d4636e"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#d4636e"/><text class="chipT" x="19" y="27">I</text><g class="lz"><text class="lbl" x="34" y="21">学生应试压力未减</text><text class="lbl" x="34" y="37">反增新技能负担</text></g><g class="le"><text class="lbl en" x="34" y="21">Students Face Added</text><text class="lbl en" x="34" y="36">Stress New Skills</text></g><text class="nid" x="161" y="41">#16</text></g><g class="card dim" data-id="19" data-crei="R" data-role="claim" transform="translate(194.0,138.0)" opacity=".74"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#2fa98c"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#2fa98c"/><text class="chipT" x="19" y="27">R</text><g class="lz"><text class="lbl" x="34" y="21">试点全面渐进</text><text class="lbl" x="34" y="37">均产生不公平</text></g><g class="le"><text class="lbl en" x="34" y="21">All Reform Modes</text><text class="lbl en" x="34" y="36">Produce Unfairness</text></g><text class="nid" x="161" y="41">#19</text></g><g class="card dim" data-id="23" data-crei="I" data-role="impact" transform="translate(416.0,80.0)" opacity=".74"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#d4636e"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#d4636e"/><text class="chipT" x="19" y="27">I</text><g class="lz"><text class="lbl" x="34" y="21">富校富人适应快</text><text class="lbl" x="34" y="37">穷校农村被排除</text></g><g class="le"><text class="lbl en" x="34" y="21">Rich Adapt Fast Poor</text><text class="lbl en" x="34" y="36">Excluded</text></g><text class="nid" x="161" y="41">#23</text></g><g class="card" data-id="28" data-crei="C" data-role="claim" transform="translate(194.0,282.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#5b8def"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#5b8def"/><text class="chipT" x="19" y="27">C</text><g class="lz"><text class="lbl" x="34" y="21">现行高考只看分</text><text class="lbl" x="34" y="37">数是最不坏方式</text></g><g class="le"><text class="lbl en" x="34" y="21">Gaokao Least Unjust</text><text class="lbl en" x="34" y="36">Status Quo</text></g><text class="nid" x="161" y="41">#28</text></g><g class="card" data-id="31" data-crei="R" data-role="premise" transform="translate(194.0,354.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#2fa98c"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#2fa98c"/><text class="chipT" x="19" y="27">R</text><g class="lz"><text class="lbl" x="34" y="21">学生额外压力足</text><text class="lbl" x="34" y="37">以抵消改革收益</text></g><g class="le"><text class="lbl en" x="34" y="21">Added Stress Counts</text><text class="lbl en" x="34" y="36">Against Benefits</text></g><text class="nid" x="161" y="41">#31</text></g><g class="card" data-id="32" data-crei="C" data-role="premise" transform="translate(194.0,412.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#5b8def"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#5b8def"/><text class="chipT" x="19" y="27">C</text><g class="lz"><text class="lbl" x="34" y="21">有损害时学生稳定</text><text class="lbl" x="34" y="37">优先于改革收益</text></g><g class="le"><text class="lbl en" x="34" y="21">Stability Over</text><text class="lbl en" x="34" y="36">Benefits When Harm</text></g><text class="nid" x="161" y="41">#32</text></g><g class="card" data-id="33" data-crei="R" data-role="premise" transform="translate(194.0,470.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#2fa98c"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#2fa98c"/><text class="chipT" x="19" y="27">R</text><g class="lz"><text class="lbl" x="34" y="21">改革收益不足以</text><text class="lbl" x="34" y="37">抵消已识别损害</text></g><g class="le"><text class="lbl en" x="34" y="21">No Benefit Offsets</text><text class="lbl en" x="34" y="36">Identified Harms</text></g><text class="nid" x="161" y="41">#33</text></g></g>
+      <g class="card bar concl" data-id="30" data-lx="22" data-crei="C" data-role="claim"><rect class="bg" x="22" y="542" width="880" height="54"/><rect class="acc" x="22" y="542" width="4" height="54" fill="#5b8def"/><rect class="chip" x="38" y="560.0" width="18" height="18" rx="3" fill="#5b8def"/><text class="chipT" x="47" y="573.0">C*</text><g class="lz"><text class="barlbl" x="68" y="574.0">改革收益不抵学生压力应优先稳定</text><text class="barhint" x="890" y="573.0" text-anchor="end">主结论 · #30</text></g><g class="le"><text class="barlbl" x="68" y="574.0">Benefits Outweighed Stability Priority</text><text class="barhint" x="890" y="573.0" text-anchor="end">main conclusion · #30</text></g></g>
+    </svg>
+  </div>
+  <aside id="side">
+    <h2>节点</h2>
+    <div id="detail" class="muted">点一个卡片</div>
+  </aside>
+</div>
+<script>
+const DATA = {"nodes": [{"id": 1, "label": "政府选择改革负担低致动议失衡", "label_en": "Low Government Burden Unbalances Motion", "crei": "C", "role": "claim", "line": "动议不平衡", "text": "The proposed motion is highly unbalanced from the outset because the government bears a very low burden in choosing which reform it wants to carry out.", "in": [3, 6], "out": [], "is_conclusion": false}, {"id": 3, "label": "政府定义改革仍须证激励与能力", "label_en": "Government Must Justify Reform Capacity", "crei": "R", "role": "mechanism", "line": "动议不平衡", "text": "Even though the government has the authority to characterize the reform model, the government cannot be as creative as it wants when defining the reform, and the government still must defend why it has the incentive and capability to carry out the reform as the government characterizes it; otherwise, the reform exists only in a vacuum and utopia.", "in": [], "out": [1], "is_conclusion": false}, {"id": 6, "label": "反方须证不可行不必要及趋势坏", "label_en": "Opposition Three Proof Burdens", "crei": "C", "role": "claim", "line": "反对方举证责任", "text": "The opposition must prove three burdens to win this debate: first, why the reform is not feasible; second, why the reform is not a necessity; and third, what the likely trend of the reform is and why that trend will be bad.", "in": [10], "out": [1], "is_conclusion": false}, {"id": 10, "label": "自上而下转型成本高", "label_en": "Top-Down Reform High Transition Costs", "crei": "R", "role": "claim", "line": "改革不可行", "text": "Reform is top-down: the government makes changes and everyone must change accordingly, so feasibility is relatively low. China has a very large demographic and a complicated system, so a small change requires a huge number of people to change—including the Ministry of Education, school administration, textbooks, curriculum, students, and tutoring institutions—producing a very long process with high transition costs in time, money, manpower, and resources.", "in": [], "out": [6], "is_conclusion": false}, {"id": 16, "label": "学生应试压力未减反增新技能负担", "label_en": "Students Face Added Stress New Skills", "crei": "I", "role": "impact", "line": "学生压力", "text": "Students will be more stressed: students prepare for one set of tests that then changes, and the stress of getting high scores remains while adding stress to learn new skills such as journalism and speaking. This additional stress is really bad for students and is the last thing anxious students already stressed by the competitive gaokao need.", "in": [], "out": [30], "is_conclusion": false}, {"id": 19, "label": "试点全面渐进均产生不公平", "label_en": "All Reform Modes Produce Unfairness", "crei": "R", "role": "claim", "line": "改革不公平", "text": "Whether the reform is implemented as a trial, which is unfair to other regions admitting students on the same score; as a full reform, which is unfair to the next cohort of students who must start over under new rules; or gradually, in which the first cohort becomes lab mice facing uncertainty and confusion, the reform produces unfairness.", "in": [], "out": [23], "is_conclusion": false}, {"id": 23, "label": "富校富人适应快穷校农村被排除", "label_en": "Rich Adapt Fast Poor Excluded", "crei": "I", "role": "impact", "line": "改革加剧不平等", "text": "The biggest problem is inequality: rich schools and wealthy people adapt faster because rich schools and wealthy people have resources and tutors, while poor schools and rural areas cannot change quickly and lack the ability to predict the reform. Those with the least resources are excluded from the gaokao, which is principally wrong since the gaokao is meant to be the most unified, standardized system blind to wealth.", "in": [19], "out": [], "is_conclusion": false}, {"id": 28, "label": "现行高考只看分数是最不坏方式", "label_en": "Gaokao Least Unjust Status Quo", "crei": "C", "role": "claim", "line": "现状足够好", "text": "We prove the status quo is good enough: even if a government system is not perfect, the government system is proven suitable and is the least unjust way to face inequality, since students only focus on academic scores and need not attend classes to be admitted to university, as seen in U.S. admissions.", "in": [], "out": [30], "is_conclusion": false}, {"id": 30, "label": "改革收益不抵学生压力应优先稳定", "label_en": "Benefits Outweighed Stability Priority", "crei": "C", "role": "claim", "line": "学生压力", "text": "Even if the reform is beneficial, the benefit is not enough to outweigh the harms, since students will still be more stressed, and therefore stability should be the most important thing for students and stakeholders.", "in": [16, 28, 31, 32, 33], "out": [], "is_conclusion": true}, {"id": 31, "label": "学生额外压力足以抵消改革收益", "label_en": "Added Stress Counts Against Benefits", "crei": "R", "role": "premise", "line": "", "text": "The additional stress imposed on students by the reform is a harm that is significant enough to count against the reform's benefits in an overall cost-benefit comparison.", "in": [], "out": [30], "is_conclusion": false}, {"id": 32, "label": "有损害时学生稳定优先于改革收益", "label_en": "Stability Over Benefits When Harm", "crei": "C", "role": "premise", "line": "", "text": "Stability for students and stakeholders should be prioritized over potential benefits of reform when harms (such as added stress) are present.", "in": [], "out": [30], "is_conclusion": false}, {"id": 33, "label": "改革收益不足以抵消已识别损害", "label_en": "No Benefit Offsets Identified Harms", "crei": "R", "role": "premise", "line": "", "text": "The harms identified (added student stress and related costs) are not offset by any countervailing benefit of the reform sufficient to change the balance.", "in": [], "out": [30], "is_conclusion": false}], "creiName": {"C": "主张", "R": "推理", "E": "证据", "I": "影响"}, "roleName": {"claim": "主张", "major_claim": "主张", "mechanism": "机制", "impact": "影响", "premise": "前提", "other": "其他", "conclusion": "结论"}, "roleAbbr": {"claim": "CLM", "major_claim": "CLM", "mechanism": "MECH", "impact": "IMP", "premise": "PREM", "other": "OTHR", "conclusion": "CONC"}};
+const byId = Object.fromEntries(DATA.nodes.map(n => [n.id, n]));
+const detail = document.getElementById("detail");
+const CREI = DATA.creiName, ROLE = DATA.roleName, ABBR = DATA.roleAbbr;
+const COLORS = {"C": "#5b8def", "R": "#2fa98c", "E": "#d9a13b", "I": "#d4636e"};
+
+document.getElementById("lang").addEventListener("click", () => {
+  document.body.classList.toggle("en");
+  const on = document.body.classList.contains("en");
+  document.getElementById("lang").textContent = on ? "EN" : "中文";
+  if (mode === "role") document.getElementById("tg").click(), document.getElementById("tg").click();
+  if (selId !== null) select(selId);
+});
+
+document.getElementById("fit").addEventListener("click", () => {
+  const stage = document.getElementById("stage");
+  stage.classList.toggle("fit");
+  document.getElementById("fit").textContent = stage.classList.contains("fit") ? "原大" : "全图";
+});
+
+let mode = "crei";
+document.getElementById("tg").addEventListener("click", () => {
+  mode = mode === "crei" ? "role" : "crei";
+  document.getElementById("tg").textContent = "显示：" + (mode === "crei" ? "CREI" : "原标签");
+  document.querySelectorAll(".card").forEach(g => {
+    const n = byId[+g.dataset.id];
+    if (!n) return;
+    const chip = g.querySelector(".chipT"), box = g.querySelector(".chip"), acc = g.querySelector(".acc");
+    const bar = g.classList.contains("bar");
+    const lx = bar ? +g.dataset.lx : 0;
+    if (mode === "crei") {
+      chip.textContent = n.is_conclusion ? "C*" : n.crei;
+      chip.removeAttribute("style");
+      box.setAttribute("fill", COLORS[n.crei]);
+      box.setAttribute("x", bar ? lx + 16 : 11);
+      box.setAttribute("width", bar ? 18 : 16);
+      box.setAttribute("rx", 3);
+      chip.setAttribute("x", bar ? lx + 25 : 19);
+      acc.setAttribute("fill", COLORS[n.crei]);
+    } else {
+      const zh = n.is_conclusion ? "结论" : (ROLE[n.role] || n.role);
+      const en = n.is_conclusion ? "CONC" : (ABBR[n.role] || "OTHR");
+      chip.textContent = langEn() ? en : zh;
+      chip.style.fontSize = langEn() ? "6.4px" : "9px";
+      chip.style.letterSpacing = langEn() ? ".04em" : "0";
+      box.setAttribute("fill", "#2b3750");
+      box.setAttribute("x", bar ? lx + 13 : 8);
+      box.setAttribute("width", bar ? 26 : 22);
+      box.setAttribute("rx", 3);
+      chip.setAttribute("x", bar ? lx + 26 : 19);
+      acc.setAttribute("fill", "#46587a");
+    }
+  });
+});
+
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function chip(n) { return `<span class="muted">#${n.id}</span> ${esc(langEn() ? n.label_en : n.label)}`; }
+
+function langEn() { return document.body.classList.contains("en"); }
+let selId = null;
+const pop = document.getElementById("pop");
+const canvas = document.getElementById("canvas");
+function hidePop() { pop.style.display = "none"; }
+function showPop(el, n) {
+  pop.innerHTML = `<div class="px" id="popx">✕</div>
+    <div class="ph">#${n.id} · ${n.crei} · ${esc(ROLE[n.role] || n.role)}</div>
+    <div class="pt">${esc(n.text)}</div>`;
+  pop.style.display = "block";
+  const cr = el.getBoundingClientRect(), br = canvas.getBoundingClientRect();
+  const w = pop.offsetWidth, h = pop.offsetHeight;
+  let left = cr.right - br.left + canvas.scrollLeft + 14;
+  if (left + w > br.width + canvas.scrollLeft - 6) {
+    left = cr.left - br.left + canvas.scrollLeft - w - 14;
+  }
+  let top = cr.top - br.top + canvas.scrollTop + cr.height / 2 - h / 2;
+  top = Math.max(6, Math.min(top, br.height + canvas.scrollTop - h - 6));
+  pop.style.left = Math.max(4, left) + "px";
+  pop.style.top = top + "px";
+  pop.querySelector("#popx").addEventListener("click", hidePop);
+}
+
+function select(id) {
+  selId = id;
+  document.querySelectorAll(".card").forEach(g => g.classList.toggle("sel", +g.dataset.id === id));
+  const n = byId[id];
+  if (!n) return;
+  showPop(document.querySelector(`.card[data-id="${id}"]`), n);
+  const ins = n.in.map(i => byId[i]).filter(Boolean);
+  const outs = n.out.map(i => byId[i]).filter(Boolean);
+  const seen = new Set(), stack = [...n.in];
+  while (stack.length) {
+    const x = stack.pop();
+    if (seen.has(x)) continue;
+    seen.add(x);
+    for (const y of (byId[x]?.in || [])) if (!seen.has(y)) stack.push(y);
+  }
+  const c = {C:0,R:0,E:0,I:0};
+  for (const x of seen) c[byId[x].crei]++;
+  detail.innerHTML = `
+    <div class="kv"><b>${n.crei} · ${CREI[n.crei]}</b> · #${n.id}${n.is_conclusion ? " · 主结论" : ""}</div>
+    <div class="kv">原标签：<b>${ROLE[n.role] || n.role}</b>${n.line ? " · 论点线：" + esc(n.line) : ""}</div>
+    ${seen.size ? `<div class="kv">上游 ${seen.size} 个：C ${c.C} · R ${c.R} · E ${c.E} · I ${c.I}</div>` : ""}
+    <h2>概括</h2><div class="full">${esc(langEn() ? n.label_en : n.label)}</div>
+    <h2>原文</h2><div class="full">${esc(n.text)}</div>
+    <h2>支持它的（${ins.length}）</h2>
+    <div class="links">${ins.map(x => `<div data-go="${x.id}">${chip(x)}</div>`).join("") || '<span class="muted">无</span>'}</div>
+    <h2>它支持的（${outs.length}）</h2>
+    <div class="links">${outs.map(x => `<div data-go="${x.id}">${chip(x)}</div>`).join("") || '<span class="muted">无</span>'}</div>
+  `;
+  detail.querySelectorAll("[data-go]").forEach(el => el.addEventListener("click", () => select(+el.dataset.go)));
+}
+document.querySelectorAll(".card").forEach(g => {
+  g.addEventListener("click", e => { e.stopPropagation(); select(+g.dataset.id); });
+});
+canvas.addEventListener("click", e => {
+  if (e.target.closest(".card") || e.target.closest("#pop")) return;
+  hidePop();
+});
+</script>
+</body>
+</html>

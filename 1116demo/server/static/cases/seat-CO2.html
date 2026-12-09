@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CO2 · 反对党党鞭 · 总结</title>
+<style>
+  :root{--bg:#0e131e;--panel:#131a27;--line:#242e42;--text:#e8eef8;--dim:#8494ae;--edge:#4a5a78;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,"Noto Sans SC","PingFang SC",Arial,sans-serif}
+  header{padding:12px 20px 10px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+  .ttl{flex:1 1 360px}
+  .brand{font-size:10px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+  h1{font-size:17px;margin-top:3px}
+  .sub{color:var(--dim);font-size:11.5px;margin-top:3px;line-height:1.5}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--dim)}
+  .lg i{display:inline-block;width:15px;height:15px;border-radius:3px;color:#08101c;font-style:normal;
+        font-size:10px;text-align:center;line-height:15px;margin-right:4px;font-weight:700}
+  .lg b{color:var(--text)}
+  .toggle{border:1px solid var(--line);background:#161e2d;color:var(--dim);font-size:11.5px;
+          padding:5px 9px;cursor:pointer;font-family:inherit}
+  .toggle:hover{color:var(--text);border-color:#3a4a68}
+  #stage{display:flex;align-items:flex-start}
+  #canvas{flex:1;min-width:0;overflow-x:auto;position:relative}
+  svg{width:100%;height:auto;display:block}
+  #stage.fit{height:calc(100vh - 108px)}
+  #stage.fit #canvas{height:100%;overflow:hidden}
+  #stage.fit svg{height:100%}
+  .edge{fill:none;stroke:var(--edge);stroke-width:1.3;opacity:.55}
+  .edge.stub{opacity:.46;stroke-width:1;stroke-dasharray:3 4}
+  .edge.down{opacity:.26;stroke-width:1;stroke-dasharray:2 6}
+  .junction{fill:#4a5a78;opacity:.6}
+  .edge.attack{stroke:#9d8282;stroke-width:1.4;opacity:.8}
+  .card .bg{fill:#19202f;stroke:#2f3b52;stroke-width:1}
+  .card.dim .bg{fill:#141a26;stroke:#26303f}
+  .card.dim .lbl{fill:#93a2b8}
+  .card{cursor:pointer}
+  .card:hover .bg{stroke:#5b8def}
+  .card.sel .bg{stroke:#6aa9ff;stroke-width:2}
+  .card.sel .lbl{fill:#fff}
+  .chipT{fill:#08101c;font-size:10px;font-weight:700;text-anchor:middle;font-family:inherit}
+  .lbl{fill:#dde6f4;font-size:12px;font-family:inherit}
+  .nid{fill:#4d5d78;font-size:8.5px;text-anchor:end;font-family:inherit}
+  .idx{fill:#47566f;font-size:9.5px;letter-spacing:.08em;font-family:inherit;
+        font-variant-numeric:tabular-nums}
+  .name{fill:#ccd8ea;font-size:13px;font-weight:600;font-family:inherit;letter-spacing:.01em}
+  .sub{fill:#5a6a85;font-size:9.5px;font-family:inherit;letter-spacing:.01em}
+  .gutter{stroke:#1a2333;stroke-width:1}
+  .le{display:none}
+  body.en .le{display:inline}
+  body.en .lz{display:none}
+  .lbl.en{font-size:10.5px}
+  body.en .name{font-size:11.5px;letter-spacing:0}
+  body.en .sub{font-size:9px}
+  body.en .barlbl{font-size:12px}
+  .laneline{stroke:#1e2839;stroke-width:1}
+  .foldbox rect{fill:#121924;fill-opacity:.55;stroke:#26314a;stroke-width:1;stroke-dasharray:4 5}
+  .foldbox text{fill:#5d6d89;font-size:9px;font-family:inherit}
+  .laneline.side{stroke-dasharray:5 6;stroke:#1a2333}
+  .bar .bg{fill:#1a2334;stroke:#35486b;stroke-width:1.2}
+  .bar.roadmap .bg{fill:#161d2a;stroke:#2b3a54;stroke-width:1}
+  .bar.roadmap .barlbl{font-size:12.5px;color:#cfdbef}
+  .barlbl{fill:#fff;font-size:13px;font-weight:700;font-family:inherit}
+  .barhint{fill:#78899f;font-size:10.5px;font-family:inherit}
+  #pop{position:absolute;display:none;z-index:6;max-width:330px;min-width:220px;
+        background:#101722;border:1px solid #33425e;border-radius:4px;padding:11px 13px;
+        font-size:12px;line-height:1.6;color:#d7e2f2;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+  #pop .ph{font-size:10px;letter-spacing:.06em;color:#7d8ea6;margin-bottom:6px;padding-right:14px}
+  #pop .pt{color:#c6d3e6}
+  #pop .px{position:absolute;top:6px;right:8px;cursor:pointer;color:#5f7090;font-size:11px;line-height:1}
+  #pop .px:hover{color:#9fb0c8}
+  #side{width:306px;flex-shrink:0;border-left:1px solid var(--line);background:var(--panel);
+         padding:12px 14px;overflow-y:auto;font-size:12px;position:sticky;top:0;max-height:100vh}
+  #side h2{font-size:10.5px;color:var(--dim);letter-spacing:.08em;margin:11px 0 4px;font-weight:600}
+  #side h2:first-child{margin-top:0}
+  #side .full{line-height:1.6;color:#dbe5f4}
+  #side .kv{color:var(--dim);line-height:1.7}
+  #side .kv b{color:var(--text)}
+  #side .links div{padding:3px 0;color:#b8c6de;cursor:pointer;border-bottom:1px dashed #222c40}
+  #side .links div:hover{color:#6aa9ff}
+  .muted{color:var(--dim)}
+  @media (max-width:820px){
+    header{padding:10px 14px 8px}
+    h1{font-size:15px}
+    #stage{flex-direction:column}
+    #canvas{width:100%}
+    #canvas svg{min-width:900px}
+    #side{width:auto;border-left:0;border-top:1px solid var(--line);position:static;max-height:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="ttl">
+    <div class="brand">AMdebate · 论证图</div>
+    <h1>CO2 · 反对党党鞭 · 总结</h1>
+    <div class="sub">反方 · 总结。纵向 = 发言顺序，自上而下读到本席结论；横向 = 单条论点内部的推理展开。点卡片浮出原文；右上角可切中文/EN。</div>
+  </div>
+  <div class="legend"><span class="lg"><i style="background:#5b8def">C</i><span class="lz">主张</span><span class="le">claim</span> <b>4</b></span><span class="lg"><i style="background:#2fa98c">R</i><span class="lz">推理</span><span class="le">reasoning</span> <b>5</b></span><span class="lg"><i style="background:#d9a13b">E</i><span class="lz">证据</span><span class="le">evidence</span> <b>1</b></span><span class="lg"><i style="background:#d4636e">I</i><span class="lz">影响</span><span class="le">impact</span> <b>1</b></span></div>
+  <button class="toggle" id="fit">全图</button>
+  <button class="toggle" id="tg">显示：CREI</button>
+  <button class="toggle" id="lang">中文</button>
+</header>
+<div id="stage">
+  <div id="canvas">
+    <div id="pop"></div>
+    <svg id="svg" viewBox="0 0 480 804" preserveAspectRatio="xMidYMin meet">
+      <defs>
+        <marker id="arw" markerWidth="7" markerHeight="7" refX="6.2" refY="2.5" orient="auto">
+          <path d="M0,0 L0,5 L6.5,2.5 z" fill="#6b7c9b"/>
+        </marker>
+        <marker id="arw-a" markerWidth="7" markerHeight="7" refX="6.2" refY="2.5" orient="auto">
+          <path d="M0,0 L0,5 L6.5,2.5 z" fill="#9d8282"/>
+        </marker>
+      </defs>
+      <g id="lanes"><g class="lanehdr"><text class="idx" x="22" y="38">01</text><g class="lz"><text class="name" x="56" y="38">选拔目的</text><text class="sub" x="56" y="54">#4 · 1 个组件</text></g><g class="le"><text class="name" x="56" y="38">Selection Purpose</text><text class="sub" x="56" y="54">#4 · 1 component</text></g></g><line class="laneline" x1="22" y1="12" x2="462" y2="12"/><line class="gutter" x1="178" y1="18" x2="178" y2="72"/><g class="lanehdr"><text class="idx" x="22" y="110">02</text><g class="lz"><text class="name" x="56" y="110">公平流动</text><text class="sub" x="56" y="126">#5 · 1 个组件</text></g><g class="le"><text class="name" x="56" y="110">Fair Mobility</text><text class="sub" x="56" y="126">#5 · 1 component</text></g></g><line class="laneline" x1="22" y1="84" x2="462" y2="84"/><line class="gutter" x1="178" y1="90" x2="178" y2="144"/><g class="lanehdr"><text class="idx" x="22" y="182">03</text><g class="lz"><text class="name" x="56" y="182">资源差距</text><text class="sub" x="56" y="198">#6 · 1 个组件</text></g><g class="le"><text class="name" x="56" y="182">Resource Gap</text><text class="sub" x="56" y="198">#6 · 1 component</text></g></g><line class="laneline" x1="22" y1="156" x2="462" y2="156"/><line class="gutter" x1="178" y1="162" x2="178" y2="216"/><g class="lanehdr"><text class="idx" x="22" y="254">04</text><g class="lz"><text class="name" x="56" y="254">健康负担</text><text class="sub" x="56" y="270">#8 · 1 个组件</text></g><g class="le"><text class="name" x="56" y="254">Health Burden</text><text class="sub" x="56" y="270">#8 · 1 component</text></g></g><line class="laneline" x1="22" y1="228" x2="462" y2="228"/><line class="gutter" x1="178" y1="234" x2="178" y2="288"/><g class="lanehdr"><text class="idx" x="22" y="326">05</text><g class="lz"><text class="name" x="56" y="326">教育目的混淆</text><text class="sub" x="56" y="342">#11 · 1 个组件</text></g><g class="le"><text class="name" x="56" y="326">Purpose Confusion</text><text class="sub" x="56" y="342">#11 · 1 component</text></g></g><line class="laneline" x1="22" y1="300" x2="462" y2="300"/><line class="gutter" x1="178" y1="306" x2="178" y2="360"/><g class="lanehdr"><text class="idx" x="22" y="398">06</text><g class="lz"><text class="name" x="56" y="398">资源差距</text><text class="sub" x="56" y="414">#14 · 1 个组件</text></g><g class="le"><text class="name" x="56" y="398">Resource Gap</text><text class="sub" x="56" y="414">#14 · 1 component</text></g></g><line class="laneline" x1="22" y1="372" x2="462" y2="372"/><line class="gutter" x1="178" y1="378" x2="178" y2="432"/><g class="lanehdr"><text class="idx" x="22" y="470">07</text><g class="lz"><text class="name" x="56" y="470">竞争压力</text><text class="sub" x="56" y="486">#16 · 1 个组件</text></g><g class="le"><text class="name" x="56" y="470">Competition Pressure</text><text class="sub" x="56" y="486">#16 · 1 component</text></g></g><line class="laneline" x1="22" y1="444" x2="462" y2="444"/><line class="gutter" x1="178" y1="450" x2="178" y2="504"/><g class="lanehdr"><text class="idx" x="22" y="542">08</text><g class="lz"><text class="name" x="56" y="542">替代路径</text><text class="sub" x="56" y="558">#18 · 1 个组件</text></g><g class="le"><text class="name" x="56" y="542">Alternatives</text><text class="sub" x="56" y="558">#18 · 1 component</text></g></g><line class="laneline" x1="22" y1="516" x2="462" y2="516"/><line class="gutter" x1="178" y1="522" x2="178" y2="576"/><g class="lanehdr"><text class="idx" x="22" y="614">09</text><g class="lz"><text class="name" x="56" y="614">隐含前提</text><text class="sub" x="56" y="630">#19 国情下选拔机制适合… · 2</text></g><g class="le"><text class="name" x="56" y="614">Implicit premises</text><text class="sub" x="56" y="630">#19 Selection Mechanism… · 2</text></g></g><line class="laneline" x1="22" y1="588" x2="462" y2="588"/><line class="gutter" x1="178" y1="594" x2="178" y2="706"/></g>
+      <g id="folds"></g>
+      <g id="edges"><path class="edge stub" d="M362.0,117.0 H418"/><circle class="junction" cx="418" cy="117.0" r="2.4"/><path class="edge stub" d="M362.0,333.0 H418"/><circle class="junction" cx="418" cy="333.0" r="2.4"/><path class="edge stub" d="M362.0,549.0 H418"/><circle class="junction" cx="418" cy="549.0" r="2.4"/><path class="edge stub" d="M362.0,45.0 H418"/><circle class="junction" cx="418" cy="45.0" r="2.4"/><path class="edge stub" d="M362.0,189.0 H418"/><circle class="junction" cx="418" cy="189.0" r="2.4"/><path class="edge stub" d="M362.0,261.0 H418"/><circle class="junction" cx="418" cy="261.0" r="2.4"/><path class="edge stub" d="M362.0,405.0 H418"/><circle class="junction" cx="418" cy="405.0" r="2.4"/><path class="edge stub" d="M362.0,477.0 H418"/><circle class="junction" cx="418" cy="477.0" r="2.4"/><path class="edge stub" d="M362.0,621.0 H418"/><circle class="junction" cx="418" cy="621.0" r="2.4"/><path class="edge stub" d="M362.0,679.0 H418"/><circle class="junction" cx="418" cy="679.0" r="2.4"/><path class="edge stub" d="M418,45.0 V727" marker-end="url(#arw)"/></g>
+      <g id="cards"><g class="card" data-id="4" data-crei="R" data-role="claim" transform="translate(194.0,22.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#2fa98c"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#2fa98c"/><text class="chipT" x="19" y="27">R</text><g class="lz"><text class="lbl" x="34" y="21">政府假设大学想</text><text class="lbl" x="34" y="37">选有能力学生</text></g><g class="le"><text class="lbl en" x="34" y="21">Government Assumes</text><text class="lbl en" x="34" y="36">Universities Select Capable</text></g><text class="nid" x="161" y="41">#4</text></g><g class="card" data-id="5" data-crei="I" data-role="impact" transform="translate(194.0,94.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#d4636e"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#d4636e"/><text class="chipT" x="19" y="27">I</text><g class="lz"><text class="lbl" x="34" y="29">农村女孩靠高考改变命运</text></g><g class="le"><text class="lbl en" x="34" y="21">Village Girl Changes</text><text class="lbl en" x="34" y="36">Fate Via Gaokao</text></g><text class="nid" x="161" y="41">#5</text></g><g class="card" data-id="6" data-crei="R" data-role="impact" transform="translate(194.0,166.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#2fa98c"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#2fa98c"/><text class="chipT" x="19" y="27">R</text><g class="lz"><text class="lbl" x="34" y="21">学生入学前不懂</text><text class="lbl" x="34" y="37">AI难改命运</text></g><g class="le"><text class="lbl en" x="34" y="21">Students Lack Prior</text><text class="lbl en" x="34" y="36">AI Exposure</text></g><text class="nid" x="161" y="41">#6</text></g><g class="card" data-id="8" data-crei="R" data-role="impact" transform="translate(194.0,238.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#2fa98c"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#2fa98c"/><text class="chipT" x="19" y="27">R</text><g class="lz"><text class="lbl" x="34" y="29">加小测面试加重健康焦虑</text></g><g class="le"><text class="lbl en" x="34" y="21">Extra Tests Worsen</text><text class="lbl en" x="34" y="36">Health Anxiety</text></g><text class="nid" x="161" y="41">#8</text></g><g class="card" data-id="11" data-crei="C" data-role="claim" transform="translate(194.0,310.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#5b8def"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#5b8def"/><text class="chipT" x="19" y="27">C</text><g class="lz"><text class="lbl" x="34" y="21">教育目的与选</text><text class="lbl" x="34" y="37">拔机制被混淆</text></g><g class="le"><text class="lbl en" x="34" y="21">Education Purpose</text><text class="lbl en" x="34" y="36">Confused With Selection</text></g><text class="nid" x="161" y="41">#11</text></g><g class="card" data-id="14" data-crei="E" data-role="impact" transform="translate(194.0,382.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#d9a13b"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#d9a13b"/><text class="chipT" x="19" y="27">E</text><g class="lz"><text class="lbl" x="34" y="21">富家富区学生请</text><text class="lbl" x="34" y="37">得起面试教练</text></g><g class="le"><text class="lbl en" x="34" y="21">Rich Students Afford</text><text class="lbl en" x="34" y="36">Interview Coaches</text></g><text class="nid" x="161" y="41">#14</text></g><g class="card" data-id="16" data-crei="R" data-role="impact" transform="translate(194.0,454.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#2fa98c"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#2fa98c"/><text class="chipT" x="19" y="27">R</text><g class="lz"><text class="lbl" x="34" y="29">多轮竞争因攀比加剧焦虑</text></g><g class="le"><text class="lbl en" x="34" y="21">Multiple Rounds</text><text class="lbl en" x="34" y="36">Extend Student Pressure</text></g><text class="nid" x="161" y="41">#16</text></g><g class="card" data-id="18" data-crei="C" data-role="impact" transform="translate(194.0,526.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#5b8def"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#5b8def"/><text class="chipT" x="19" y="27">C</text><g class="lz"><text class="lbl" x="34" y="21">可另寻专业教育</text><text class="lbl" x="34" y="37">机会替代高考</text></g><g class="le"><text class="lbl en" x="34" y="21">Find Alternative</text><text class="lbl en" x="34" y="36">Professional Education Paths</text></g><text class="nid" x="161" y="41">#18</text></g><g class="card" data-id="19" data-crei="C" data-role="mechanism" transform="translate(194.0,598.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#5b8def"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#5b8def"/><text class="chipT" x="19" y="27">C</text><g class="lz"><text class="lbl" x="34" y="21">国情下选拔机制</text><text class="lbl" x="34" y="37">适合分配机会</text></g><g class="le"><text class="lbl en" x="34" y="21">Selection Mechanism</text><text class="lbl en" x="34" y="36">Suits National Conditions</text></g><text class="nid" x="161" y="41">#19</text></g><g class="card" data-id="20" data-crei="R" data-role="mechanism" transform="translate(194.0,656.0)"><rect class="bg" width="168" height="46"/><rect class="acc" x="0" y="0" width="3" height="46" fill="#2fa98c"/><rect class="chip" x="11" y="15" width="16" height="16" rx="3" fill="#2fa98c"/><text class="chipT" x="19" y="27">R</text><g class="lz"><text class="lbl" x="34" y="21">公平分配需稳</text><text class="lbl" x="34" y="37">定可管理方法</text></g><g class="le"><text class="lbl en" x="34" y="21">Fair Distribution</text><text class="lbl en" x="34" y="36">Needs Manageable Method</text></g><text class="nid" x="161" y="41">#20</text></g></g>
+      <g class="card bar concl" data-id="1" data-lx="22" data-crei="C" data-role="claim"><rect class="bg" x="22" y="728" width="436" height="54"/><rect class="acc" x="22" y="728" width="4" height="54" fill="#5b8def"/><rect class="chip" x="38" y="746.0" width="18" height="18" rx="3" fill="#5b8def"/><text class="chipT" x="47" y="759.0">C*</text><g class="lz"><text class="barlbl" x="68" y="760.0">高考按国情公平分配有限机会</text><text class="barhint" x="446" y="759.0" text-anchor="end">主结论 · #1</text></g><g class="le"><text class="barlbl" x="68" y="760.0">Gaokao Distributes Limited Opportunities</text><text class="barhint" x="446" y="759.0" text-anchor="end">main conclusion · #1</text></g></g>
+    </svg>
+  </div>
+  <aside id="side">
+    <h2>节点</h2>
+    <div id="detail" class="muted">点一个卡片</div>
+  </aside>
+</div>
+<script>
+const DATA = {"nodes": [{"id": 1, "label": "高考按国情公平分配有限机会", "label_en": "Gaokao Distributes Limited Opportunities", "crei": "C", "role": "claim", "line": "选拔目的", "text": "The main purpose of the Gaokao is to serve as a selection mechanism that distributes limited opportunities among the many students in China, based on China's national conditions; because there are limited opportunities and many students, China requires a relatively constant, manageable, and most importantly fair way to distribute those opportunities.", "in": [5, 11, 18, 4, 6, 8, 14, 16, 19, 20], "out": [], "is_conclusion": true}, {"id": 4, "label": "政府假设大学想选有能力学生", "label_en": "Government Assumes Universities Select Capable", "crei": "R", "role": "claim", "line": "选拔目的", "text": "The government assumes that universities want to select students who are very capable and suitable for college life.", "in": [], "out": [1], "is_conclusion": false}, {"id": 5, "label": "农村女孩靠高考改变命运", "label_en": "Village Girl Changes Fate Via Gaokao", "crei": "I", "role": "impact", "line": "公平流动", "text": "The Gaokao might be the only way for a girl from a village to change her fate.", "in": [], "out": [1], "is_conclusion": false}, {"id": 6, "label": "学生入学前不懂AI难改命运", "label_en": "Students Lack Prior AI Exposure", "crei": "R", "role": "impact", "line": "资源差距", "text": "Some students may not have known what AI is before attending university; if students lack prior exposure to AI, how can those students change their lives?", "in": [], "out": [1], "is_conclusion": false}, {"id": 8, "label": "加小测面试加重健康焦虑", "label_en": "Extra Tests Worsen Health Anxiety", "crei": "R", "role": "impact", "line": "健康负担", "text": "There is little relevance between small tests or interviews and the health problem; adding small tests may even worsen students' health or mental health and anxiety, because students would have to prepare not only for tests and examinations but also for oral presentations.", "in": [], "out": [1], "is_conclusion": false}, {"id": 11, "label": "教育目的与选拔机制被混淆", "label_en": "Education Purpose Confused With Selection", "crei": "C", "role": "claim", "line": "教育目的混淆", "text": "We have confused the purpose of education with the mechanism of selection: education is for knowledge and critical thinking, but the Gaokao is only a selection mechanism, and Chinese high schools are now largely structured around standard examinations.", "in": [], "out": [1], "is_conclusion": false}, {"id": 14, "label": "富家富区学生请得起面试教练", "label_en": "Rich Students Afford Interview Coaches", "crei": "E", "role": "impact", "line": "资源差距", "text": "There is no very fair source that teachers can provide to their students, and students from rich families and rich areas may have more chances to be provided with private interviewer coaches.", "in": [], "out": [1], "is_conclusion": false}, {"id": 16, "label": "多轮竞争因攀比加剧焦虑", "label_en": "Multiple Rounds Extend Student Pressure", "crei": "R", "role": "impact", "line": "竞争压力", "text": "Adding rounds of competition extends students' pressure: if a student attends once and first wants to give up and then wants to take a second chance, but sees people around the student get a higher score, the student will still want to take a second chance and will feel very anxious and pressured at that time.", "in": [], "out": [1], "is_conclusion": false}, {"id": 18, "label": "可另寻专业教育机会替代高考", "label_en": "Find Alternative Professional Education Paths", "crei": "C", "role": "impact", "line": "替代路径", "text": "Instead of making every student compete for limited university places built on an education system in which students have different talents, we could find different opportunities to achieve this goal; we do not need to rely on the Gaokao system but can find more professional education opportunities and provide those opportunities for all students.", "in": [], "out": [1], "is_conclusion": false}, {"id": 19, "label": "国情下选拔机制适合分配机会", "label_en": "Selection Mechanism Suits National Conditions", "crei": "C", "role": "mechanism", "line": "选拔目的", "text": "A selection mechanism is the appropriate way to distribute limited educational opportunities among many students under China's national conditions.", "in": [], "out": [1], "is_conclusion": false}, {"id": 20, "label": "公平分配需稳定可管理方法", "label_en": "Fair Distribution Needs Manageable Method", "crei": "R", "role": "mechanism", "line": "公平流动", "text": "Fairness in distributing limited opportunities requires a relatively constant and manageable method.", "in": [], "out": [1], "is_conclusion": false}], "creiName": {"C": "主张", "R": "推理", "E": "证据", "I": "影响"}, "roleName": {"claim": "主张", "major_claim": "主张", "mechanism": "机制", "impact": "影响", "premise": "前提", "other": "其他", "conclusion": "结论"}, "roleAbbr": {"claim": "CLM", "major_claim": "CLM", "mechanism": "MECH", "impact": "IMP", "premise": "PREM", "other": "OTHR", "conclusion": "CONC"}};
+const byId = Object.fromEntries(DATA.nodes.map(n => [n.id, n]));
+const detail = document.getElementById("detail");
+const CREI = DATA.creiName, ROLE = DATA.roleName, ABBR = DATA.roleAbbr;
+const COLORS = {"C": "#5b8def", "R": "#2fa98c", "E": "#d9a13b", "I": "#d4636e"};
+
+document.getElementById("lang").addEventListener("click", () => {
+  document.body.classList.toggle("en");
+  const on = document.body.classList.contains("en");
+  document.getElementById("lang").textContent = on ? "EN" : "中文";
+  if (mode === "role") document.getElementById("tg").click(), document.getElementById("tg").click();
+  if (selId !== null) select(selId);
+});
+
+document.getElementById("fit").addEventListener("click", () => {
+  const stage = document.getElementById("stage");
+  stage.classList.toggle("fit");
+  document.getElementById("fit").textContent = stage.classList.contains("fit") ? "原大" : "全图";
+});
+
+let mode = "crei";
+document.getElementById("tg").addEventListener("click", () => {
+  mode = mode === "crei" ? "role" : "crei";
+  document.getElementById("tg").textContent = "显示：" + (mode === "crei" ? "CREI" : "原标签");
+  document.querySelectorAll(".card").forEach(g => {
+    const n = byId[+g.dataset.id];
+    if (!n) return;
+    const chip = g.querySelector(".chipT"), box = g.querySelector(".chip"), acc = g.querySelector(".acc");
+    const bar = g.classList.contains("bar");
+    const lx = bar ? +g.dataset.lx : 0;
+    if (mode === "crei") {
+      chip.textContent = n.is_conclusion ? "C*" : n.crei;
+      chip.removeAttribute("style");
+      box.setAttribute("fill", COLORS[n.crei]);
+      box.setAttribute("x", bar ? lx + 16 : 11);
+      box.setAttribute("width", bar ? 18 : 16);
+      box.setAttribute("rx", 3);
+      chip.setAttribute("x", bar ? lx + 25 : 19);
+      acc.setAttribute("fill", COLORS[n.crei]);
+    } else {
+      const zh = n.is_conclusion ? "结论" : (ROLE[n.role] || n.role);
+      const en = n.is_conclusion ? "CONC" : (ABBR[n.role] || "OTHR");
+      chip.textContent = langEn() ? en : zh;
+      chip.style.fontSize = langEn() ? "6.4px" : "9px";
+      chip.style.letterSpacing = langEn() ? ".04em" : "0";
+      box.setAttribute("fill", "#2b3750");
+      box.setAttribute("x", bar ? lx + 13 : 8);
+      box.setAttribute("width", bar ? 26 : 22);
+      box.setAttribute("rx", 3);
+      chip.setAttribute("x", bar ? lx + 26 : 19);
+      acc.setAttribute("fill", "#46587a");
+    }
+  });
+});
+
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function chip(n) { return `<span class="muted">#${n.id}</span> ${esc(langEn() ? n.label_en : n.label)}`; }
+
+function langEn() { return document.body.classList.contains("en"); }
+let selId = null;
+const pop = document.getElementById("pop");
+const canvas = document.getElementById("canvas");
+function hidePop() { pop.style.display = "none"; }
+function showPop(el, n) {
+  pop.innerHTML = `<div class="px" id="popx">✕</div>
+    <div class="ph">#${n.id} · ${n.crei} · ${esc(ROLE[n.role] || n.role)}</div>
+    <div class="pt">${esc(n.text)}</div>`;
+  pop.style.display = "block";
+  const cr = el.getBoundingClientRect(), br = canvas.getBoundingClientRect();
+  const w = pop.offsetWidth, h = pop.offsetHeight;
+  let left = cr.right - br.left + canvas.scrollLeft + 14;
+  if (left + w > br.width + canvas.scrollLeft - 6) {
+    left = cr.left - br.left + canvas.scrollLeft - w - 14;
+  }
+  let top = cr.top - br.top + canvas.scrollTop + cr.height / 2 - h / 2;
+  top = Math.max(6, Math.min(top, br.height + canvas.scrollTop - h - 6));
+  pop.style.left = Math.max(4, left) + "px";
+  pop.style.top = top + "px";
+  pop.querySelector("#popx").addEventListener("click", hidePop);
+}
+
+function select(id) {
+  selId = id;
+  document.querySelectorAll(".card").forEach(g => g.classList.toggle("sel", +g.dataset.id === id));
+  const n = byId[id];
+  if (!n) return;
+  showPop(document.querySelector(`.card[data-id="${id}"]`), n);
+  const ins = n.in.map(i => byId[i]).filter(Boolean);
+  const outs = n.out.map(i => byId[i]).filter(Boolean);
+  const seen = new Set(), stack = [...n.in];
+  while (stack.length) {
+    const x = stack.pop();
+    if (seen.has(x)) continue;
+    seen.add(x);
+    for (const y of (byId[x]?.in || [])) if (!seen.has(y)) stack.push(y);
+  }
+  const c = {C:0,R:0,E:0,I:0};
+  for (const x of seen) c[byId[x].crei]++;
+  detail.innerHTML = `
+    <div class="kv"><b>${n.crei} · ${CREI[n.crei]}</b> · #${n.id}${n.is_conclusion ? " · 主结论" : ""}</div>
+    <div class="kv">原标签：<b>${ROLE[n.role] || n.role}</b>${n.line ? " · 论点线：" + esc(n.line) : ""}</div>
+    ${seen.size ? `<div class="kv">上游 ${seen.size} 个：C ${c.C} · R ${c.R} · E ${c.E} · I ${c.I}</div>` : ""}
+    <h2>概括</h2><div class="full">${esc(langEn() ? n.label_en : n.label)}</div>
+    <h2>原文</h2><div class="full">${esc(n.text)}</div>
+    <h2>支持它的（${ins.length}）</h2>
+    <div class="links">${ins.map(x => `<div data-go="${x.id}">${chip(x)}</div>`).join("") || '<span class="muted">无</span>'}</div>
+    <h2>它支持的（${outs.length}）</h2>
+    <div class="links">${outs.map(x => `<div data-go="${x.id}">${chip(x)}</div>`).join("") || '<span class="muted">无</span>'}</div>
+  `;
+  detail.querySelectorAll("[data-go]").forEach(el => el.addEventListener("click", () => select(+el.dataset.go)));
+}
+document.querySelectorAll(".card").forEach(g => {
+  g.addEventListener("click", e => { e.stopPropagation(); select(+g.dataset.id); });
+});
+canvas.addEventListener("click", e => {
+  if (e.target.closest(".card") || e.target.closest("#pop")) return;
+  hidePop();
+});
+</script>
+</body>
+</html>

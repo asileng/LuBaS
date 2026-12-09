@@ -1,0 +1,90 @@
+{
+  "prompt_version": "labels-v2-zh-en",
+  "conclusion_id": 30,
+  "nodes": {
+    "1": {
+      "label": "政府选择改革负担低致动议失衡",
+      "label_en": "Low Government Burden Unbalances Motion",
+      "crei": "C",
+      "why": "结论：动议初始不平衡"
+    },
+    "3": {
+      "label": "政府定义改革仍须证激励与能力",
+      "label_en": "Government Must Justify Reform Capacity",
+      "crei": "R",
+      "why": "解释政府不能任意定义改革"
+    },
+    "6": {
+      "label": "反方须证不可行不必要及趋势坏",
+      "label_en": "Opposition Three Proof Burdens",
+      "crei": "C",
+      "why": "设定反方三项举证责任"
+    },
+    "10": {
+      "label": "自上而下转型成本高",
+      "label_en": "Top-Down Reform High Transition Costs",
+      "crei": "R",
+      "why": "机制：小改动牵动庞大系统"
+    },
+    "16": {
+      "label": "学生应试压力未减反增新技能负担",
+      "label_en": "Students Face Added Stress New Skills",
+      "crei": "I",
+      "why": "落到学生压力后果"
+    },
+    "19": {
+      "label": "试点全面渐进均产生不公平",
+      "label_en": "All Reform Modes Produce Unfairness",
+      "crei": "R",
+      "why": "三种实施方式均致不公平"
+    },
+    "23": {
+      "label": "富校富人适应快穷校农村被排除",
+      "label_en": "Rich Adapt Fast Poor Excluded",
+      "crei": "I",
+      "why": "落到穷校农村学生后果"
+    },
+    "28": {
+      "label": "现行高考只看分数是最不坏方式",
+      "label_en": "Gaokao Least Unjust Status Quo",
+      "crei": "C",
+      "why": "主张现状足够好"
+    },
+    "30": {
+      "label": "改革收益不抵学生压力应优先稳定",
+      "label_en": "Benefits Outweighed Stability Priority",
+      "crei": "C",
+      "why": "结论：弊大于利应稳定"
+    },
+    "31": {
+      "label": "学生额外压力足以抵消改革收益",
+      "label_en": "Added Stress Counts Against Benefits",
+      "crei": "R",
+      "why": "压力纳入成本收益比较"
+    },
+    "32": {
+      "label": "有损害时学生稳定优先于改革收益",
+      "label_en": "Stability Over Benefits When Harm",
+      "crei": "C",
+      "why": "规范主张稳定优先"
+    },
+    "33": {
+      "label": "改革收益不足以抵消已识别损害",
+      "label_en": "No Benefit Offsets Identified Harms",
+      "crei": "R",
+      "why": "推理收益无法抵消损害"
+    }
+  },
+  "line_en": {
+    "动议不平衡": "Motion Imbalance",
+    "反方举证责任": "Opposition Burdens",
+    "改革不可行": "Infeasibility",
+    "学生压力": "Student Stress",
+    "改革不公平": "Unfairness",
+    "改革加剧不平等": "Inequality",
+    "现状足够好": "Status Quo Sufficient",
+    "反对方举证责任": "反对方举证责任"
+  },
+  "problems": [],
+  "line_missing": []
+}

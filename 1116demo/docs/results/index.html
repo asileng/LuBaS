@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>am12 · ABP 2023 标注总览</title>
+<style>
+body{margin:0;background:#1a1a2e;color:#eee;font:15px/1.65 Arial,"Noto Sans SC",sans-serif}
+main{max-width:1000px;margin:0 auto;padding:40px 24px 80px}
+h1{color:#e94560;font-size:26px;margin:0 0 6px} h2{font-size:16px;margin:34px 0 10px;color:#e94560}
+.muted{color:#8fa3c8;font-size:13px}
+.cards{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.card{background:#16213e;border:1px solid #26395f;border-radius:9px;padding:10px 14px;min-width:110px}
+.card b{display:block;font-size:22px} .card span{color:#8fa3c8;font-size:12px}
+a.link{display:block;background:#16213e;border:1px solid #26395f;border-radius:10px;padding:14px 18px;margin:10px 0;color:#eee;text-decoration:none}
+a.link:hover{border-color:#e94560;background:#1b2b4f}
+a.link b{color:#e94560;font-size:16px} a.link span{display:block;color:#8fa3c8;font-size:12.5px;margin-top:3px}
+table{width:100%;border-collapse:collapse;background:#16213e;border:1px solid #26395f;border-radius:9px;overflow:hidden;font-size:13px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #22304d} th{color:#8fa3c8;font-size:11px;background:#0f1b36}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+</style></head><body><main>
+<h1>am12 · ABP 2023 标注总览</h1>
+<div class="muted">This house regrets the emphasis on sacrificing when determining the moral value of actions.</div>
+<div class="muted">素材：report-writing/experiments/transcription-result.txt（Whisper base，真实转写）· temperature=0 · prompt 46db922c</div>
+
+<div class="cards">
+  <div class="card"><b>8</b><span>席位</span></div>
+  <div class="card"><b>125</b><span>角色节点</span></div>
+  <div class="card"><b>116</b><span>跨辩手关系</span></div>
+  <div class="card"><b>74</b><span>clash</span></div>
+  <div class="card"><b>20</b><span>rebuttal</span></div>
+  <div class="card"><b>9</b><span>extension</span></div>
+  <div class="card"><b>13</b><span>cross-extension</span></div>
+</div>
+
+<h2>看什么</h2>
+<a class="link" href="quadrants.html"><b>四象限交锋图 →</b><span>默认只显示 8 个席位、28 条席位对关系（谁对谁做了什么），顶部时间条按 1–8 标出发言顺序；实线 = 明确指向对方观点，虚线 = 隐含回应；点一条线才展开组件级理由。</span></a>
+<a class="link" href="speakers.html"><b>单席论证图 →</b><span>八席各自的完整论证结构：position / claim / mechanism / impact、claim_line、stakeholder、隐性前提、链条缺口。</span></a>
+<a class="link" href="summary.md"><b>文字版结果 →</b><span>同一批数据的组件、角色、链条、合并组和边。</span></a>
+
+<h2>关系类型</h2>
+<table><tr><th>类型</th><th>方向</th><th>规则</th></tr>
+<tr><td><span class="dot" style="background:#f1c40f"></span>clash</td><td>后 → 前</td><td>不同 side，对同一命题给出相反判断</td></tr>
+<tr><td><span class="dot" style="background:#e74c3c"></span>rebuttal</td><td>后 → 前</td><td>不同 side，后者直接否认前者的 claim / mechanism</td></tr>
+<tr><td><span class="dot" style="background:#3498db"></span>extension</td><td>后 → 前</td><td>同 side、同 bench，后者补强同一论证线</td></tr>
+<tr><td><span class="dot" style="background:#22d3ee"></span>cross-extension</td><td>后 → 前</td><td>同 side，closing（CG/CO）→ opening（OG/OO）</td></tr>
+</table>
+
+<h2>席位</h2>
+<table><tr><th>席位</th><th>角色</th><th>bench</th><th>side</th><th>节点</th><th>状态</th></tr>
+<tr><td><b>OG1</b></td><td>立论</td><td>og</td><td>gov</td><td>16</td><td><span style="color:#34d399">正常</span></td></tr><tr><td><b>OO1</b></td><td>立论</td><td>oo</td><td>opp</td><td>11</td><td><span style="color:#34d399">正常</span></td></tr><tr><td><b>OG2</b></td><td>反驳</td><td>og</td><td>gov</td><td>26</td><td><span style="color:#34d399">正常</span></td></tr><tr><td><b>OO2</b></td><td>反驳</td><td>oo</td><td>opp</td><td>13</td><td><span style="color:#34d399">正常</span></td></tr><tr><td><b>CG1</b></td><td>extension</td><td>cg</td><td>gov</td><td>18</td><td><span style="color:#fbbf24">degraded</span></td></tr><tr><td><b>CO1</b></td><td>extension</td><td>co</td><td>opp</td><td>10</td><td><span style="color:#fbbf24">degraded</span></td></tr><tr><td><b>CG2</b></td><td>extension</td><td>cg</td><td>gov</td><td>15</td><td><span style="color:#34d399">正常</span></td></tr><tr><td><b>CO2</b></td><td>总结</td><td>co</td><td>opp</td><td>16</td><td><span style="color:#34d399">正常</span></td></tr>
+</table>
+<div class="muted" style="margin-top:14px">degraded = 有步骤失败或模型结果被拒绝后回退，不是分数。本次：CG1, CO1。</div>
+</main></body></html>

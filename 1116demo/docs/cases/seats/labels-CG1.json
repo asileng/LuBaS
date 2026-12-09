@@ -1,0 +1,116 @@
+{
+  "prompt_version": "labels-v2-zh-en",
+  "conclusion_id": 4,
+  "nodes": {
+    "1": {
+      "label": "高考旨在选拔人才供社会长期发展",
+      "label_en": "Gaokao selects talent for society",
+      "crei": "C",
+      "why": "陈述高考设计目的"
+    },
+    "2": {
+      "label": "高考强调国家发展与计划选才",
+      "label_en": "Gaokao serves national plan",
+      "crei": "C",
+      "why": "陈述高考当前侧重"
+    },
+    "3": {
+      "label": "高考虽最公平但仍不够公平",
+      "label_en": "Gaokao equal but not enough",
+      "crei": "C",
+      "why": "承认公平但指出不足"
+    },
+    "4": {
+      "label": "高考必须改革并提出新模式",
+      "label_en": "Gaokao must be reformed",
+      "crei": "C",
+      "why": "结论主张改革"
+    },
+    "5": {
+      "label": "第一个问题关乎大学选人",
+      "label_en": "First problem is university selection",
+      "crei": "C",
+      "why": "引出选人问题"
+    },
+    "6": {
+      "label": "京沪名额多且题简单致区域不平等",
+      "label_en": "Regional inequality in quotas",
+      "crei": "E",
+      "why": "列举京沪与山东差异"
+    },
+    "8": {
+      "label": "区域不平等无法完全消除",
+      "label_en": "Regional inequality cannot be eliminated",
+      "crei": "C",
+      "why": "断言不平等不可根除"
+    },
+    "9": {
+      "label": "第二个问题关乎学生健康",
+      "label_en": "Second problem is student health",
+      "crei": "C",
+      "why": "引出健康问题"
+    },
+    "10": {
+      "label": "健康最重要因社会需持续运转",
+      "label_en": "Health matters for society",
+      "crei": "R",
+      "why": "解释健康为何重要"
+    },
+    "11": {
+      "label": "高考造成的健康问题不可逆",
+      "label_en": "Health problems are irreversible",
+      "crei": "C",
+      "why": "断言健康损害不可逆"
+    },
+    "12": {
+      "label": "学生没时间上厕所致胃病背痛",
+      "label_en": "Students lack toilet time",
+      "crei": "E",
+      "why": "列举具体健康问题"
+    },
+    "14": {
+      "label": "焦虑抑郁出现在幼龄儿童",
+      "label_en": "Anxiety appears in young children",
+      "crei": "E",
+      "why": "举例说明焦虑低龄化"
+    },
+    "15": {
+      "label": "学生担忧未来就业与专业",
+      "label_en": "Students worry about future jobs",
+      "crei": "I",
+      "why": "对学生造成的心理后果"
+    },
+    "16": {
+      "label": "国家计划强制学生选理科",
+      "label_en": "National plan forces subject choices",
+      "crei": "R",
+      "why": "解释计划如何强制选择"
+    },
+    "18": {
+      "label": "提出强调健康与公平的模式",
+      "label_en": "Model emphasizes health and equality",
+      "crei": "C",
+      "why": "引出所提模式"
+    },
+    "19": {
+      "label": "不公平且问题多则须改革",
+      "label_en": "Unfair problematic system needs reform",
+      "crei": "R",
+      "why": "改革必要性的推理"
+    },
+    "20": {
+      "label": "重健康公平的模式可改善现状",
+      "label_en": "Health-equality model improves Gaokao",
+      "crei": "C",
+      "why": "断言新模式有效"
+    }
+  },
+  "line_en": {
+    "国家计划强制": "State Plan Mandate",
+    "改革必要性": "Reform Necessity",
+    "区域不平等": "Regional Inequality",
+    "学生健康": "Student Health"
+  },
+  "problems": [],
+  "line_missing": []
+}

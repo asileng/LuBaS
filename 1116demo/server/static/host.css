@@ -1,0 +1,313 @@
+/* ==========================================================================
+   主持人 / 裁判页（/host）+ 复盘页（/static/review.html）专用样式。
+   style.css 是共享文件，这里只加 h- / rv- 前缀的类，不改共享规则。
+   ========================================================================== */
+
+.h-wrap { max-width: 1180px; }
+
+/* ---------------------------------------------------------------- 头部 */
+
+.h-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 18px; flex-wrap: wrap; margin-bottom: 20px;
+}
+.h-head-main { min-width: 0; }
+.h-title { font-size: 28px; font-weight: 800; letter-spacing: -.01em; margin-top: 4px; }
+.h-title span {
+  background: linear-gradient(120deg, var(--p), var(--a));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.h-badges { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.h-badges .hint { text-decoration: none; }
+.badge.open { color: var(--ok); border-color: var(--ok); }
+.badge.closed { color: var(--warn); border-color: var(--warn); }
+
+.h-console {
+  min-width: 240px; max-width: 320px; text-align: right;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px;
+  background: rgba(0,0,0,.2);
+}
+.h-console .level { width: 100%; margin: 0 0 6px; }
+.h-console-row {
+  display: flex; align-items: center; justify-content: flex-end;
+  gap: 14px; flex-wrap: wrap; margin-top: 4px;
+}
+.h-console-row a { text-decoration: none; white-space: nowrap; }
+
+/* ---------------------------------------------------------------- 设置界面 */
+
+.h-setup .panel { margin-bottom: 14px; }
+.h-motion-row { margin-bottom: 14px; }
+.h-setup .toolbar { margin: 0 0 12px; }
+#planHint { flex-basis: 100%; }
+
+/* 交叉质询行：只勾「交叉」即可；时长与类型仍可自由改。 */
+.plan-table .cross-cell { text-align: center; }
+.plan-table .cross-cell input[type="checkbox"] { width: auto; cursor: pointer; }
+.plan-table tr.crossfire-row { background: rgba(108,92,231,.09); }
+.plan-table tr.crossfire-row td:first-child { box-shadow: inset 3px 0 0 var(--p); }
+
+/* ---------------------------------------------------------------- 比赛界面 */
+
+.h-match {
+  display: grid; grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 18px; align-items: start;
+}
+
+.h-stage {
+  text-align: center; padding: 26px 22px 20px;
+  border: 1px solid var(--line); border-radius: 24px;
+  background: linear-gradient(180deg, rgba(108,92,231,.14), rgba(255,255,255,.03));
+  min-width: 0;
+}
+.h-stage.live { border-color: rgba(0,206,201,.35); }
+.h-stage.paused { border-color: rgba(253,203,110,.55); }
+.h-stage.done { border-color: rgba(0,184,148,.4); }
+
+.h-stage-top {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; flex-wrap: wrap;
+}
+.h-now-label {
+  font-size: 11px; letter-spacing: .22em; color: var(--dim); text-transform: uppercase;
+}
+.h-now-seat {
+  font-size: clamp(28px, 5vw, 44px); font-weight: 800; letter-spacing: .02em;
+  margin-top: 6px; overflow-wrap: anywhere; line-height: 1.15;
+}
+.h-now-type {
+  font-size: clamp(13px, 2.6vw, 17px); color: var(--dim); margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+.h-clock {
+  font-size: clamp(64px, 13vw, 126px); font-weight: 800; line-height: 1;
+  font-variant-numeric: tabular-nums; letter-spacing: .01em;
+  margin: 14px 0 6px; padding-right: .04em;
+}
+.h-clock.danger { color: var(--bad); }
+.h-clock.frozen { color: var(--warn); }
+.h-clock-sub { font-size: 13px; color: var(--dim); min-height: 20px; }
+.h-progress {
+  height: 6px; border-radius: 3px; background: rgba(255,255,255,.08);
+  overflow: hidden; margin: 16px 0 4px;
+}
+.h-progress i {
+  display: block; height: 100%; width: 0;
+  background: linear-gradient(90deg, var(--a), var(--p)); transition: width .25s;
+}
+
+.h-controls {
+  display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+  margin-top: 18px;
+}
+.h-controls button {
+  min-height: 52px; padding: 12px 24px; font-size: 16px; font-weight: 700;
+  border-radius: 12px; min-width: 116px;
+}
+/* style.css 里 #pauseBtn 自带 width:100%（旧布局），这里只作用于比赛界面 */
+.h-controls #nextBtn, .h-controls #pauseBtn, .h-controls #endDebateBtn {
+  width: auto; margin: 0;
+}
+.h-controls button.h-btn-main { min-width: 168px; font-size: 18px; }
+.h-controls button.h-btn-main.pause { background: linear-gradient(135deg, var(--warn), #e1a53a); border-color: transparent; color: #2a1d00; }
+.h-end-hint { margin-top: 10px; min-height: 18px; }
+
+.h-seat-gate {
+  display: flex; gap: 10px; align-items: center; justify-content: center;
+  flex-wrap: wrap; margin-top: 12px; font-size: 13px;
+}
+
+/* ---------------------------------------------------------------- 侧栏 */
+
+.h-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.h-side .panel { margin-bottom: 0; }
+.h-order .panel-title, .h-turnstatus .panel-title {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.h-order .panel-title button { text-transform: none; letter-spacing: 0; }
+
+.h-order-list { list-style: none; max-height: 420px; overflow-y: auto; margin: 0 -6px; }
+.h-order-row {
+  display: grid; grid-template-columns: 22px 54px minmax(0, 1fr) auto;
+  gap: 8px; align-items: center;
+  padding: 8px 6px; border-top: 1px solid var(--line); min-width: 0;
+}
+.h-order-row:first-child { border-top: 0; }
+.h-order-idx { font-size: 11px; color: var(--dim); font-variant-numeric: tabular-nums; text-align: right; }
+.h-order-seat { font-weight: 800; font-size: 14px; letter-spacing: .02em; overflow-wrap: anywhere; }
+.h-order-type {
+  font-size: 12px; color: var(--dim); min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.h-order-remain {
+  font-size: 12.5px; color: var(--dim); font-variant-numeric: tabular-nums;
+  white-space: nowrap; text-align: right;
+}
+.h-order-row.on {
+  background: rgba(225,112,85,.1); border-radius: 8px;
+  border-top-color: transparent;
+}
+.h-order-row.on .h-order-seat { color: var(--bad); }
+.h-order-row.on .h-order-remain { color: var(--bad); }
+.h-order-row.done .h-order-seat { color: #c4c4d6; }
+.h-order-row.done .h-order-remain { color: var(--dim); }
+.h-order-row.next .h-order-seat { color: var(--a); }
+
+.h-seat-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.h-seat-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 9px; border: 1px solid var(--line); border-radius: 8px;
+  font-size: 12px; color: var(--dim); background: rgba(0,0,0,.2);
+}
+.h-seat-chip .dot { width: 6px; height: 6px; border-radius: 50%; background: #34344f; }
+.h-seat-chip.on { border-color: rgba(0,206,201,.5); color: var(--a); }
+.h-seat-chip.on .dot { background: var(--a); }
+a.h-seat-chip { text-decoration: none; cursor: pointer; }
+button.h-seat-chip { font-family: inherit; cursor: pointer; }
+.h-order-row.waiting .h-order-seat { color: var(--warn); }
+.h-order-row.waiting .h-order-remain { color: var(--warn); }
+.h-seat-missing { margin-top: 8px; overflow-wrap: anywhere; }
+
+.h-status-line { font-size: 13.5px; overflow-wrap: anywhere; }.h-status-line b { font-weight: 700; }
+.h-status-line .hint { display: block; margin-top: 4px; }
+.h-status-line a { text-decoration: none; }
+
+/* ---------------------------------------------------------------- 复盘页 */
+
+.rv-wrap { max-width: 1080px; }
+.rv-head { margin-bottom: 18px; }
+.rv-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.rv-stats {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;
+  font-size: 12.5px; color: var(--dim);
+}
+.rv-stats span {
+  padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px;
+  background: rgba(0,0,0,.2); white-space: nowrap;
+}
+.rv-stats span b { color: var(--text); font-variant-numeric: tabular-nums; }
+.rv-back { display: flex; gap: 8px; flex-wrap: wrap; }
+.rv-back a {
+  text-decoration: none; border: 1px solid var(--line); border-radius: 10px;
+  padding: 9px 14px; font-size: 13px; background: var(--panel);
+}
+.rv-back a.primary { background: linear-gradient(135deg, var(--p), #8f7cff); border-color: transparent; color: #fff; font-weight: 700; }
+
+.rv-save { margin-bottom: 16px; }
+.rv-save .panel-title { margin-bottom: 10px; }
+.rv-save-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.rv-save-row button { padding: 10px 20px; }
+.rv-save-out {
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+  min-width: 0; font-size: 13px;
+}
+.rv-save-out code {
+  font-size: 12px; padding: 2px 6px; border-radius: 6px;
+  background: rgba(0,0,0,.3); border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.rv-dl {
+  text-decoration: none; font-weight: 700; color: #04222a;
+  background: linear-gradient(135deg, var(--a), #0984e3);
+  padding: 7px 14px; border-radius: 9px; white-space: nowrap;
+}
+.rv-dl:hover { filter: brightness(1.08); }
+
+.rv-list { display: flex; flex-direction: column; gap: 14px; }
+.rv-card {
+  border: 1px solid var(--line); border-radius: 16px; padding: 16px 17px;
+  background: var(--panel); min-width: 0;
+}
+.rv-card.live { border-color: rgba(0,206,201,.35); }
+.rv-card.idle { opacity: .82; }
+.rv-card-top {
+  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  padding-bottom: 8px; border-bottom: 1px solid var(--line); margin-bottom: 10px;
+}
+.rv-card-top .rv-num { font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.rv-card-top h3 { font-size: 18px; font-weight: 800; letter-spacing: .02em; }
+.rv-card-top .rv-type { font-size: 13px; color: var(--dim); }
+.rv-card-top .rv-meta { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+.rv-section { margin-top: 12px; }
+.rv-section > h4 {
+  font-size: 11px; letter-spacing: .16em; color: var(--dim);
+  text-transform: uppercase; font-weight: 700; margin-bottom: 6px;
+}
+.rv-transcript {
+  font-size: 14px; line-height: 1.68; color: #d6d6e6;
+  white-space: pre-wrap; overflow-wrap: anywhere;
+  background: rgba(0,0,0,.22); border: 1px solid var(--line);
+  border-radius: 12px; padding: 12px 14px;
+}
+.rv-takes { display: flex; flex-direction: column; gap: 4px; }
+.rv-fix { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.rv-fix button { min-height: 34px; }
+.rv-tiphint { margin-top: 8px; font-size: 12px; line-height: 1.55; color: var(--dim); }
+.rv-structure {
+  background: rgba(0,206,201,.05); border: 1px solid rgba(0,206,201,.25);
+  border-radius: 12px; padding: 10px 12px;
+}
+.rv-structure .rv-kv { font-size: 12.5px; color: var(--dim); }
+.rv-structure .rv-kv b { color: var(--text); font-variant-numeric: tabular-nums; }
+.rv-concl { font-size: 13.5px; margin-top: 6px; }
+.rv-stale {
+  display: flex; gap: 10px; align-items: center; flex-wrap: wrap;
+  margin-bottom: 12px; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid rgba(225,112,85,.5); background: rgba(225,112,85,.08);
+  font-size: 13px; color: #ffb3a1;
+}
+.rv-stale .hint { color: #ffb3a1; }
+.rv-gaps { margin: 6px 0 0 16px; font-size: 12.5px; color: var(--dim); }
+.rv-gaps li { overflow-wrap: anywhere; }
+.rv-items { display: flex; flex-direction: column; gap: 8px; }
+.rv-item {
+  border: 1px dashed rgba(255,255,255,.12); border-radius: 10px;
+  padding: 9px 11px; min-width: 0;
+}
+.rv-item-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.rv-item .quote, .rv-item .issue, .rv-item .fix { overflow-wrap: anywhere; }
+.rv-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.rv-pub { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.rv-empty { color: var(--dim); font-size: 13px; margin-top: 10px; }
+.rv-empty-box {
+  text-align: center; padding: 40px 18px; border: 1px dashed var(--line);
+  border-radius: 16px; color: var(--dim);
+}
+.rv-conn {
+  margin-top: 10px; font-size: 12.5px; color: var(--warn);
+}
+
+/* ---------------------------------------------------------------- 响应式 */
+
+@media (max-width: 900px) {
+  .h-match { grid-template-columns: minmax(0, 1fr); }
+  .h-side { flex-direction: column; }
+  .h-order-list { max-height: none; }
+}
+
+@media (max-width: 760px) {
+  .h-wrap { padding: 18px 12px 44px; }
+  .h-head { flex-direction: column; align-items: stretch; gap: 12px; }
+  .h-console { max-width: none; text-align: left; }
+  .h-console-row { justify-content: flex-start; }
+  .h-stage { padding: 20px 14px 16px; border-radius: 18px; }
+  .h-clock { font-size: 64px; margin: 10px 0 4px; }
+  .h-controls { gap: 8px; margin-top: 14px; }
+  .h-controls button {
+    flex: 1 1 calc(50% - 4px); min-width: 0; padding: 12px 10px;
+    font-size: 15px; min-height: 48px;
+  }
+  .h-controls button.h-btn-main { flex-basis: 100%; font-size: 17px; order: -1; }
+  .h-now-seat { font-size: 26px; }
+  .rv-card { padding: 14px 12px; }
+  .rv-card-top h3 { font-size: 16px; }
+  .rv-card-top .rv-meta { margin-left: 0; flex-basis: 100%; }
+  .rv-back { width: 100%; }
+  .rv-back a { flex: 1 1 auto; text-align: center; }
+}
+
+@media (max-width: 400px) {
+  .h-order-row { grid-template-columns: 18px 44px minmax(0, 1fr) auto; gap: 6px; }
+  .rv-transcript { padding: 10px 11px; font-size: 13.5px; }
+}
